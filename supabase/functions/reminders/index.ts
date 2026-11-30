@@ -1,0 +1,161 @@
+// Kunaba · автомат сануулга илгээгч.
+// 1) Цагийн хуваариас (x-cron-secret толгойтой) дуудагдахад: цаг нь болсон сануулгуудыг илгээнэ.
+// 2) Нэвтэрсэн хэрэглэгч дуудахад: зөвхөн тэр хэрэглэгчийн утсанд туршилтын мэдэгдэл илгээнэ.
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { withSupabase } from "jsr:@supabase/server@^1";
+import webpush from "npm:web-push@3.6.7";
+
+const cors = {
+  "Access-Control-Allow-Origin": "https://kunaba.app",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (o: unknown, status = 200) =>
+  new Response(JSON.stringify(o), { status, headers: { ...cors, "Content-Type": "application/json" } });
+const b64u = (buf: ArrayBuffer) =>
+  btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+// deno-lint-ignore no-explicit-any
+type DB = any;
+type Sub = { id: string; member_id: string; user_id: string; endpoint: string; p256dh: string; auth: string; tz: string };
+
+async function config(admin: DB) {
+  let { data: c, error } = await admin.from("push_config").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error("config: " + error.message);
+  if (!c) throw new Error("push_config row missing");
+  if (!c.vapid_public || !c.vapid_private) {
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const pub = b64u(await crypto.subtle.exportKey("raw", kp.publicKey));
+    const jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    // Only fills empty keys, so two runs at once cannot leave two different key pairs.
+    await admin.from("push_config").update({ vapid_public: pub, vapid_private: jwk.d }).eq("id", 1).is("vapid_public", null);
+    c = (await admin.from("push_config").select("*").eq("id", 1).single()).data;
+  }
+  webpush.setVapidDetails("mailto:kunabahealth@gmail.com", c.vapid_public, c.vapid_private);
+  return c;
+}
+
+function local(tz: string, at = new Date()): { day: string; min: number; wd: number } {
+  const p: Record<string, string> = {};
+  try {
+    const f = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short",
+    });
+    for (const x of f.formatToParts(at)) p[x.type] = x.value;
+  } catch (_e) {
+    return local("Asia/Ulaanbaatar", at);
+  }
+  return {
+    day: p.year + "-" + p.month + "-" + p.day,
+    min: +p.hour * 60 + +p.minute,
+    wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday),
+  };
+}
+const hm = (s: unknown) => {
+  const m = /^(\d\d):(\d\d)$/.exec(typeof s === "string" ? s : "");
+  return m ? +m[1] * 60 + +m[2] : null;
+};
+
+async function send(admin: DB, sub: Sub, payload: { title: string; body: string; tag: string }, errors: string[]) {
+  try {
+    await webpush.sendNotification(
+      { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+      JSON.stringify(payload),
+      { TTL: 1800 },
+    );
+    return true;
+  } catch (e) {
+    const code = (e as { statusCode?: number }).statusCode;
+    if (code === 404 || code === 410) await admin.from("push_subs").delete().eq("id", sub.id);
+    errors.push(String(code ?? "") + " " + String((e as Error).message ?? e).slice(0, 120));
+    return false;
+  }
+}
+
+async function runSchedule(admin: DB) {
+  const errors: string[] = [];
+  const { data: subs, error } = await admin.from("push_subs").select("*");
+  if (error) throw new Error("subs: " + error.message);
+  const byMember = new Map<string, Sub[]>();
+  for (const s of (subs ?? []) as Sub[]) byMember.set(s.member_id, [...(byMember.get(s.member_id) ?? []), s]);
+  const ids = [...byMember.keys()];
+  if (!ids.length) return { members: 0, sent: 0, errors };
+  const [mem, prog, pr, lv] = await Promise.all([
+    admin.from("members").select("id,name,active").in("id", ids),
+    admin.from("programs").select("member_id,data").in("member_id", ids),
+    admin.from("progress").select("member_id,data").in("member_id", ids),
+    admin.from("leaves").select("member_id,session_day").in("member_id", ids),
+  ]);
+  let sent = 0;
+  for (const m of mem.data ?? []) {
+    if (!m.active) continue;
+    const list = byMember.get(m.id)!;
+    const now = local(list[0].tz);
+    if (now.min < 8 * 60 || now.min >= 22 * 60) continue; // quiet hours
+    const due = (t: number | null) => t !== null && now.min >= t && now.min < t + 15;
+    const p = (prog.data ?? []).find((x: DB) => x.member_id === m.id)?.data ?? {};
+    const g = (pr.data ?? []).find((x: DB) => x.member_id === m.id)?.data ?? {};
+    const name = String(g.profile?.name || m.name).slice(0, 30);
+    const items: { key: string; body: string }[] = [];
+    if (!g.daily?.[now.day]?.water) {
+      for (const h of [10, 13, 16]) {
+        if (due(h * 60)) items.push({ key: "water-" + h, body: name + ", ус уух цаг боллоо. Нэг аяга ус уугаарай." });
+      }
+    }
+    const times: unknown[] = Array.isArray(p.meal?.times) ? p.meal.times.slice(0, 3) : [];
+    times.forEach((t, i) => {
+      const v = hm(t);
+      if (v !== null && due(v - 30)) {
+        items.push({ key: "meal-" + i, body: name + ", 30 минутын дараа хоолны цаг. Багшийн зөвлөгөөгөө санаарай." });
+      }
+    });
+    const st = hm(p.schedule?.time);
+    const onLeave = (lv.data ?? []).some((x: DB) => x.member_id === m.id && x.session_day === now.day);
+    if (Array.isArray(p.schedule?.days) && p.schedule.days.includes(now.wd) && !onLeave && st !== null && due(st - 60)) {
+      items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
+    }
+    if (!items.length) continue;
+    const { data: logged } = await admin.from("push_log").select("key").eq("member_id", m.id).eq("day", now.day);
+    let count = (logged ?? []).length;
+    for (const it of items) {
+      if (count >= 6) break; // daily cap
+      if ((logged ?? []).some((x: DB) => x.key === it.key)) continue;
+      const ins = await admin.from("push_log").insert({ member_id: m.id, day: now.day, key: it.key });
+      if (ins.error) continue; // another run already took it
+      count++;
+      for (const s of list) if (await send(admin, s, { title: "Kunaba", body: it.body, tag: it.key }, errors)) sent++;
+    }
+  }
+  return { members: ids.length, sent, errors };
+}
+
+const handler = withSupabase({ auth: ["user", "none"] }, async (req: Request, ctx: DB) => {
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  try {
+    const admin = ctx.supabaseAdmin;
+    const c = await config(admin);
+    const secret = req.headers.get("x-cron-secret");
+    if (secret) {
+      if (secret !== c.cron_secret) return json({ error: "forbidden" }, 403);
+      return json(await runSchedule(admin));
+    }
+    const uid = ctx.authMode === "user" ? (ctx.userClaims?.id ?? ctx.jwtClaims?.sub) : null;
+    if (!uid) return json({ error: "unauthorized" }, 401);
+    const { data: subs } = await admin.from("push_subs").select("*").eq("user_id", uid);
+    const errors: string[] = [];
+    let sent = 0;
+    for (const s of (subs ?? []) as Sub[]) {
+      const ok = await send(admin, s, { title: "Kunaba", body: "Сануулга ажиллаж байна. Өдөр бүр нэг алхам урагш!", tag: "test" }, errors);
+      if (ok) sent++;
+    }
+    return json({ subs: (subs ?? []).length, sent, errors });
+  } catch (e) {
+    return json({ error: String((e as Error).message ?? e).slice(0, 200) }, 500);
+  }
+});
+
+export default {
+  fetch: (req: Request, ...rest: unknown[]) =>
+    req.method === "OPTIONS" ? new Response("ok", { headers: cors }) : (handler as DB)(req, ...rest),
+};
