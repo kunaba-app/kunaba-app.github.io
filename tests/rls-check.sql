@@ -96,6 +96,26 @@ begin
     on conflict (coach_id) do update set custom = excluded.custom;
   r := r || ' | 24 coach saves library: OK';
 
+  -- leaderboard: only while the coach has announced a contest, only own coach, only initial/percent/points
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'email', 'rls-u1@test.invalid', 'role', 'authenticated')::text, true);
+  select count(*) into n from public.leaderboard();
+  r := r || ' | 26 leaderboard empty while no contest (' || n || '): ' || case when n = 0 then 'OK' else 'FAIL' end;
+  update public.coach_library set contest = '{"on":true}' where coach_id = c1; get diagnostics n = row_count;
+  r := r || ' | 27 member cannot announce a contest: ' || case when n = 0 then 'OK' else 'FAIL' end;
+  perform set_config('request.jwt.claims', json_build_object('sub', c1, 'email', 'rls-c1@test.invalid', 'role', 'authenticated')::text, true);
+  update public.coach_library set contest = '{"on":true}' where coach_id = c1;
+  update public.programs set data = jsonb_build_object('rev', 1, 'tasks', jsonb_build_array(
+    jsonb_build_object('id', 'a', 'type', 'c', 'min', 30), jsonb_build_object('id', 'b', 'type', 'w', 'hide', true, 'ex', '[]'::jsonb))) where member_id = m1;
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'email', 'rls-u1@test.invalid', 'role', 'authenticated')::text, true);
+  update public.progress set data = '{"rev":1,"points":"oops","tasks":{"a":{"done":true}},"profile":{"name":"temuulen"}}' where member_id = m1;
+  select count(*) into n from public.leaderboard();
+  r := r || ' | 28 leaderboard shows own coach members only (' || n || '): ' || case when n = 1 then 'OK' else 'FAIL' end;
+  select count(*) into n from public.leaderboard() l where l.initial = 'T.' and l.pct = 100 and l.points = 50 and l.is_me;
+  r := r || ' | 29 leaderboard row = initial, 100%, 50 pts, bad points ignored: ' || case when n = 1 then 'OK' else 'FAIL' end;
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'email', 'rls-u2@test.invalid', 'role', 'authenticated')::text, true);
+  select count(*) into n from public.leaderboard();
+  r := r || ' | 30 other coach member gets nothing from this contest (' || n || '): ' || case when n = 0 then 'OK' else 'FAIL' end;
+
   -- not logged in
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   execute 'set local role anon';
@@ -103,6 +123,10 @@ begin
     select count(*) into n from public.members;
     r := r || ' | 25 anonymous cannot read members: FAIL (' || n || ')';
   exception when others then r := r || ' | 25 anonymous cannot read members: OK'; end;
+  begin
+    select count(*) into n from public.leaderboard();
+    r := r || ' | 31 anonymous cannot call leaderboard: FAIL';
+  exception when others then r := r || ' | 31 anonymous cannot call leaderboard: OK'; end;
   execute 'reset role';
   raise exception 'RLS RESULT:%', r;
 end $$;
