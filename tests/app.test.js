@@ -83,12 +83,15 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  const lv=$$('[data-act="leave"]');assert(lv.length>=3,'upcoming sessions listed');
  await click(lv[lv.length-1]);assert.equal(db.t.leaves.length,1,'leave saved: '+toast());
  await click('[data-act="go"][data-v="history"]');assert(text().includes('Бие даасан'));
+ await click('[data-act="go"][data-v="chat"]');assert(text().includes('зурвас алга'));await setv('ch-in','  Багшаа, <b>маргааш</b> хоцорно  ');await submit('chat');
+ assert.equal(db.t.messages.length,1);assert.equal(db.t.messages[0].from_coach,false);assert.equal(db.t.messages[0].body,'Багшаа, <b>маргааш</b> хоцорно');assert(text().includes('<b>маргааш</b>'),'message shown as text');
+ await setv('ch-in','   ');await submit('chat');assert.equal(db.t.messages.length,1,'blank not sent');
  await click('[data-act="go"][data-v="home"]');
  // failure: save error -> toast, state reloaded from server
  await act('logout');
  // coach again
- await login('coach@x.mn','coachpass');assert(text().includes('67%'),'coach sees completion');
- await act('mOpen');assert(text().includes('86'),'coach sees points');
+ await login('coach@x.mn','coachpass');assert(text().includes('67%'),'coach sees completion');assert(text().includes('Чат 1'),'unread badge on list');
+ await act('mOpen');await act('cChat');assert(text().includes('хоцорно'));assert.equal(db.t.messages[0].read,true,'coach read it');await setv('ch-in','За, ойлголоо');await submit('chat');assert.equal(db.t.messages[1].from_coach,true);await act('mBackTo');assert(text().includes('86'),'coach sees points');
  await act('session');await act('dCopy');assert(text().includes('Хийсэн хөдөлгөөн · 2'));
  await chg(doc.getElementById('ds-0-0-kg'),'70');await chg(doc.getElementById('s-note'),'Сайн байлаа');
  db.fail=true;await act('dFinish');assert(toast().includes('Холболт')||toast().includes('Хадгалагдсангүй'),'failure toast: '+toast());assert.equal(db.t.sessions.length,1);
@@ -123,8 +126,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('cBack');await act('logout');
  // member after new week: points stay (86 + 50 bonus? no bonus since rev changed before all done... bonus was earned on previous rev)
  await login('saruul@mail.mn','secret1');
- assert(text().includes('0 / 3'),'member tasks reset');
- assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,4);
+ assert(text().includes('0 / 3'),'member tasks reset');assert(doc.querySelector('.tabs .pill'),'member sees unread badge');
+ assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,5);
  await click('[data-act="go"][data-v="board"]');assert(text().includes('Саруул · та'),'own row named');assert(text().includes('186'),'board points');await click('[data-act="go"][data-v="home"]');
  assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Өглөө: өндөг'));assert(text().includes('<b>Орой</b>'),'meal text shown as plain text, not HTML');
  {const before=db.t.progress[0].data.points;await click('[data-act="daily"][data-k="water"]');assert.equal(db.t.progress[0].data.points,before+10);
@@ -143,9 +146,9 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('mDel');assert.equal(db.t.members.length,2);await act('mDel');assert.equal(db.t.members.length,1);
  // ending the contest hides the board from members
  await act('cBack').catch(()=>{});await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
- await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,3,'no contest tab');assert(!text().includes('уралдаан'));
+ await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,4,'no contest tab');assert(!text().includes('уралдаан'));
  await act('logout');await login('coach@x.mn','coachpass');
  // english
  await act('lang');assert(text().includes('My members'));
- console.log('REAL APP TEST OK · points',pts,'· ops',db.log.length);
+ console.log('REAL APP TEST OK · points',pts,'· ops',db.log.length);process.exit(0);
 })().catch(e=>{console.error('FAIL',e.message);console.error(text&&doc?text().slice(0,300):'');process.exit(1);});

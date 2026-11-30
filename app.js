@@ -127,6 +127,7 @@ Object.assign(T.mn,{
  incT:'Орлого', incPaid:'Төлөгдсөн', incDue:'Хүлээгдэж буй', incNone:'Энэ сард багц бүртгэгдээгүй.', incUnpaid:'Төлөөгүй', incNext:'Дараа сар', incNote:'Багцын саруудад тэмдэглэснээс тооцсон дүн.', streak1:'долоо хоног дараалан бүрэн биелүүлсэн',
  scT:'Ирэх 7 хоногийн хичээл', scNone:'Ирэх 7 хоногт товлосон хичээл алга. Гишүүний “Хөтөлбөр зохиох” хуудсанд хичээлийн өдрүүдийг сонгоно.', scToday:'Өнөөдөр', scLeaves:'Чөлөө авсан өдрүүд',
  slogan:'Өдөр бүр нэг алхам урагш',
+ chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -149,6 +150,7 @@ Object.assign(T.en,{
  incT:'Income', incPaid:'Paid', incDue:'Pending', incNone:'No packages registered for this month.', incUnpaid:'Unpaid', incNext:'Next month', incNote:'Calculated from what you marked under package months.', streak1:'weeks fully completed in a row',
  scT:'Sessions in the next 7 days', scNone:'No sessions in the next 7 days. Pick session days on a member\'s “Build program” page.', scToday:'Today', scLeaves:'Days on leave',
  slogan:'One step forward, every day',
+ chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -195,7 +197,11 @@ function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(windo
 /* ---------- data ---------- */
 function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||''}};}
 function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,streak:d.streak>0?Math.floor(d.streak):0,profile:d.profile||{},daily:d.daily||{}};}
-function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[]};}
+function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[],msgs:[]};}
+var chatDraft='';
+function fetchMsgs(c){return q(sb.from('messages').select('*').eq('member_id',c.m.id).order('created_at',{ascending:false}).limit(100)).then(function(r){return (r||[]).slice().reverse();});}
+function unread(c){var coach=role==='coach';return c.msgs.filter(function(x){return !x.read&&x.from_coach!==coach;}).length;}
+async function markRead(c){if(!unread(c))return;var coach=role==='coach';await q(sb.rpc('mark_read',{mid:c.m.id}));c.msgs.forEach(function(x){if(x.from_coach!==coach)x.read=true;});}
 function sortMonths(c){c.months=c.months.filter(function(x){return x.ym>=nowYm();}).sort(function(a,b){return a.ym-b.ym;});}
 async function loadMember(){
  var m=await q(sb.from('members').select('*').eq('user_id',user.id).maybeSingle());
@@ -207,7 +213,9 @@ async function loadMember(){
   q(sb.from('progress').select('data').eq('member_id',m.id).maybeSingle()),
   q(sb.from('sessions').select('*').eq('member_id',m.id).order('created_at',{ascending:false}).limit(200)),
   q(sb.from('leaves').select('session_day').eq('member_id',m.id)),
-  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',m.coach_id).maybeSingle())]);
+  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',m.coach_id).maybeSingle()),
+  fetchMsgs(c)]);
+ c.msgs=r[6]||[];
  c.months=r[0]||[];sortMonths(c);c.prog=normProg(r[1]&&r[1].data);c.pr=normPr(r[2]&&r[2].data);c.sessions=r[3]||[];
  c.leaves=(r[4]||[]).map(function(x){return x.session_day;});
  LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};CONTEST=normContest(r[5]&&r[5].contest);if(!CONTEST.on&&view==='board')view='home';
@@ -221,13 +229,15 @@ async function loadCoach(){
   q(sb.from('progress').select('member_id,data')),
   q(sb.from('sessions').select('*').order('created_at',{ascending:false}).limit(1000)),
   q(sb.from('leaves').select('member_id,session_day')),
-  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',user.id).maybeSingle())]);
+  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',user.id).maybeSingle()),
+  q(sb.from('messages').select('*').order('created_at',{ascending:false}).limit(800))]);
  var by={}, list=(r[0]||[]).filter(function(m){return m.coach_id===user.id;}).map(function(m){var c=mk(m);by[m.id]=c;return c;});
  (r[1]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].months.push(x);});
  (r[2]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].prog=normProg(x.data);});
  (r[3]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].pr=normPr(x.data);});
  (r[4]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].sessions.push(x);});
  (r[5]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].leaves.push(x.session_day);});
+ (r[7]||[]).slice().reverse().forEach(function(x){if(by[x.member_id])by[x.member_id].msgs.push(x);});
  list.forEach(sortMonths);
  LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};CONTEST=normContest(r[6]&&r[6].contest);
  var keep=cur&&cur.m.id;C={members:list};cur=keep&&by[keep]||null;if(!cur&&coachPage!=='list')coachPage='list';
@@ -428,7 +438,7 @@ async function signupSubmit(){
 }
 
 /* ---------- member views ---------- */
-function tabs(){var ts=[['home','home'],['schedule','sched'],['history','hist']];if(CONTEST.on)ts.push(['board','lb']);return '<nav class="tabs" style="grid-template-columns:repeat('+ts.length+',1fr)">'+ts.map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+'>'+t(x[1])+'</button>';}).join('')+'</nav>';}
+function tabs(){var ts=[['home','home'],['schedule','sched'],['history','hist'],['chat','chat']], un=me?unread(me):0;if(CONTEST.on)ts.push(['board','lb']);return '<nav class="tabs" style="grid-template-columns:repeat('+ts.length+',1fr)">'+ts.map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+(ts.length>4?' style="font-size:13px"':'')+'>'+t(x[1])+(x[0]==='chat'&&un?' <span class="pill gold num" style="padding:2px 7px">'+un+'</span>':'')+'</button>';}).join('')+'</nav>';}
 function taskRow(c,k){
  var title, sub, right='', cls='task', done=isDone(c,k), s=tstate(c,k.id);
  if(k.type==='c'){title=t('cardio')+' · '+k.min+' '+t('min');sub=s.pts?('+'+s.pts+' '+t('pts')+' · '+s.did+' '+t('min')):('+'+k.min+' '+t('pts'));
@@ -503,6 +513,21 @@ function historyList(c){
 }
 function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
 
+/* ---------- chat ---------- */
+function chatList(c){
+ var coach=role==='coach';
+ if(!c.msgs.length)return '<div class="card muted">'+t('chatEmpty')+'</div>';
+ return c.msgs.map(function(x){var mine=x.from_coach===coach, d=new Date(x.created_at);
+  return '<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+'"><div style="max-width:82%;padding:10px 12px;border-radius:14px;background:'+(mine?'var(--green-bg);outline:1px solid var(--green)':'var(--card)')+'"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px">'+esc(x.body)+'</div><div class="muted small num" style="margin-top:4px;text-align:'+(mine?'right':'left')+'">'+(mine?'':(x.from_coach?t('chatCoach'):esc(nameOf(c)))+' · ')+(d.getMonth()+1)+'/'+d.getDate()+' '+p2(d.getHours())+':'+p2(d.getMinutes())+'</div></div></div>';}).join('');
+}
+function chatForm(){return '<form data-form="chat" novalidate class="row" style="padding:8px 12px;border-top:1px solid var(--raise)"><label class="grow" for="ch-in" style="display:block"><span style="position:absolute;left:-9999px">'+t('chatPh')+'</span><input id="ch-in" type="text" maxlength="1000" autocomplete="off" placeholder="'+t('chatPh')+'" value="'+esc(chatDraft)+'" style="width:100%;height:48px;border-radius:12px;border:0;background:var(--raise);padding:0 12px;font-size:16px"></label><button class="btn primary" type="submit">'+t('chatSend')+'</button></form>';}
+function chatView(){return '<div class="scroll" data-chat="1"><h1>'+t('chat')+'</h1><div class="muted small">'+t('chatNoteM')+'</div>'+chatList(me)+'</div>'+chatForm()+tabs();}
+function coachChatView(){var c=cur;return '<div class="scroll" data-chat="1"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+t('chat')+'</div><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1></div></div><div class="muted small">'+t('chatNoteC')+'</div>'+chatList(c)+'</div>'+chatForm();}
+function chatOpen(){return phase==='app'&&(role==='member'?view==='chat':coachPage==='chat'&&!!cur);}
+async function pollChat(){if(!chatOpen()||pending)return;var c=role==='member'?me:cur, n=c.msgs.length, last=n?c.msgs[n-1].id:'';
+ var ms=await fetchMsgs(c);if(!chatOpen()||(role==='member'?me:cur)!==c)return;
+ if(ms.length!==n||(ms.length&&ms[ms.length-1].id!==last)){c.msgs=ms;render(true);try{await markRead(c);}catch(e){}}}
+
 /* ---------- contest ---------- */
 function boardRows(){
  if(!board)return '<div class="card muted">'+t('loading')+'</div>';
@@ -540,7 +565,7 @@ function incomeCard(){
 function memberCard(c){
  var cm=curMonth(c), left=leftOf(c), pct=pctOf(c), col=pct>=50?'var(--green)':'var(--gold)', joined=!!c.m.user_id;
  return '<div class="card"><div class="row"><div class="grow"><b>'+esc(nameOf(c))+'</b><div class="muted small num">'+(joined?(cm?cm.pack+' '+t('sessions')+' · '+left+' '+t('cLeft'):t('mNoMonth')):t('cPending')+' · '+esc(c.m.invite_code))+'</div></div>'+
-  (joined?'<b class="num" style="color:'+col+'">'+pct+'%</b>':'')+'<button class="btn" data-act="mOpen" data-id="'+c.m.id+'">'+t('mOpen')+'</button></div>'+
+  (unread(c)?'<span class="pill gold num">'+t('chat')+' '+unread(c)+'</span>':'')+(joined?'<b class="num" style="color:'+col+'">'+pct+'%</b>':'')+'<button class="btn" data-act="mOpen" data-id="'+c.m.id+'">'+t('mOpen')+'</button></div>'+
   (joined?'<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%;background:'+col+'"></i></div>':'')+'</div>';
 }
 function coachList(){
@@ -564,7 +589,7 @@ function memberPage(){
  var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / 3 · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
   '<div class="card" style="background:var(--gold-bg)"><span class="muted small">'+t('code')+'</span><div class="num" style="font-size:24px;font-weight:800;letter-spacing:.08em">'+esc(c.m.invite_code)+'</div><div class="muted small" style="margin-top:8px">'+t('mCodeNote')+'</div></div>';
  return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
-  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button></div>'+bodyCard(c)+
+  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button>'+(joined?'<button class="btn'+(unread(c)?' gold':'')+'" data-act="cChat">'+t('chat')+(unread(c)?' · '+unread(c):'')+'</button>':'')+'</div>'+bodyCard(c)+
   '<div class="card"><h2>'+t('cMonths')+'</h2>'+ms+(c.months.length>1?'<button class="btn" data-act="delMonth" style="margin-top:10px">'+t('cRemove')+'</button>':'')+
   '<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'+
   field('mo-pack',t('cAddMonth')+': '+monthLabel(nextYm),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
@@ -627,17 +652,18 @@ function sessionView(){
 /* ---------- render ---------- */
 function centered(inner){return '<div class="scroll" style="align-items:center;justify-content:center;gap:18px">'+inner+'</div>';}
 function render(keepScroll){
- var sc=app.querySelector('.scroll'), top=keepScroll&&sc?sc.scrollTop:0, h;
+ var sc=app.querySelector('.scroll'), top=keepScroll&&sc?sc.scrollTop:0, h, ae=document.activeElement, typing=ae&&ae.id==='ch-in';
  document.documentElement.lang=lang;
  if(phase==='loading')h=centered(logo()+'<div class="muted">'+t('loading')+'</div>');
  else if(phase==='error')h=centered(logo()+'<div class="muted" style="text-align:center">'+t('errNet')+'</div><button class="btn primary" data-act="retry">'+t('retry')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button>');
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
- else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachList();
- else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():homeView();
+ else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachList();
+ else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():homeView();
  app.innerHTML=h;
- sc=app.querySelector('.scroll');if(sc)sc.scrollTop=top;
+ sc=app.querySelector('.scroll');if(sc)sc.scrollTop=sc.getAttribute('data-chat')?sc.scrollHeight:top;
+ if(typing){var ci=document.getElementById('ch-in');if(ci){ci.focus();try{ci.setSelectionRange(ci.value.length,ci.value.length);}catch(e){}}}
 }
 
 /* ---------- actions ---------- */
@@ -654,7 +680,7 @@ async function click(b){
  else if(act==='pinSet'){pinStage='new';entry='';render(true);}
  else if(act==='pinCancel'){pinStage=null;entry='';render(true);}
  else if(act==='pinOff'){try{localStorage.removeItem('kunaba-pin');}catch(e){}toast(t('pinRemoved'));render(true);}
- else if(act==='go'){view=b.getAttribute('data-v');openCardio=null;if(view==='board'){board=null;render(false);board=await q(sb.rpc('leaderboard'))||[];render(true);}else render(false);}
+ else if(act==='go'){view=b.getAttribute('data-v');openCardio=null;if(view==='chat'){chatDraft='';render(false);await markRead(me);render(true);}else if(view==='board'){board=null;render(false);board=await q(sb.rpc('leaderboard'))||[];render(true);}else render(false);}
  else if(act==='lbSee'){board=await q(sb.rpc('leaderboard'))||[];render(true);}
  /* member */
  else if(act==='open'){taskId=b.getAttribute('data-id');view='workout';render(false);}
@@ -676,6 +702,7 @@ async function click(b){
  else if(act==='cBack'){cur=null;coachPage='list';render(false);}
  else if(act==='mBackTo'){coachPage='member';confirmWeek=false;render(false);}
  else if(act==='builder'){coachPage='builder';confirmWeek=false;if(!c.prog.rev){c.prog.rev=Date.now();}render(false);}
+ else if(act==='cChat'){chatDraft='';coachPage='chat';render(false);await markRead(c);}
  else if(act==='measure'){msDelKey=null;coachPage='measure';render(false);}
  else if(act==='msDel'){var md=b.getAttribute('data-d');if(msDelKey!==md){msDelKey=md;render(true);return;}msDelKey=null;c.prog.measures=c.prog.measures.filter(function(x){return x.d!==md;});render(true);await saveProg(c);}
  else if(act==='daily'){var dk=b.getAttribute('data-k')==='meal'?'meal':'water', td=today(), dd=me.pr.daily[td]||(me.pr.daily[td]={});if(dd[dk])return;dd[dk]=true;me.pr.points+=10;
@@ -735,6 +762,8 @@ async function submit(f){
   MF.forEach(function(f){var raw=g('ms-'+f).value.trim(), n=Number(raw.replace(',','.'));if(raw&&n>0&&n<500){ent[f]=Math.round(n*10)/10;any=true;}});
   if(!any){toast(t('msEmpty'));return;}
   c.prog.measures=c.prog.measures.filter(function(x){return x.d!==dv;});c.prog.measures.push(ent);c.prog.measures.sort(function(x,y){return x.d<y.d?-1:1;});render(true);await saveProg(c);toast(t('msSaved'));}
+ else if(id==='chat'){var cc=role==='member'?me:cur, body=g('ch-in').value.trim().slice(0,1000);if(!body||!cc)return;chatDraft='';
+  var mrow=await q(sb.from('messages').insert({member_id:cc.m.id,from_coach:role==='coach',body:body}).select().single());cc.msgs.push(mrow);render(true);}
  else if(id==='contest'){var was=CONTEST.on, ti=g('lb-title');CONTEST=was?{on:false,title:''}:{on:true,title:ti?ti.value.trim().slice(0,40):''};board=null;render(true);
   await q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));toast(was?t('lbEnded'):t('lbStarted'));}
  else if(id==='addMonth'){if(c.months.length>=12)return;var last=c.months[c.months.length-1], mrow={member_id:c.m.id,ym:last?last.ym+1:nowYm(),pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
@@ -766,6 +795,8 @@ app.addEventListener('click',function(ev){
 });
 app.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target;if(f.getAttribute('data-form'))run(function(){return submit(f);});});
 app.addEventListener('change',function(ev){var el=ev.target;run(function(){return change(el);});});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&phase==='app'&&!pending&&(role==='member'||coachPage==='list')&&!pinStage&&!openCardio)run(async function(){await reload();render(true);});});
+app.addEventListener('input',function(ev){if(ev.target.id==='ch-in')chatDraft=ev.target.value;});
+setInterval(function(){pollChat().catch(function(){});},15000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&phase==='app'&&!pending&&(role==='member'||coachPage==='list')&&!pinStage&&!openCardio&&!chatDraft)run(async function(){await reload();render(true);});});
 window.__kunaba={ready:boot(),idle:function(){return chain;}};
 })();
