@@ -126,6 +126,7 @@ Object.assign(T.mn,{
  lb:'Уралдаан', lbOn:'Уралдаан зарлах', lbOff:'Уралдааныг дуусгах', lbName:'Уралдааны нэр (заавал биш)', lbNote:'Зарласан үед л гишүүдэд самбар харагдана. Бусдын нэр зөвхөн эхний үсгээр гарна.', lbLive:'Уралдаан явагдаж байна', lbOffNow:'Одоогоор уралдаан зарлагдаагүй.', lbYou:'та', lbEmpty:'Одоогоор оролцогч алга.', lbPrivacy:'Бусад гишүүдэд таны нэрийн эхний үсэг, биелэлт, оноо л харагдана. Жин, хэмжээ, хоол, төлбөр харагдахгүй.', lbStarted:'Уралдаан зарлагдлаа. Гишүүдэд самбар харагдана.', lbEnded:'Уралдаан дууслаа. Самбар гишүүдэд харагдахаа болилоо.', lbSee:'Самбар харах',
  incT:'Орлого', incPaid:'Төлөгдсөн', incDue:'Хүлээгдэж буй', incNone:'Энэ сард багц бүртгэгдээгүй.', incUnpaid:'Төлөөгүй', incNext:'Дараа сар', incNote:'Багцын саруудад тэмдэглэснээс тооцсон дүн.', streak1:'долоо хоног дараалан бүрэн биелүүлсэн',
  scT:'Ирэх 7 хоногийн хичээл', scNone:'Ирэх 7 хоногт товлосон хичээл алга. Гишүүний “Хөтөлбөр зохиох” хуудсанд хичээлийн өдрүүдийг сонгоно.', scToday:'Өнөөдөр', scLeaves:'Чөлөө авсан өдрүүд',
+ slogan:'Өдөр бүр нэг алхам урагш',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -147,6 +148,7 @@ Object.assign(T.en,{
  lb:'Contest', lbOn:'Announce a contest', lbOff:'End the contest', lbName:'Contest name (optional)', lbNote:'Members see the board only while a contest is announced. Other names show as an initial only.', lbLive:'A contest is running', lbOffNow:'No contest is announced right now.', lbYou:'you', lbEmpty:'No participants yet.', lbPrivacy:'Other members see only your initial, completion and points. Weight, measurements, meals and payments are never shown.', lbStarted:'Contest announced. Members can see the board.', lbEnded:'Contest ended. Members no longer see the board.', lbSee:'View board',
  incT:'Income', incPaid:'Paid', incDue:'Pending', incNone:'No packages registered for this month.', incUnpaid:'Unpaid', incNext:'Next month', incNote:'Calculated from what you marked under package months.', streak1:'weeks fully completed in a row',
  scT:'Sessions in the next 7 days', scNone:'No sessions in the next 7 days. Pick session days on a member\'s “Build program” page.', scToday:'Today', scLeaves:'Days on leave',
+ slogan:'One step forward, every day',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -366,7 +368,7 @@ function langBtn(){return '<button class="btn" data-act="lang">'+t('lang')+'</bu
 function errLine(m){return m?'<div style="color:var(--gold);font-weight:600" role="alert">'+m+'</div>':'';}
 function loginView(){
  return '<form class="scroll" data-form="login" novalidate style="gap:14px;padding-top:28px"><div class="row" style="justify-content:flex-end">'+langBtn()+'</div>'+
-  '<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'<div class="muted">'+t('lTitle')+'</div></div>'+
+  '<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'<div style="color:var(--soft);font-size:15px;font-weight:600;text-align:center">'+t('slogan')+'</div></div>'+
   field('li-email',t('email'),'<input id="li-email" type="email" inputmode="email" autocomplete="username">')+
   field('li-pass',t('lPass'),'<input id="li-pass" type="password" autocomplete="current-password">')+
   errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('lBtn')+'</button>'+

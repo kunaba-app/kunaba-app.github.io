@@ -25,7 +25,7 @@ async function login(e,p){await setv('li-email',e);await setv('li-pass',p);await
 const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
 (async()=>{
  await open();
- assert($('#li-email'),'login screen first');
+ assert($('#li-email'),'login screen first');assert(text().includes('Өдөр бүр нэг алхам урагш'),'slogan on login');
  await login('coach@x.mn','wrong');assert(text().includes('буруу'),'wrong password message');
  await login('coach@x.mn','coachpass');assert(text().includes('Миний гишүүд · 0'),'coach list: '+text().slice(0,80));
  // add member
