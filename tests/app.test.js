@@ -112,6 +112,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');
  await setv('ms-weight','78');await setv('ms-waist','90');await setv('ms-arm','35.5');await submit('addMeasure');assert.equal(db.t.programs[0].data.measures.length,2);
  await act('mBackTo');await act('builder');await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');
+ {const mt=doc.querySelector('[data-mt="1"]');await chg(mt,'13:00');const m0=doc.querySelector('[data-mt="0"]');await chg(m0,'08:30');assert.deepEqual(db.t.programs[0].data.meal.times,['08:30','13:00'],'meal times saved sorted');assert(db.t.programs[0].data.meal.text.includes('өндөг'),'meal text kept');}
  assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // contest: announce from the coach list
  await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('Ирэх 7 хоногийн хичээл'),'schedule card');{const L=db.t.leaves[0].session_day;const inWeek=(new Date(L+'T23:59:59')-Date.now())<7*864e5;assert(!inWeek||doc.querySelector('.pill.blue'),'leave marked in coach schedule');}assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
@@ -126,7 +127,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('cBack');await act('logout');
  // member after new week: points stay (86 + 50 bonus? no bonus since rev changed before all done... bonus was earned on previous rev)
  await login('saruul@mail.mn','secret1');
- assert(text().includes('0 / 3'),'member tasks reset');assert(doc.querySelector('.tabs .pill'),'member sees unread badge');
+ assert(text().includes('0 / 3'),'member tasks reset');
+ await act('nOn');assert(toast().includes('дэмжихгүй'),'no push support message in this test browser');assert(doc.querySelector('.tabs .pill'),'member sees unread badge');
  assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,5);
  await click('[data-act="go"][data-v="board"]');assert(text().includes('Саруул · та'),'own row named');assert(text().includes('186'),'board points');await click('[data-act="go"][data-v="home"]');
  assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Өглөө: өндөг'));assert(text().includes('<b>Орой</b>'),'meal text shown as plain text, not HTML');

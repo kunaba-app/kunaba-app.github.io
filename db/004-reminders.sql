@@ -53,6 +53,23 @@ $$;
 revoke execute on function public.push_public_key() from public, anon;
 grant execute on function public.push_public_key() to authenticated;
 
+-- Сануулга илгээгч сервер програмд (service_role) хэрэгтэй хамгийн бага эрх.
+grant usage on schema public to service_role;
+grant select, update on public.push_config to service_role;
+grant select, delete on public.push_subs to service_role;
+grant select, insert on public.push_log to service_role;
+grant select on public.members, public.programs, public.progress, public.leaves to service_role;
+
+-- 5 минут тутам сануулга илгээгчийг дуудна.
+select cron.unschedule(jobid) from cron.job where jobname = 'kunaba-reminders';
+select cron.schedule('kunaba-reminders', '*/5 * * * *', $cron$
+  select net.http_post(
+    url := 'https://asspafenydsxstzjzamd.supabase.co/functions/v1/reminders',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', (select cron_secret from public.push_config where id = 1)),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 25000);
+$cron$);
+
 select 'MIGRATION 004 OK' as result,
   (select count(*) from pg_extension where extname in ('pg_cron', 'pg_net')) as extensions,
   (select count(*) from public.push_config) as config_rows;

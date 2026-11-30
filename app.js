@@ -128,6 +128,7 @@ Object.assign(T.mn,{
  scT:'Ирэх 7 хоногийн хичээл', scNone:'Ирэх 7 хоногт товлосон хичээл алга. Гишүүний “Хөтөлбөр зохиох” хуудсанд хичээлийн өдрүүдийг сонгоно.', scToday:'Өнөөдөр', scLeaves:'Чөлөө авсан өдрүүд',
  slogan:'Өдөр бүр нэг алхам урагш',
  chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
+ nOn:'Сануулга асаах', nOff:'Сануулга унтраах', nOk:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээлээ.', nOkNoTest:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээгдсэнгүй, дараа дахин оролдоно уу.', nOffOk:'Сануулга унтарлаа.', nDenied:'Мэдэгдэл хаалттай байна. Утасны тохиргооноос Kunaba-д мэдэгдэл зөвшөөрнө үү.', nNoSupport:'Энэ хөтөч мэдэгдэл дэмжихгүй байна. iPhone дээр эхлээд Kunaba-г нүүр дэлгэцэд нэмээд, тэндээс нээнэ үү.', nNotReady:'Сануулгын сервер бэлэн болоогүй байна. Багшдаа мэдэгдэнэ үү.', nHint:'Ус, хоол, хичээлийн сануулга энэ утсанд ирнэ. Шөнө 22:00-оос өглөө 08:00 хүртэл ирэхгүй.', mealTimes:'Хоолны цагууд (сануулга 30 минутын өмнө очно)', mealTime:'Хоолны цаг',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -151,6 +152,7 @@ Object.assign(T.en,{
  scT:'Sessions in the next 7 days', scNone:'No sessions in the next 7 days. Pick session days on a member\'s “Build program” page.', scToday:'Today', scLeaves:'Days on leave',
  slogan:'One step forward, every day',
  chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
+ nOn:'Turn on reminders', nOff:'Turn off reminders', nOk:'Reminders are on. A test notification was sent.', nOkNoTest:'Reminders are on. The test notification was not sent; try again later.', nOffOk:'Reminders are off.', nDenied:'Notifications are blocked. Allow notifications for Kunaba in your phone settings.', nNoSupport:'This browser does not support notifications. On iPhone, first add Kunaba to the Home Screen and open it from there.', nNotReady:'The reminder server is not ready yet. Tell your coach.', nHint:'Water, meal and session reminders arrive on this phone. None between 22:00 and 08:00.', mealTimes:'Meal times (the reminder arrives 30 minutes before)', mealTime:'Meal time',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -195,7 +197,7 @@ var chain=Promise.resolve(), pending=0;
 function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(window.console)console.error(e);toast(errMsg(e));try{await reload();}catch(e2){}render(true);}).then(function(){pending--;});return chain;}
 
 /* ---------- data ---------- */
-function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||''}};}
+function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||'',times:(d.meal&&Array.isArray(d.meal.times)?d.meal.times:[]).filter(function(x){return /^\d\d:\d\d$/.test(x);}).slice(0,3)}};}
 function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,streak:d.streak>0?Math.floor(d.streak):0,profile:d.profile||{},daily:d.daily||{}};}
 function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[],msgs:[]};}
 var chatDraft='';
@@ -248,7 +250,7 @@ async function enter(fromBoot){
  try{
   var c=await q(sb.from('coaches').select('user_id').eq('user_id',user.id).maybeSingle());
   if(c){role='coach';cur=null;coachPage='list';await loadCoach();phase='app';}
-  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);}else{role=null;phase='claim';}}
+  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);await pushState();}else{role=null;phase='claim';}}
  }catch(e){if(window.console)console.error(e);phase='error';}
  if(phase==='app'&&fromBoot&&pinRec())phase='lock';
  render(false);
@@ -455,7 +457,7 @@ function homeView(){
  var c=me, ts=tasks(c), doneN=ts.filter(function(k){return isDone(c,k);}).length, pct=pctOf(c);
  var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
  var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
-  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div>';
+  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn'+(pushOn?'':' gold')+'" data-act="'+(pushOn?'nOff':'nOn')+'">'+(pushOn?t('nOff'):t('nOn'))+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small">'+t('nHint')+'</div>';
  return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+(c.pr.streak>0?' · <span class="num">'+c.pr.streak+'</span> '+t('streak1'):'')+'</div></div></div>'+
@@ -512,6 +514,33 @@ function historyList(c){
    (Array.isArray(h.items)?h.items:[]).map(itemLine).join('')+(h.note?'<div class="muted small" style="margin-top:10px">'+t('noteLbl')+': '+esc(h.note)+'</div>':'')+'</div>';}).join('');
 }
 function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
+
+/* ---------- reminders (push notifications) ---------- */
+var pushOn=false;
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function b64uToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var raw=atob(s),a=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a;}
+function bytesToB64u(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function pushState(){pushOn=false;if(!pushSupported()||role!=='member')return;try{var reg=await navigator.serviceWorker.getRegistration();var sub=reg&&await reg.pushManager.getSubscription();pushOn=!!sub&&Notification.permission==='granted';}catch(e){}}
+async function pushEnable(){
+ if(!pushSupported()){toast(t('nNoSupport'));return;}
+ var perm=await Notification.requestPermission();if(perm!=='granted'){toast(t('nDenied'));return;}
+ var reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+ var key=await q(sb.rpc('push_public_key'));
+ if(!key){try{await sb.functions.invoke('reminders',{body:{}});}catch(e){}key=await q(sb.rpc('push_public_key'));}
+ if(!key){toast(t('nNotReady'));return;}
+ var old=await reg.pushManager.getSubscription();if(old){try{await old.unsubscribe();}catch(e){}}
+ var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(key)});
+ var tz='Asia/Ulaanbaatar';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
+ await q(sb.from('push_subs').delete().eq('endpoint',sub.endpoint));
+ await q(sb.from('push_subs').insert({member_id:me.m.id,endpoint:sub.endpoint,p256dh:bytesToB64u(sub.getKey('p256dh')),auth:bytesToB64u(sub.getKey('auth')),tz:tz}));
+ pushOn=true;render(true);
+ var ok=false;try{var r=await sb.functions.invoke('reminders',{body:{test:true}});ok=!r.error&&r.data&&r.data.sent>0;}catch(e){}
+ toast(ok?t('nOk'):t('nOkNoTest'));
+}
+async function pushDisable(){
+ try{var reg=await navigator.serviceWorker.getRegistration();var sub=reg&&await reg.pushManager.getSubscription();if(sub){await q(sb.from('push_subs').delete().eq('endpoint',sub.endpoint));await sub.unsubscribe();}}catch(e){}
+ pushOn=false;render(true);toast(t('nOffOk'));
+}
 
 /* ---------- chat ---------- */
 function chatList(c){
@@ -610,7 +639,7 @@ function builderView(){
   '<div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+c.prog.schedule.time+'">')+'</div></div>'+
   '<h2>'+t('bTasks')+' · '+ts.length+'</h2>'+(rows||'<div class="card muted">'+t('bNoTasks')+'</div>')+
   '<div class="row"><button class="btn primary" data-act="tAddW">'+t('bAddW')+'</button><button class="btn" data-act="tAddC">'+t('bAddC')+'</button></div>'+
-  '<div class="card">'+field('b-meal',t('mealT'),'<textarea id="b-meal" maxlength="1000" style="min-height:120px">'+esc(c.prog.meal.text)+'</textarea>')+'<div class="muted small" style="margin-top:8px">'+t('mealHint')+'</div></div>'+
+  '<div class="card">'+field('b-meal',t('mealT'),'<textarea id="b-meal" maxlength="1000" style="min-height:120px">'+esc(c.prog.meal.text)+'</textarea>')+'<div class="muted small" style="margin-top:8px">'+t('mealHint')+'</div><div class="muted small" style="margin-top:12px">'+t('mealTimes')+'</div><div class="row" style="margin-top:8px">'+[0,1,2].map(function(i){return '<input type="time" aria-label="'+t('mealTime')+' '+(i+1)+'" data-mt="'+i+'" value="'+(c.prog.meal.times[i]||'')+'" style="flex:1;min-width:0;height:44px;border-radius:10px;border:0;background:var(--raise);padding:0 8px;font-size:15px;color:inherit">';}).join('')+'</div></div>'+
   '<div class="card"><div class="muted small">'+t('bWeekNote')+'</div><button class="btn'+(confirmWeek?' gold':'')+'" data-act="week" style="margin-top:10px">'+(confirmWeek?t('bWeek2'):t('bWeek'))+'</button></div></div>';
 }
 function numField(i,f,label,v){var id='ex-'+i+'-'+f;return '<label class="field grow" for="'+id+'">'+label+'<input id="'+id+'" type="number" inputmode="decimal" min="0" data-i="'+i+'" data-f="'+f+'" data-d="1" value="'+v+'"></label>';}
@@ -677,6 +706,8 @@ async function click(b){
  else if(act==='retry'){await enter(false);}
  else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
+ else if(act==='nOn'){await pushEnable();}
+ else if(act==='nOff'){await pushDisable();}
  else if(act==='pinSet'){pinStage='new';entry='';render(true);}
  else if(act==='pinCancel'){pinStage=null;entry='';render(true);}
  else if(act==='pinOff'){try{localStorage.removeItem('kunaba-pin');}catch(e){}toast(t('pinRemoved'));render(true);}
@@ -779,6 +810,7 @@ async function change(el){
  var f=el.getAttribute('data-f'), d=el.getAttribute('data-d'), c=cur, k, v;
  if(el.id==='b-focus'){k=taskById(c,taskId);k.focus=FOCUS.indexOf(el.value)>=0?el.value:'full';await saveProg(c);}
  else if(el.id==='b-note'){k=taskById(c,taskId);k.note=el.value.trim();await saveProg(c);}
+ else if(el.getAttribute('data-mt')!=null){var cur3=[0,1,2].map(function(i){var x=app.querySelector('[data-mt="'+i+'"]');return x?x.value:'';}).filter(function(x){return /^\d\d:\d\d$/.test(x);}).sort();c.prog.meal.times=cur3;await saveProg(c);}
  else if(el.id==='b-meal'){c.prog.meal.text=el.value.trim();await saveProg(c);}
  else if(el.id==='b-time'){if(/^\d\d:\d\d$/.test(el.value)){c.prog.schedule.time=el.value;await saveProg(c);}}
  else if(el.id==='s-note'){draftNote=el.value.trim();saveDraft();}
