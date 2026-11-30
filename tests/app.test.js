@@ -111,7 +111,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('mBackTo');await act('builder');await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');
  assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // contest: announce from the coach list
- await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
+ await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('Ирэх 7 хоногийн хичээл'),'schedule card');{const L=db.t.leaves[0].session_day;const inWeek=(new Date(L+'T23:59:59')-Date.now())<7*864e5;assert(!inWeek||doc.querySelector('.pill.blue'),'leave marked in coach schedule');}assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
  await setv('lb-title','12-р сарын уралдаан');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,true);assert.equal(db.t.coach_library[0].custom.length,1,'library kept');
  await act('lbSee');assert(text().includes('С.'),'coach sees board');
  await act('mOpen');

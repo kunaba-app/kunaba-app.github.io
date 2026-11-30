@@ -125,6 +125,7 @@ Object.assign(T.mn,{
  mOpenMs:'Биеийн хэмжээ', msTitle:'Биеийн хэмжээ', msDate:'Огноо', m_weight:'Жин', m_chest:'Цээж', m_waist:'Бүсэлхий', m_hip:'Ташаа', m_thigh:'Гуя', m_arm:'Бугалга', cmU:'см', kgU:'кг', msAdd:'Хэмжилт хадгалах', msSaved:'Хэмжилт хадгалагдлаа. Гишүүний нүүр хуудсанд харагдана.', msEmpty:'Дор хаяж нэг хэмжээ оруулна уу.', msNone:'Хэмжилт алга. Эхний хэмжилтээ дээрээс оруулна уу.', msHint:'Хоосон орхисон талбар хадгалагдахгүй. Ижил огноогоор дахин хадгалбал тэр өдрийн хэмжилт солигдоно.', msDel:'Устгах', msDel2:'Баталгаажуулах', msFirst:'Эхний хэмжилт бүртгэгдлээ. Дараагийн хэмжилтээс өөрчлөлт харагдана.', msPrivate:'Зөвхөн танд болон багшид тань харагдана.', msList:'Өмнөх хэмжилтүүд', mealT:'Хоолны зөвлөгөө', mealHint:'Энд бичсэн зөвлөгөө гишүүний нүүр хуудсанд харагдана.', dailyT:'Өнөөдөр', dWater:'Усаа уусан', dMeal:'Хоолоо дагасан', dOk:'Тэмдэглэгдлээ! +10 оноо',
  lb:'Уралдаан', lbOn:'Уралдаан зарлах', lbOff:'Уралдааныг дуусгах', lbName:'Уралдааны нэр (заавал биш)', lbNote:'Зарласан үед л гишүүдэд самбар харагдана. Бусдын нэр зөвхөн эхний үсгээр гарна.', lbLive:'Уралдаан явагдаж байна', lbOffNow:'Одоогоор уралдаан зарлагдаагүй.', lbYou:'та', lbEmpty:'Одоогоор оролцогч алга.', lbPrivacy:'Бусад гишүүдэд таны нэрийн эхний үсэг, биелэлт, оноо л харагдана. Жин, хэмжээ, хоол, төлбөр харагдахгүй.', lbStarted:'Уралдаан зарлагдлаа. Гишүүдэд самбар харагдана.', lbEnded:'Уралдаан дууслаа. Самбар гишүүдэд харагдахаа болилоо.', lbSee:'Самбар харах',
  incT:'Орлого', incPaid:'Төлөгдсөн', incDue:'Хүлээгдэж буй', incNone:'Энэ сард багц бүртгэгдээгүй.', incUnpaid:'Төлөөгүй', incNext:'Дараа сар', incNote:'Багцын саруудад тэмдэглэснээс тооцсон дүн.', streak1:'долоо хоног дараалан бүрэн биелүүлсэн',
+ scT:'Ирэх 7 хоногийн хичээл', scNone:'Ирэх 7 хоногт товлосон хичээл алга. Гишүүний “Хөтөлбөр зохиох” хуудсанд хичээлийн өдрүүдийг сонгоно.', scToday:'Өнөөдөр', scLeaves:'Чөлөө авсан өдрүүд',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -145,6 +146,7 @@ Object.assign(T.en,{
  mOpenMs:'Body measurements', msTitle:'Body measurements', msDate:'Date', m_weight:'Weight', m_chest:'Chest', m_waist:'Waist', m_hip:'Hips', m_thigh:'Thigh', m_arm:'Arm', cmU:'cm', kgU:'kg', msAdd:'Save measurement', msSaved:"Measurement saved. It shows on the member's home.", msEmpty:'Enter at least one value.', msNone:'No measurements yet. Enter the first one above.', msHint:'Empty fields are not saved. Saving again with the same date replaces that day.', msDel:'Delete', msDel2:'Confirm', msFirst:'First measurement recorded. Changes show from the next one.', msPrivate:'Visible only to you and your coach.', msList:'Earlier measurements', mealT:'Meal advice', mealHint:"What you write here shows on the member's home.", dailyT:'Today', dWater:'Drank my water', dMeal:'Followed my meals', dOk:'Marked! +10 pts',
  lb:'Contest', lbOn:'Announce a contest', lbOff:'End the contest', lbName:'Contest name (optional)', lbNote:'Members see the board only while a contest is announced. Other names show as an initial only.', lbLive:'A contest is running', lbOffNow:'No contest is announced right now.', lbYou:'you', lbEmpty:'No participants yet.', lbPrivacy:'Other members see only your initial, completion and points. Weight, measurements, meals and payments are never shown.', lbStarted:'Contest announced. Members can see the board.', lbEnded:'Contest ended. Members no longer see the board.', lbSee:'View board',
  incT:'Income', incPaid:'Paid', incDue:'Pending', incNone:'No packages registered for this month.', incUnpaid:'Unpaid', incNext:'Next month', incNote:'Calculated from what you marked under package months.', streak1:'weeks fully completed in a row',
+ scT:'Sessions in the next 7 days', scNone:'No sessions in the next 7 days. Pick session days on a member\'s “Build program” page.', scToday:'Today', scLeaves:'Days on leave',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -513,6 +515,16 @@ function contestCard(){
   '<div class="muted small">'+t('lbNote')+'</div><div class="row" style="flex-wrap:wrap">'+(CONTEST.on?'<button class="btn" type="button" data-act="lbSee">'+t('lbSee')+'</button>':'')+'<button class="btn'+(CONTEST.on?'':' gold')+'" type="submit">'+(CONTEST.on?t('lbOff'):t('lbOn'))+'</button></div></form>';
 }
 
+function scheduleCard(){
+ var now=new Date(), end=now.getTime()+7*24*3600*1000, items=[];
+ C.members.forEach(function(c){if(!c.m.active||!c.m.user_id)return;upcoming(c).forEach(function(d){if(d.getTime()<=end)items.push({d:d,c:c,leave:c.leaves.indexOf(ymd(d))>=0});});});
+ items.sort(function(a,b){return a.d-b.d;});
+ if(!items.length)return '<div class="card"><h2>'+t('scT')+'</h2><div class="muted small" style="margin-top:8px">'+t('scNone')+'</div></div>';
+ var out='', last='';
+ items.forEach(function(it){var key=ymd(it.d);if(key!==last){last=key;out+='<div class="muted small" style="margin-top:12px;font-weight:700;color:'+(key===ymd(now)?'var(--green)':'var(--soft)')+'">'+(key===ymd(now)?t('scToday')+' · ':'')+dayLabel(it.d)+'</div>';}
+  out+='<div class="row" style="margin-top:8px"><b class="num" style="width:52px;color:'+(it.leave?'var(--blue)':'var(--green)')+'">'+p2(it.d.getHours())+':'+p2(it.d.getMinutes())+'</b><span class="grow"'+(it.leave?' style="color:var(--muted);text-decoration:line-through"':'')+'>'+esc(nameOf(it.c))+'</span>'+(it.leave?'<span class="pill blue">'+t('lgL')+'</span>':'')+'</div>';});
+ return '<div class="card"><h2>'+t('scT')+'</h2>'+out+'</div>';
+}
 function money(n){return n.toLocaleString('en-US')+' ₮';}
 function incomeCard(){
  var ym=nowYm(), paid=0, due=0, next=0, un=[];
@@ -541,7 +553,7 @@ function coachList(){
  return '<div class="scroll"><div><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+
   '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
   (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>')+
-  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+incomeCard()+contestCard()+
+  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+scheduleCard()+incomeCard()+contestCard()+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div></div>';
 }
 function memberPage(){
@@ -555,6 +567,7 @@ function memberPage(){
   '<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'+
   field('mo-pack',t('cAddMonth')+': '+monthLabel(nextYm),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
   '<label class="check" for="mo-paid"><input id="mo-paid" type="checkbox" checked>'+t('cPaidNow')+'</label><button class="btn primary" type="submit">'+t('cAddMonth')+'</button></form></div>'+
+  (c.leaves.length?'<div class="card"><h2>'+t('scLeaves')+' · '+c.leaves.length+'</h2><div class="muted small num" style="margin-top:8px">'+c.leaves.slice().sort().map(esc).join(' · ')+'</div></div>':'')+
   (c.sessions.length?'<h2>'+t('hist')+'</h2>'+historyList(c):'')+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+(joined?'<button class="btn" data-act="mActive">'+(c.m.active?t('mOff'):t('mOn'))+'</button>':'<button class="btn'+(confirmDel?' gold':'')+'" data-act="mDel">'+(confirmDel?t('mDel2'):t('mDel'))+'</button>')+'</div></div>';
 }
