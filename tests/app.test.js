@@ -97,6 +97,19 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert(text().includes('Хийсэн хөдөлгөөн · 2'),'draft survived the failure');
  await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
  assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));{const now=new Date(),pre=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);const lm=db.t.leaves.filter(l=>l.session_day.slice(0,7)===pre).length;assert(text().includes((11-lm)+' үлдсэн'),'left count');}
+ // body measurements + meal advice
+ await act('measure');await submit('addMeasure');assert(toast().includes('нэг хэмжээ'),'empty measurement refused');
+ await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');
+ assert(text().includes('Эхний хэмжилт'),'single measurement note');
+ await setv('ms-weight','78');await setv('ms-waist','90');await setv('ms-arm','35.5');await submit('addMeasure');
+ assert.equal(db.t.programs[0].data.measures.length,2);assert.equal(db.t.programs[0].data.measures[0].weight,82.4);
+ assert(text().includes('Бүсэлхий −6 см'),'waist diff');assert(text().includes('Бугалга +1.5 см'));assert(text().includes('Жин −4.4 кг'));
+ await setv('ms-d','2026-09-01');await setv('ms-waist','97');await submit('addMeasure');assert.equal(db.t.programs[0].data.measures.length,2,'same date replaces');
+ await act('msDel');assert.equal(db.t.programs[0].data.measures.length,2);await act('msDel');assert.equal(db.t.programs[0].data.measures.length,1,'delete needs two taps');
+ await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');
+ await setv('ms-weight','78');await setv('ms-waist','90');await setv('ms-arm','35.5');await submit('addMeasure');assert.equal(db.t.programs[0].data.measures.length,2);
+ await act('mBackTo');await act('builder');await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');
+ assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // new week
  await act('builder');await act('week');await act('week');
  assert(db.t.programs[0].data.rev>P.rev);
@@ -106,7 +119,10 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // member after new week: points stay (86 + 50 bonus? no bonus since rev changed before all done... bonus was earned on previous rev)
  await login('saruul@mail.mn','secret1');
  assert(text().includes('0 / 3'),'member tasks reset');
- const pts=db.t.progress[0].data.points;assert(pts===86||pts===136,'points '+pts);
+ assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Өглөө: өндөг'));assert(text().includes('<b>Орой</b>'),'meal text shown as plain text, not HTML');
+ {const before=db.t.progress[0].data.points;await click('[data-act="daily"][data-k="water"]');assert.equal(db.t.progress[0].data.points,before+10);
+  assert(doc.querySelector('[data-act="daily"][data-k="water"]').disabled,'water once a day');await click('[data-act="daily"][data-k="meal"]');assert.equal(db.t.progress[0].data.points,before+20);db.t.progress[0].data.points=before;}
+ await act('refresh');const pts=db.t.progress[0].data.points;assert(pts===86||pts===136,'points '+pts);
  // reopen app keeps the session
  await open();assert(text().includes('Саруул'),'session restored');
  // second signup with same email is refused

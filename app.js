@@ -122,6 +122,7 @@ Object.assign(T.mn,{
  bTasks:'Долоо хоногийн даалгавар', bAddW:'+ Дасгал', bAddC:'+ Кардио', bEdit:'Засах', bWeek:'Шинэ долоо хоног эхлүүлэх', bWeek2:'Баталгаажуулах: биелэлтийг тэглэх',
  bWeekNote:'Шинэ долоо хоног эхлүүлэхэд гишүүний энэ долоо хоногийн биелэлт тэглэгдэнэ. Оноо, түүх хэвээр үлдэнэ.', bWeekOk:'Шинэ долоо хоног эхэллээ.',
  bDays:'Багштай хичээлийн өдрүүд', bTime:'Хичээлийн цаг', bCardioMin:'Кардио, минут', bDone:'Болсон', bNoTasks:'Даалгавар алга. Доорх товчоор нэмнэ үү.', bSched:'Хичээлийн хуваарь',
+ mOpenMs:'Биеийн хэмжээ', msTitle:'Биеийн хэмжээ', msDate:'Огноо', m_weight:'Жин', m_chest:'Цээж', m_waist:'Бүсэлхий', m_hip:'Ташаа', m_thigh:'Гуя', m_arm:'Бугалга', cmU:'см', kgU:'кг', msAdd:'Хэмжилт хадгалах', msSaved:'Хэмжилт хадгалагдлаа. Гишүүний нүүр хуудсанд харагдана.', msEmpty:'Дор хаяж нэг хэмжээ оруулна уу.', msNone:'Хэмжилт алга. Эхний хэмжилтээ дээрээс оруулна уу.', msHint:'Хоосон орхисон талбар хадгалагдахгүй. Ижил огноогоор дахин хадгалбал тэр өдрийн хэмжилт солигдоно.', msDel:'Устгах', msDel2:'Баталгаажуулах', msFirst:'Эхний хэмжилт бүртгэгдлээ. Дараагийн хэмжилтээс өөрчлөлт харагдана.', msPrivate:'Зөвхөн танд болон багшид тань харагдана.', msList:'Өмнөх хэмжилтүүд', mealT:'Хоолны зөвлөгөө', mealHint:'Энд бичсэн зөвлөгөө гишүүний нүүр хуудсанд харагдана.', dailyT:'Өнөөдөр', dWater:'Усаа уусан', dMeal:'Хоолоо дагасан', dOk:'Тэмдэглэгдлээ! +10 оноо',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -139,6 +140,7 @@ Object.assign(T.en,{
  bTasks:"This week's tasks", bAddW:'+ Workout', bAddC:'+ Cardio', bEdit:'Edit', bWeek:'Start a new week', bWeek2:'Confirm: reset completion',
  bWeekNote:"Starting a new week resets the member's completion for this week. Points and history stay.", bWeekOk:'New week started.',
  bDays:'Coach session days', bTime:'Session time', bCardioMin:'Cardio, minutes', bDone:'Done', bNoTasks:'No tasks. Add one with the buttons below.', bSched:'Session schedule',
+ mOpenMs:'Body measurements', msTitle:'Body measurements', msDate:'Date', m_weight:'Weight', m_chest:'Chest', m_waist:'Waist', m_hip:'Hips', m_thigh:'Thigh', m_arm:'Arm', cmU:'cm', kgU:'kg', msAdd:'Save measurement', msSaved:"Measurement saved. It shows on the member's home.", msEmpty:'Enter at least one value.', msNone:'No measurements yet. Enter the first one above.', msHint:'Empty fields are not saved. Saving again with the same date replaces that day.', msDel:'Delete', msDel2:'Confirm', msFirst:'First measurement recorded. Changes show from the next one.', msPrivate:'Visible only to you and your coach.', msList:'Earlier measurements', mealT:'Meal advice', mealHint:"What you write here shows on the member's home.", dailyT:'Today', dWater:'Drank my water', dMeal:'Followed my meals', dOk:'Marked! +10 pts',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -147,6 +149,7 @@ var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl===
 var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
 var phase='loading', user=null, role=null, me=null, C=null, cur=null;
 var view='home', taskId=null, openCardio=null, coachPage='list', libCat='legs', editKey=null, addOpen=false, addErr='', su=null, forgot=false, confirmDel=false, confirmWeek=false, authErr='', claimErr='';
+var msDelKey=null;
 var entry='', pinErr=false, pinStage=null, pinFirst='';
 var LIBX={custom:[],rename:{}}, draft=[], draftNote='';
 
@@ -180,8 +183,8 @@ var chain=Promise.resolve(), pending=0;
 function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(window.console)console.error(e);toast(errMsg(e));try{await reload();}catch(e2){}render(true);}).then(function(){pending--;});return chain;}
 
 /* ---------- data ---------- */
-function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[]};}
-function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,profile:d.profile||{}};}
+function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||''}};}
+function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,profile:d.profile||{},daily:d.daily||{}};}
 function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[]};}
 function sortMonths(c){c.months=c.months.filter(function(x){return x.ym>=nowYm();}).sort(function(a,b){return a.ym-b.ym;});}
 async function loadMember(){
@@ -309,6 +312,44 @@ function renameCard(){
  return '<div class="card"><h2>'+t('rTitle')+' · '+t('cat_'+libCat)+'</h2>'+rows+'</div>';
 }
 
+
+/* ---------- body measurements ---------- */
+var MF=['weight','chest','waist','hip','thigh','arm'];
+function fmtDiff(v){var r=Math.round(v*10)/10;return (r>0?'+':r<0?'−':'')+Math.abs(r);}
+function msLine(m){return MF.filter(function(f){return m[f]!=null;}).map(function(f){return t('m_'+f)+' '+m[f]+' '+(f==='weight'?t('kgU'):t('cmU'));}).join(' · ');}
+function shortDate(d){var a=String(d).split('-');return a.length===3?(+a[1])+'/'+(+a[2]):esc(d);}
+function bodyCard(c){
+ var ms=c.prog.measures;if(!ms.length)return '';
+ var a=ms[0], b=ms[ms.length-1];
+ if(ms.length<2)return '<div class="card"><h2>'+t('body')+'</h2><div class="muted small num" style="margin-top:8px">'+shortDate(a.d)+' · '+msLine(a)+'</div><div class="muted small" style="margin-top:8px">'+t('msFirst')+'</div></div>';
+ var diff=function(f){return a[f]!=null&&b[f]!=null?b[f]-a[f]:null;};
+ var pos={arm:'left:0;top:66px',thigh:'left:0;top:160px',chest:'right:0;top:52px',waist:'right:0;top:92px',hip:'right:0;top:132px'};
+ var tags=['arm','thigh','chest','waist','hip'].map(function(f){var d=diff(f);return d==null?'':'<span class="tag'+(d>0?' b':'')+'" style="'+pos[f]+'">'+t('m_'+f)+' '+fmtDiff(d)+' '+t('cmU')+'</span>';}).join('');
+ var lost=diff('waist')<0||diff('hip')<0, w=diff('weight');
+ return '<div class="card"><div class="row" style="justify-content:space-between"><h2>'+t('body')+'</h2>'+(w==null?'':'<span class="pill'+(w>0?' blue':'')+'">'+t('m_weight')+' '+fmtDiff(w)+' '+t('kgU')+'</span>')+'</div>'+
+ '<div class="bodymap" style="margin-top:8px"><svg aria-hidden="true" width="126" height="300" viewBox="0 0 160 380">'+
+ (lost?'<g fill="#C6F135" fill-opacity=".6" stroke="#C6F135" stroke-width="1.2" stroke-dasharray="4 3"><path d="M80 104 L52 104 Q49 118 47 134 Q43 152 42 174 Q40 202 46 234 L54 290 L76 250 L80 196 Z"/><path transform="translate(160,0) scale(-1,1)" d="M80 104 L52 104 Q49 118 47 134 Q43 152 42 174 Q40 202 46 234 L54 290 L76 250 L80 196 Z"/></g>':'')+
+ '<g fill="#161A1B" stroke="#C9D1CE" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="80" cy="30" rx="17" ry="21"/><path d="M80 52 L73 52 L73 60 Q60 66 50 70 Q42 74 41 88 L32 130 Q29 150 26 175 Q25 186 30 188 Q34 186 35 176 L41 138 L50 104 L52 104 Q54 118 56 132 Q52 150 50 172 Q48 200 52 232 L56 290 Q56 320 58 350 L56 366 L70 366 L70 350 Q74 300 76 250 L80 196"/><path transform="translate(160,0) scale(-1,1)" d="M80 52 L73 52 L73 60 Q60 66 50 70 Q42 74 41 88 L32 130 Q29 150 26 175 Q25 186 30 188 Q34 186 35 176 L41 138 L50 104 L52 104 Q54 118 56 132 Q52 150 50 172 Q48 200 52 232 L56 290 Q56 320 58 350 L56 366 L70 366 L70 350 Q74 300 76 250 L80 196"/></g>'+
+ (diff('arm')>0?'<g stroke="#7FB0FF" stroke-width="5" stroke-linecap="round"><path d="M40 90 L32 130"/><path d="M120 90 L128 130"/></g>':'')+'</svg>'+tags+
+ '</div><div class="muted small num">'+shortDate(a.d)+' → '+shortDate(b.d)+' · '+t('msPrivate')+'</div></div>';
+}
+function measureView(){
+ var c=cur, ms=c.prog.measures;
+ var inputs=MF.map(function(f){return '<label class="field" for="ms-'+f+'" style="flex:1 1 40%">'+t('m_'+f)+', '+(f==='weight'?t('kgU'):t('cmU'))+'<input id="ms-'+f+'" type="number" inputmode="decimal" min="0" step="0.1" style="width:100%"></label>';}).join('');
+ var list=ms.slice().reverse().map(function(m){return '<div class="task"><div class="grow"><b class="num">'+esc(m.d)+'</b><div class="muted small num">'+msLine(m)+'</div></div><button class="btn'+(msDelKey===m.d?' gold':'')+'" data-act="msDel" data-d="'+esc(m.d)+'">'+(msDelKey===m.d?t('msDel2'):t('msDel'))+'</button></div>';}).join('');
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+esc(nameOf(c))+'</div><h1 style="font-size:20px">'+t('msTitle')+'</h1></div></div>'+
+  '<form class="card" data-form="addMeasure" novalidate style="display:flex;flex-direction:column;gap:12px">'+field('ms-d',t('msDate'),'<input id="ms-d" type="date" value="'+ymd(new Date())+'" max="'+ymd(new Date())+'">')+
+  '<div style="display:flex;flex-wrap:wrap;gap:10px">'+inputs+'</div><div class="muted small">'+t('msHint')+'</div><button class="btn primary" type="submit">'+t('msAdd')+'</button></form>'+
+  bodyCard(c)+'<h2>'+t('msList')+' · '+ms.length+'</h2>'+(list||'<div class="card muted">'+t('msNone')+'</div>')+'</div>';
+}
+function today(){return ymd(new Date());}
+function dailyCard(c){
+ var d=c.pr.daily[today()]||{};
+ var b=function(k,label){return '<button class="btn'+(d[k]?' primary':'')+'" data-act="daily" data-k="'+k+'"'+(d[k]?' disabled':'')+' style="flex:1">'+(d[k]?'✓ ':'')+label+(d[k]?'':' · +10')+'</button>';};
+ return '<div class="card"><h2>'+t('dailyT')+'</h2><div class="row" style="margin-top:10px">'+b('water',t('dWater'))+b('meal',t('dMeal'))+'</div></div>';
+}
+function mealCard(c){return c.prog.meal.text?'<div class="card"><h2>'+t('mealT')+'</h2><div style="white-space:pre-wrap;color:var(--soft);font-size:14px;margin-top:8px">'+esc(c.prog.meal.text)+'</div></div>':'';}
+
 /* ---------- auth views ---------- */
 function langBtn(){return '<button class="btn" data-act="lang">'+t('lang')+'</button>';}
 function errLine(m){return m?'<div style="color:var(--gold);font-weight:600" role="alert">'+m+'</div>':'';}
@@ -392,11 +433,11 @@ function homeView(){
  var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
  var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div>';
- return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+
+ return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+'</div></div></div>'+
   '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
-  (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+settings+'</div>'+tabs();
+  (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+dailyCard(c)+mealCard(c)+settings+'</div>'+tabs();
 }
 function workoutView(){
  var c=me, k=taskById(c,taskId);if(!k||k.type!=='w'||isLed(k)){view='home';return homeView();}
@@ -477,7 +518,7 @@ function memberPage(){
  var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / 3 · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
   '<div class="card" style="background:var(--gold-bg)"><span class="muted small">'+t('code')+'</span><div class="num" style="font-size:24px;font-weight:800;letter-spacing:.08em">'+esc(c.m.invite_code)+'</div><div class="muted small" style="margin-top:8px">'+t('mCodeNote')+'</div></div>';
  return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
-  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button></div>'+
+  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button></div>'+bodyCard(c)+
   '<div class="card"><h2>'+t('cMonths')+'</h2>'+ms+(c.months.length>1?'<button class="btn" data-act="delMonth" style="margin-top:10px">'+t('cRemove')+'</button>':'')+
   '<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'+
   field('mo-pack',t('cAddMonth')+': '+monthLabel(nextYm),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
@@ -497,6 +538,7 @@ function builderView(){
   '<div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+c.prog.schedule.time+'">')+'</div></div>'+
   '<h2>'+t('bTasks')+' · '+ts.length+'</h2>'+(rows||'<div class="card muted">'+t('bNoTasks')+'</div>')+
   '<div class="row"><button class="btn primary" data-act="tAddW">'+t('bAddW')+'</button><button class="btn" data-act="tAddC">'+t('bAddC')+'</button></div>'+
+  '<div class="card">'+field('b-meal',t('mealT'),'<textarea id="b-meal" maxlength="1000" style="min-height:120px">'+esc(c.prog.meal.text)+'</textarea>')+'<div class="muted small" style="margin-top:8px">'+t('mealHint')+'</div></div>'+
   '<div class="card"><div class="muted small">'+t('bWeekNote')+'</div><button class="btn'+(confirmWeek?' gold':'')+'" data-act="week" style="margin-top:10px">'+(confirmWeek?t('bWeek2'):t('bWeek'))+'</button></div></div>';
 }
 function numField(i,f,label,v){var id='ex-'+i+'-'+f;return '<label class="field grow" for="'+id+'">'+label+'<input id="'+id+'" type="number" inputmode="decimal" min="0" data-i="'+i+'" data-f="'+f+'" data-d="1" value="'+v+'"></label>';}
@@ -545,7 +587,7 @@ function render(keepScroll){
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
- else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachList();
+ else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachList();
  else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():homeView();
  app.innerHTML=h;
  sc=app.querySelector('.scroll');if(sc)sc.scrollTop=top;
@@ -586,6 +628,10 @@ async function click(b){
  else if(act==='cBack'){cur=null;coachPage='list';render(false);}
  else if(act==='mBackTo'){coachPage='member';confirmWeek=false;render(false);}
  else if(act==='builder'){coachPage='builder';confirmWeek=false;if(!c.prog.rev){c.prog.rev=Date.now();}render(false);}
+ else if(act==='measure'){msDelKey=null;coachPage='measure';render(false);}
+ else if(act==='msDel'){var md=b.getAttribute('data-d');if(msDelKey!==md){msDelKey=md;render(true);return;}msDelKey=null;c.prog.measures=c.prog.measures.filter(function(x){return x.d!==md;});render(true);await saveProg(c);}
+ else if(act==='daily'){var dk=b.getAttribute('data-k')==='meal'?'meal':'water', td=today(), dd=me.pr.daily[td]||(me.pr.daily[td]={});if(dd[dk])return;dd[dk]=true;me.pr.points+=10;
+  Object.keys(me.pr.daily).sort().slice(0,-14).forEach(function(x){delete me.pr.daily[x];});render(true);await saveProgress(me);toast(t('dOk'));}
  else if(act==='session'){loadDraft();coachPage='session';render(false);}
  else if(act==='cat'){libCat=b.getAttribute('data-c');editKey=null;render(true);}
  /* coach: member */
@@ -637,6 +683,10 @@ async function submit(f){
   var nc=mk(row);nc.prog.rev=Date.now();C.members.push(nc);
   await q(sb.from('member_months').insert({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false}));nc.months.push({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false});
   await saveProg(nc);addOpen=false;cur=nc;coachPage='member';confirmDel=false;render(false);toast(t('cMade'));}
+ else if(id==='addMeasure'){var dv=g('ms-d').value, ent={d:dv}, any=false;if(!/^\d{4}-\d\d-\d\d$/.test(dv)||dv>today()){toast(t('msEmpty'));return;}
+  MF.forEach(function(f){var raw=g('ms-'+f).value.trim(), n=Number(raw.replace(',','.'));if(raw&&n>0&&n<500){ent[f]=Math.round(n*10)/10;any=true;}});
+  if(!any){toast(t('msEmpty'));return;}
+  c.prog.measures=c.prog.measures.filter(function(x){return x.d!==dv;});c.prog.measures.push(ent);c.prog.measures.sort(function(x,y){return x.d<y.d?-1:1;});render(true);await saveProg(c);toast(t('msSaved'));}
  else if(id==='addMonth'){if(c.months.length>=12)return;var last=c.months[c.months.length-1], mrow={member_id:c.m.id,ym:last?last.ym+1:nowYm(),pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
   await q(sb.from('member_months').insert(mrow));c.months.push(mrow);render(true);toast(t('cMonthAdded'));}
  else if(id==='rename'){var rk=f.getAttribute('data-k'), rm=g('r-mn').value.trim(), re=g('r-en').value.trim();
@@ -650,6 +700,7 @@ async function change(el){
  var f=el.getAttribute('data-f'), d=el.getAttribute('data-d'), c=cur, k, v;
  if(el.id==='b-focus'){k=taskById(c,taskId);k.focus=FOCUS.indexOf(el.value)>=0?el.value:'full';await saveProg(c);}
  else if(el.id==='b-note'){k=taskById(c,taskId);k.note=el.value.trim();await saveProg(c);}
+ else if(el.id==='b-meal'){c.prog.meal.text=el.value.trim();await saveProg(c);}
  else if(el.id==='b-time'){if(/^\d\d:\d\d$/.test(el.value)){c.prog.schedule.time=el.value;await saveProg(c);}}
  else if(el.id==='s-note'){draftNote=el.value.trim();saveDraft();}
  else if(d==='3'){k=taskById(me,taskId);if(!k||isDone(me,k))return;var l=logOf(me,k,true)[k.ex[+el.getAttribute('data-i')].k][+el.getAttribute('data-j')];v=Math.max(0,Number(el.value)||0);if(f==='reps')v=Math.max(1,Math.round(v));l[f]=v;el.value=v;await saveProgress(me);}
