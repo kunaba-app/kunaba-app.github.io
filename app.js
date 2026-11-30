@@ -1,0 +1,670 @@
+(function(){
+'use strict';
+var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
+var T={
+mn:{
+ hintPin:'Туршилтын код: 1234', enterPin:'Нэвтрэх 4 оронтой кодоо оруулна уу', wrongPin:'Код буруу байна. Дахин оруулна уу.', del:'Арилгах',
+ faceNote:'Face ID нь жинхэнэ утасны app дээр ажиллана. Туршилтад кодоор нэвтэрнэ.',
+ email:'Имэйл хаяг', errEmail:'Имэйл хаягаа зөв оруулна уу.', forgot:'Кодоо мартсан уу?', forgotNote:'Жинхэнэ app-д бүртгэлтэй имэйл рүү тань код шинэчлэх холбоос очно. Туршилтад имэйл илгээгдэхгүй тул “Туршилтыг шинээр эхлүүлэх” эсвэл 1234 кодыг ашиглана уу.', suInvite2:'Багш тань таныг бүртгэхэд имэйл рүү тань урилгын код ирнэ. Тэр кодоор л бүртгүүлнэ.',
+ newUser:'Шинэ гишүүн үү? Урилгын кодоор бүртгүүлэх', yourPin:'Өөрийн үүсгэсэн кодоор нэвтэрнэ.', suStep:'Алхам',
+ su1:'Урилгын код', su2:'Дүрэм, гэрээ', su3:'Таны мэдээлэл', su4:'Нэвтрэх код үүсгэх',
+ suInvite:'Багш тань таныг бүртгэхэд утсанд тань урилгын код ирнэ. Тэр кодоор л бүртгүүлнэ.', phone:'Утасны дугаар (8 орон)', code:'Урилгын код', codeHint:'Туршилтын урилгын код: KUNABA',
+ agreeText:'Багц 1 сарын хугацаатай: 12 эсвэл 20 хичээл. Чөлөөг хичээлээс 24 цагийн өмнө хүснэ, сард дээд тал нь 3 удаа. Чөлөө авсан хичээл дараа сар руу шилжинэ. Таны жин, хэмжээ, зураг зөвхөн танд болон багшид тань харагдана.',
+ agree1:'Дүрэм, гэрээг уншиж зөвшөөрч байна.', agree2:'Хувийн болон эрүүл мэндийн мэдээллээ багшдаа харуулахыг зөвшөөрч байна.',
+ fName:'Нэр', fGender:'Хүйс', male:'Эрэгтэй', female:'Эмэгтэй', fGoal:'Зорилго', g1:'Жин хасах', g2:'Булчин нэмэх', g3:'Эрүүл, чийрэг байх',
+ fPin:'4 оронтой код', fPin2:'Кодоо давтах', nextBtn:'Үргэлжлүүлэх', createBtn:'Бүртгэл үүсгэх',
+ errPhone:'Утасны дугаар 8 оронтой байх ёстой.', errCode:'Урилгын код буруу байна.', errAgree:'Үргэлжлүүлэхийн тулд хоёр зөвшөөрлийг чагтална уу.', errName:'Нэрээ оруулна уу.', errPin:'Код 4 оронтой тоо байх ёстой.', errPin2:'Хоёр код таарахгүй байна.', welcome:'Бүртгэл үүслээ. Тавтай морил!',
+ roleM:'Гишүүн', roleC:'Багш', hintCoach:'Багшийн туршилтын код: 0000', cTitle:'Миний гишүүд', cAdd:'+ Гишүүн нэмэх', cClose:'Хаах', cName:'Гишүүний нэр', cPack:'Багц',
+ p12:'12 хичээл · 1,500,000 ₮', p20:'20 хичээл · 2,500,000 ₮', cSend:'Урилга үүсгэх', cMade:'Урилга үүслээ.', errDup:'Энэ имэйлээр урилга аль хэдийн үүссэн байна.',
+ cInviteNote:'Жинхэнэ app-д энэ код гишүүний имэйл рүү автоматаар очно. Туршилтад имэйл илгээгдэхгүй тул кодыг өөрөө дамжуулна.',
+ cPending:'Урилга хүлээгдэж буй', cJoined:'Бүртгүүлсэн', cCancel:'Урилга цуцлах', cLeft:'үлдсэн', cReset:'Нэвтрэх кодыг шинэчлэх', cNewPin:'Шинэ нэвтрэх код', cTell:'Гишүүндээ хэлж өгнө үү.',
+ cLive:'Туршилтын гишүүн · гишүүний талд хийсэн зүйл энд шууд харагдана', cSample:'Жишээ гишүүд', cInvites:'Урилгууд', cActive:'идэвхтэй', cWaiting:'урилга хүлээгдэж буй',
+ cMonths:'Багцын сарууд', cAddMonth:'Сар нэмэх', cPaid:'Төлсөн', cUnpaid:'Төлөөгүй', cMarkPaid:'Төлсөн болгох', cMarkUnpaid:'Төлөөгүй болгох', cRemove:'Сүүлийн сарыг хасах', cPaidNow:'Төлбөрөө төлсөн', cMonthAdded:'Сар нэмэгдлээ. Гишүүний Хуваарь дээр харагдана.',
+ paidUntil:'хүртэл төлбөр төлөгдсөн', payFor:'Төлбөр хүлээгдэж буй', nextPay:'Дараагийн төлбөр',
+ bOpen:'Хөтөлбөр зохиох', bTitle:'Хөтөлбөр зохиох', bFocus:'Чиглэл', bShow:'Гишүүний апп дээр харуулах', bShowHint:'Унтраавал гишүүнд “Багштай хамт” гэж л харагдана.', bOn:'Асаалттай', bOff:'Унтраалттай',
+ bSel:'Сонгосон хөдөлгөөн', bEmpty:'Доорх сангаас хөдөлгөөн сонгож нэмнэ.', bLib:'Хөдөлгөөний сан', bSets:'Сет', bReps:'Давталт', bKg:'Жин, кг', bRemove:'Хасах', bAdded:'Нэмсэн',
+ bNote:'Гишүүнд үлдээх тэмдэглэл', bSave:'Хадгалаад буцах', bSaved:'Хөтөлбөр хадгалагдлаа. Гишүүний талд шинэчлэгдсэн.', noteLbl:'Багшийн тэмдэглэл', noProg:'Багш хөтөлбөр оруулаагүй байна.',
+ cat_legs:'Хөл', cat_chest:'Цээж', cat_back:'Нуруу', cat_shoulders:'Мөр', cat_arms:'Гар', shoulders:'Мөр', full:'Бүх бие',
+ sOpen:'Хичээл тэмдэглэх', sTitle:'Багштай хичээл', sHint:'Хичээлийн үеэр хийсэн хөдөлгөөн, жин, давталт, сетээ бөглөнө. Дуусгахад гишүүний тухайн өдрийн түүхэнд хадгалагдана.', sCopy:'Хөтөлбөрөөс хуулах',
+ sDone:'Хийсэн хөдөлгөөн', sNote:'Хичээлийн тэмдэглэл', sFinish:'Хичээл дуусгах', sEmpty:'Дор хаяж нэг хөдөлгөөн нэмнэ үү.', sSaved:'Хичээл хадгалагдлаа. Багцаас 1 хичээл хасагдаж, гишүүний түүхэнд орлоо.',
+ hist:'Түүх', hEmpty:'Одоогоор түүх алга. Дасгалаа дуусгах эсвэл багштай хичээл орсны дараа энд харагдана.', hCoach:'Багштай хичээл', hSolo:'Бие даасан дасгал',
+ xTitle:'Өөрийн хөдөлгөөн нэмэх', xMn:'Хөдөлгөөний нэр', xEn:'Англи нэр (заавал биш)', xAdd:'Санд нэмэх', xIn:'ангилалд нэмэгдэнэ.', xAdded:'Хөдөлгөөн санд нэмэгдлээ.', xDup:'Ийм нэртэй хөдөлгөөн энэ ангилалд байна.', xMine:'Миний нэмсэн', xDel:'Сангаас хасах',
+ sAddSet:'+ Сет нэмэх', sDelSet:'Сет хасах', sKg:'кг', sReps:'давталт',
+ didIt:'Хийсэн', setHint:'Сет бүрийн бодит жин, давталтаа засаад “Хийсэн” дарна.',
+ rTitle:'Нэршил засах', rEdit:'Нэр солих', rSave:'Хадгалах', rCancel:'Болих', rReset:'Анхны нэр', rSaved:'Нэр солигдлоо. Хөтөлбөр, түүхэнд шинэ нэрээр харагдана.',
+ viewBtn:'Харах', hiddenNote:'Багш энэ дасгалыг хамт хийлгэхээр тохируулсан тул хөтөлбөр харагдахгүй.',
+ gm:'Өглөөний мэнд', ga:'Өдрийн мэнд', ge:'Оройн мэнд', name:'Тэмүүлэн',
+ home:'Нүүр', sched:'Хуваарь', body:'Таны биеийн өөрчлөлт', since:'Эхэлснээс хойш · 12 долоо хоног',
+ waist:'Бүсэлхий −7 см', hip:'Ташаа −4 см', chest:'Цээж −2 см', thigh:'Гуя −3 см', arm:'Бугалга +1.5 см', weight:'Жин −6.2 кг',
+ next:'Дараагийн хичээл', withCoach:'Багштай', left:'хичээл үлдсэн', noNext:'Товлосон хичээл алга',
+ streak:'долоо хоног тасралтгүй', level:'Түвшин', pts:'оноо', done:'Биелэлт',
+ tasks:'Энэ долоо хоногийн даалгавар', workout:'Дасгал', cardio:'Кардио', min:'минут', start:'Эхлэх', cont:'Үргэлжлүүлэх',
+ chestArms:'Цээж, гар', back:'Нуруу, бицепс', legs:'Хөл', coachLed:'Багштай хамт · хөтөлбөрийг багш удирдана', coachMarks:'Багш ирцийг тэмдэглэнэ',
+ enterMin:'Минут оруулах', save:'Хадгалах', didMin:'Хийсэн минут', photoLater:'Зургаас таних нь дараагийн шатанд орно. Одоохондоо минутаа гараар оруулна.',
+ cardioDone:'Даалгавар биеллээ!', cardioPart:'Даалгавар дутуу байна. Хийсэн минутын оноо орлоо:', badMin:'1-ээс 300 хүртэлх тоо оруулна уу.',
+ exercises:'хөдөлгөөн', setsDone:'сет дууссан', set:'Сет', finish:'Дасгал дуусгах · +50 оноо', finishMore:'Бүх сетээ тэмдэглээд дуусгана', finished:'Дасгал дууслаа! +50 оноо', backHome:'Буцах',
+ coachNote:'Багшийн тэмдэглэл: Суултыг гүн хий, сүүлийн сетэд жин бүү нэм. Сет хооронд 90 секунд амар.',
+ squat:'Штангтай суулт', press:'Хөлний пресс', lunge:'Урагш алхалт', ext:'Хөл тэнийлгэх', calf:'Шилбэ өргөлт', kg:'кг',
+ pack:'сарын багц', sessions:'хичээл', attended:'орсон', leave:'чөлөө', carried:'хичээл дараа сар руу шилжинэ',
+ pay:'Төлбөр төлөх өдөр', payNote:'Төлбөр одоогоор app-аас гадуур хийгдэнэ.',
+ upcoming:'Ирэх хичээлүүд', askLeave:'Чөлөө хүсэх', cancel:'Цуцлах', onLeave:'Чөлөө хүссэн',
+ rule:'Чөлөөг хичээлээс 24 цагийн өмнө хүснэ, сард дээд тал нь 3 удаа. Чөлөө авсан хичээл дараа сар руу шилжинэ.',
+ late:'Хичээл эхлэхэд 24 цаг хүрэхгүй үлдсэн тул чөлөө авах боломжгүй.', noLeave:'Энэ сарын 3 чөлөөгөө ашигласан байна.', leaveOk:'Чөлөөний хүсэлт багшид илгээгдлээ.', leaveOff:'Чөлөөний хүсэлт цуцлагдлаа.',
+ lgS:'Багштай хичээл', lgL:'Чөлөө', lgP:'Төлбөр', lgT:'Өнөөдөр',
+ lang:'English', reset:'Туршилтыг шинээр эхлүүлэх', logout:'Гарах', resetOk:'Туршилтын өгөгдөл шинэчлэгдлээ.',
+ wd:['Ня','Да','Мя','Лх','Пү','Ба','Бя'], wdf:['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'], demo:'Туршилтын хувилбар · жишээ өгөгдөл'
+},
+en:{
+ hintPin:'Demo code: 1234', enterPin:'Enter your 4-digit code', wrongPin:'Wrong code. Try again.', del:'Delete',
+ faceNote:'Face ID works in the real phone app. The demo uses the code.',
+ email:'Email address', errEmail:'Enter a valid email address.', forgot:'Forgot your code?', forgotNote:'In the real app a reset link goes to your registered email. The demo sends no email, so use code 1234 or restart the demo.', suInvite2:'Your coach registers you first, then an invite code arrives by email. You sign up with that code.',
+ newUser:'New member? Sign up with an invite code', yourPin:'Log in with the code you created.', suStep:'Step',
+ su1:'Invite code', su2:'Rules and agreement', su3:'About you', su4:'Create your login code',
+ suInvite:'Your coach registers you first, then an invite code arrives by text. You sign up with that code.', phone:'Phone number (8 digits)', code:'Invite code', codeHint:'Demo invite code: KUNABA',
+ agreeText:'A package lasts 1 month: 12 or 20 sessions. Request leave at least 24 hours before a session, up to 3 times a month. A session on leave moves to next month. Your weight, measurements and photos are visible only to you and your coach.',
+ agree1:'I have read and accept the rules and agreement.', agree2:'I allow my coach to see my personal and health information.',
+ fName:'Name', fGender:'Gender', male:'Male', female:'Female', fGoal:'Goal', g1:'Lose weight', g2:'Build muscle', g3:'Stay healthy and fit',
+ fPin:'4-digit code', fPin2:'Repeat the code', nextBtn:'Continue', createBtn:'Create account',
+ errPhone:'The phone number must have 8 digits.', errCode:'The invite code is wrong.', errAgree:'Tick both boxes to continue.', errName:'Enter your name.', errPin:'The code must be 4 digits.', errPin2:'The two codes do not match.', welcome:'Account created. Welcome!',
+ roleM:'Member', roleC:'Coach', hintCoach:'Coach demo code: 0000', cTitle:'My members', cAdd:'+ Add member', cClose:'Close', cName:"Member's name", cPack:'Package',
+ p12:'12 sessions · 1,500,000 ₮', p20:'20 sessions · 2,500,000 ₮', cSend:'Create invite', cMade:'Invite created.', errDup:'An invite already exists for this email.',
+ cInviteNote:'In the real app this code goes to the member by email automatically. The demo sends no email, so pass the code on yourself.',
+ cPending:'Invite pending', cJoined:'Signed up', cCancel:'Cancel invite', cLeft:'left', cReset:'Reset login code', cNewPin:'New login code', cTell:'Tell your member.',
+ cLive:'Demo member · what you do on the member side shows here', cSample:'Sample members', cInvites:'Invites', cActive:'active', cWaiting:'invites pending',
+ cMonths:'Package months', cAddMonth:'Add month', cPaid:'Paid', cUnpaid:'Unpaid', cMarkPaid:'Mark as paid', cMarkUnpaid:'Mark as unpaid', cRemove:'Remove last month', cPaidNow:'Already paid', cMonthAdded:'Month added. It shows on the member\'s Schedule.',
+ paidUntil:'Paid through', payFor:'Payment pending', nextPay:'Next payment',
+ bOpen:'Build program', bTitle:'Build program', bFocus:'Focus', bShow:"Show in the member's app", bShowHint:'When off, the member only sees “With coach”.', bOn:'On', bOff:'Off',
+ bSel:'Selected exercises', bEmpty:'Pick exercises from the library below.', bLib:'Exercise library', bSets:'Sets', bReps:'Reps', bKg:'Weight, kg', bRemove:'Remove', bAdded:'Added',
+ bNote:'Note for the member', bSave:'Save and go back', bSaved:"Program saved. The member's side is updated.", noteLbl:"Coach's note", noProg:'Your coach has not added a program yet.',
+ cat_legs:'Legs', cat_chest:'Chest', cat_back:'Back', cat_shoulders:'Shoulders', cat_arms:'Arms', shoulders:'Shoulders', full:'Full body',
+ sOpen:'Log a session', sTitle:'Coach session', sHint:'Fill in the exercises, weight, reps and sets done in the session. When you finish, it is saved to the member\'s history for that day.', sCopy:'Copy from program',
+ sDone:'Exercises done', sNote:'Session note', sFinish:'Finish session', sEmpty:'Add at least one exercise.', sSaved:"Session saved. One session was taken from the package and added to the member's history.",
+ hist:'History', hEmpty:'No history yet. It appears here after you finish a workout or a coach session.', hCoach:'Coach session', hSolo:'Solo workout',
+ xTitle:'Add your own exercise', xMn:'Exercise name', xEn:'English name (optional)', xAdd:'Add to library', xIn:'is the category it goes into.', xAdded:'Exercise added to the library.', xDup:'An exercise with this name is already in this category.', xMine:'Added by me', xDel:'Remove from library',
+ sAddSet:'+ Add set', sDelSet:'Remove set', sKg:'kg', sReps:'reps',
+ didIt:'Done', setHint:'Adjust the real weight and reps for each set, then tap “Done”.',
+ rTitle:'Edit names', rEdit:'Rename', rSave:'Save', rCancel:'Cancel', rReset:'Original name', rSaved:'Name changed. Programs and history now show the new name.',
+ viewBtn:'View', hiddenNote:'Your coach set this workout to be done together, so the program is not shown.',
+ gm:'Good morning', ga:'Good afternoon', ge:'Good evening', name:'Temuulen',
+ home:'Home', sched:'Schedule', body:'Your body changes', since:'Since you started · 12 weeks',
+ waist:'Waist −7 cm', hip:'Hips −4 cm', chest:'Chest −2 cm', thigh:'Thigh −3 cm', arm:'Arm +1.5 cm', weight:'Weight −6.2 kg',
+ next:'Next session', withCoach:'With coach', left:'sessions left', noNext:'No session booked',
+ streak:'week streak', level:'Level', pts:'pts', done:'Completion',
+ tasks:"This week's tasks", workout:'Workout', cardio:'Cardio', min:'min', start:'Start', cont:'Continue',
+ chestArms:'Chest, arms', back:'Back, biceps', legs:'Legs', coachLed:'With coach · your coach leads the program', coachMarks:'Your coach marks attendance',
+ enterMin:'Enter minutes', save:'Save', didMin:'Minutes done', photoLater:'Photo recognition comes in the next stage. For now, type your minutes.',
+ cardioDone:'Task complete!', cardioPart:'Task not complete yet. Points for the minutes you did:', badMin:'Enter a number from 1 to 300.',
+ exercises:'exercises', setsDone:'sets done', set:'Set', finish:'Finish workout · +50 pts', finishMore:'Mark every set to finish', finished:'Workout finished! +50 pts', backHome:'Back',
+ coachNote:"Coach's note: Squat deep, don't add weight on the last set. Rest 90 seconds between sets.",
+ squat:'Barbell squat', press:'Leg press', lunge:'Walking lunge', ext:'Leg extension', calf:'Calf raise', kg:'kg',
+ pack:'package', sessions:'sessions', attended:'attended', leave:'leave', carried:'session(s) move to next month',
+ pay:'Payment due', payNote:'Payment is handled outside the app for now.',
+ upcoming:'Upcoming sessions', askLeave:'Request leave', cancel:'Cancel', onLeave:'Leave requested',
+ rule:'Request leave at least 24 hours before a session, up to 3 times a month. A session on leave moves to next month.',
+ late:'Less than 24 hours until the session, so leave is not available.', noLeave:'You have used all 3 leaves this month.', leaveOk:'Leave request sent to your coach.', leaveOff:'Leave request cancelled.',
+ lgS:'Coach session', lgL:'Leave', lgP:'Payment', lgT:'Today',
+ lang:'Монгол', reset:'Restart the demo', logout:'Log out', resetOk:'Demo data was reset.',
+ wd:['Su','Mo','Tu','We','Th','Fr','Sa'], wdf:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], demo:'Demo version · sample data',
+ months:['January','February','March','April','May','June','July','August','September','October','November','December']
+}};
+Object.assign(T.mn,{
+ lForgot:'Нууц үгээ мартсан уу?', lPass:'Нууц үг', lBtn:'Нэвтрэх', lErr:'Имэйл эсвэл нууц үг буруу байна.', lTitle:'Имэйл, нууц үгээрээ нэвтэрнэ үү',
+ fPass:'Нууц үг (дор хаяж 6 тэмдэгт)', fPass2:'Нууц үгээ давтах', errPass:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', errPass2:'Хоёр нууц үг таарахгүй байна.',
+ errTaken:'Энэ имэйл бүртгэлтэй байна. Нэвтэрч орно уу.', errConfirm:'Бүртгэл үүссэн ч имэйл баталгаажуулалт шаардаж байна. Багштайгаа холбогдоно уу.',
+ errNet:'Холболт амжилтгүй боллоо. Интернэтээ шалгаад дахин оролдоно уу.', saveErr:'Хадгалагдсангүй. Дахин оролдоно уу.', loading:'Ачаалж байна…', retry:'Дахин оролдох',
+ forgotReal:'Нууц үгээ мартсан бол багштайгаа холбогдоно уу.', su4:'Нууц үг үүсгэх', suInvite2:'Багш тань таныг бүртгээд урилгын код өгнө. Багшид өгсөн имэйлээрээ, тэр кодоор бүртгүүлнэ.',
+ claimTitle:'Урилгын код', claimNote:'Бүртгэл тань гишүүнчлэлтэй холбогдоогүй байна. Багшаас авсан урилгын кодоо оруулна уу. Таны имэйл багшийн бүртгэсэн имэйлтэй ижил байх ёстой.', claimBtn:'Холбох', claimErr:'Код эсвэл имэйл таарахгүй байна. Багшаасаа шалгуулна уу.',
+ pinSet:'Түргэн код тохируулах', pinOff:'Түргэн кодыг унтраах', pinNew:'Шинэ 4 оронтой код оруулна уу', pinAgain:'Кодоо давтан оруулна уу', pinSaved:'Түргэн код тохирлоо.', pinRemoved:'Түргэн код унтарлаа.', pinMismatch:'Хоёр код таарсангүй. Дахин эхэлнэ үү.',
+ pinNote:'Түргэн код нь зөвхөн энэ утсан дээр app-ыг түгжинэ.', pinForgot:'Кодоо мартсан уу? Гараад нууц үгээр нэвтрэх', pinEnter:'Түргэн кодоо оруулна уу',
+ noPack:'Энэ сарын багц бүртгэгдээгүй байна.', noTasks:'Багш энэ долоо хоногийн даалгавар оруулаагүй байна.', refresh:'Шинэчлэх', settings:'Тохиргоо',
+ mOpen:'Нээх', mBack:'Гишүүд', mCodeNote:'Энэ кодыг гишүүндээ өөрөө дамжуулна. Гишүүн яг энэ имэйлээр бүртгүүлнэ.', mDel:'Урилгыг устгах', mDel2:'Устгахыг баталгаажуулах', mDeleted:'Урилга устлаа.',
+ mOff:'Идэвхгүй болгох', mOn:'Идэвхтэй болгох', mFormer:'Хуучин гишүүд', mNone:'Одоогоор гишүүн алга. Дээрх товчоор эхний гишүүнээ нэмнэ үү.', mNoMonth:'Энэ сарын багц алга',
+ bTasks:'Долоо хоногийн даалгавар', bAddW:'+ Дасгал', bAddC:'+ Кардио', bEdit:'Засах', bWeek:'Шинэ долоо хоног эхлүүлэх', bWeek2:'Баталгаажуулах: биелэлтийг тэглэх',
+ bWeekNote:'Шинэ долоо хоног эхлүүлэхэд гишүүний энэ долоо хоногийн биелэлт тэглэгдэнэ. Оноо, түүх хэвээр үлдэнэ.', bWeekOk:'Шинэ долоо хоног эхэллээ.',
+ bDays:'Багштай хичээлийн өдрүүд', bTime:'Хичээлийн цаг', bCardioMin:'Кардио, минут', bDone:'Болсон', bNoTasks:'Даалгавар алга. Доорх товчоор нэмнэ үү.', bSched:'Хичээлийн хуваарь',
+ cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
+});
+Object.assign(T.en,{
+ lForgot:'Forgot your password?', lPass:'Password', lBtn:'Log in', lErr:'Wrong email or password.', lTitle:'Log in with your email and password',
+ fPass:'Password (at least 6 characters)', fPass2:'Repeat the password', errPass:'The password must have at least 6 characters.', errPass2:'The two passwords do not match.',
+ errTaken:'This email is already registered. Please log in.', errConfirm:'The account was created but email confirmation is required. Contact your coach.',
+ errNet:'Connection failed. Check your internet and try again.', saveErr:'Not saved. Please try again.', loading:'Loading…', retry:'Try again',
+ forgotReal:'If you forgot your password, contact your coach.', su4:'Create a password', suInvite2:'Your coach registers you and gives you an invite code. Sign up with the email you gave your coach and that code.',
+ claimTitle:'Invite code', claimNote:'Your account is not linked to a membership yet. Enter the invite code from your coach. Your email must match the one your coach registered.', claimBtn:'Link', claimErr:'The code or email does not match. Check with your coach.',
+ pinSet:'Set a quick code', pinOff:'Turn off the quick code', pinNew:'Enter a new 4-digit code', pinAgain:'Enter the code again', pinSaved:'Quick code set.', pinRemoved:'Quick code turned off.', pinMismatch:'The codes did not match. Start again.',
+ pinNote:'The quick code only locks the app on this phone.', pinForgot:'Forgot the code? Log out and use your password', pinEnter:'Enter your quick code',
+ noPack:'No package is registered for this month.', noTasks:'Your coach has not added tasks for this week yet.', refresh:'Refresh', settings:'Settings',
+ mOpen:'Open', mBack:'Members', mCodeNote:'Pass this code to your member yourself. They must sign up with exactly this email.', mDel:'Delete invite', mDel2:'Confirm delete', mDeleted:'Invite deleted.',
+ mOff:'Make inactive', mOn:'Make active', mFormer:'Former members', mNone:'No members yet. Add your first member with the button above.', mNoMonth:'No package this month',
+ bTasks:"This week's tasks", bAddW:'+ Workout', bAddC:'+ Cardio', bEdit:'Edit', bWeek:'Start a new week', bWeek2:'Confirm: reset completion',
+ bWeekNote:"Starting a new week resets the member's completion for this week. Points and history stay.", bWeekOk:'New week started.',
+ bDays:'Coach session days', bTime:'Session time', bCardioMin:'Cardio, minutes', bDone:'Done', bNoTasks:'No tasks. Add one with the buttons below.', bSched:'Session schedule',
+ cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
+});
+
+var sb=window.supabase.createClient(CFG.url,CFG.key);
+var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl==='mn')lang=sl;}catch(e){}
+var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
+var phase='loading', user=null, role=null, me=null, C=null, cur=null;
+var view='home', taskId=null, openCardio=null, coachPage='list', libCat='legs', editKey=null, addOpen=false, addErr='', su=null, forgot=false, confirmDel=false, confirmWeek=false, authErr='', claimErr='';
+var entry='', pinErr=false, pinStage=null, pinFirst='';
+var LIBX={custom:[],rename:{}}, draft=[], draftNote='';
+
+var LIB={legs:[['squat','Штангтай суулт','Barbell squat'],['press','Хөлний пресс','Leg press'],['lunge','Урагш алхалт','Walking lunge'],['ext','Хөл тэнийлгэх','Leg extension'],['curl','Хөл нугалах','Leg curl'],['calf','Шилбэ өргөлт','Calf raise']],
+ chest:[['bench','Хэвтээ шахалт','Bench press'],['incline','Налуу шахалт','Incline press'],['fly','Гантель дэлгэлт','Dumbbell fly'],['pushup','Суниалт','Push-up']],
+ back:[['pulldown','Дээрээс татах','Lat pulldown'],['row','Суугаа татлага','Seated row'],['deadlift','Становой таталт','Deadlift'],['pullup','Турник дээр таталт','Pull-up']],
+ shoulders:[['ohp','Мөрний шахалт','Shoulder press'],['lateral','Хажуу тийш өргөлт','Lateral raise']],
+ arms:[['bcurl','Бицепс нугалалт','Biceps curl'],['triceps','Трицепс тэнийлгэлт','Triceps extension']]};
+var NAME={};Object.keys(LIB).forEach(function(c){LIB[c].forEach(function(x){NAME[x[0]]={mn:x[1],en:x[2]};});});
+var FOCUS=['legs','chestArms','back','shoulders','full'];
+
+function t(k){return T[lang][k];}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(msg){toastEl.textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.textContent='';},3600);}
+function nowYm(){var d=new Date();return d.getFullYear()*12+d.getMonth();}
+function p2(n){return ('0'+n).slice(-2);}
+function ymd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function price(p){return p===20?'2,500,000 ₮':'1,500,000 ₮';}
+function monthLabel(ym){var y=Math.floor(ym/12),m=ym%12;return lang==='mn'?y+' · '+(m+1)+'-р сар':T.en.months[m]+' '+y;}
+function monthName(m){return lang==='mn'?(m+1)+'-р сар':T.en.months[m];}
+function dayLabel(d){return t('wdf')[d.getDay()]+', '+(d.getMonth()+1)+'/'+d.getDate();}
+function greet(){var h=new Date().getHours();return h>=5&&h<12?t('gm'):h>=12&&h<18?t('ga'):t('ge');}
+function field(id,label,control){return '<label class="field" for="'+id+'">'+label+control+'</label>';}
+function okEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);}
+// Scoring: 1 point per assigned minute; going over earns a bonus capped at 20% of the assignment.
+function cardioPoints(assigned,did){if(did>=assigned)return assigned+Math.min(did-assigned,Math.round(assigned*0.2));return did;}
+
+async function q(p){var r=await p;if(r.error)throw r.error;return r.data;}
+function errMsg(e){var m=String(e&&e.message||'');return /fetch|network|Failed/i.test(m)?t('errNet'):t('saveErr');}
+var chain=Promise.resolve(), pending=0;
+function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(window.console)console.error(e);toast(errMsg(e));try{await reload();}catch(e2){}render(true);}).then(function(){pending--;});return chain;}
+
+/* ---------- data ---------- */
+function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[]};}
+function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,profile:d.profile||{}};}
+function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[]};}
+function sortMonths(c){c.months=c.months.filter(function(x){return x.ym>=nowYm();}).sort(function(a,b){return a.ym-b.ym;});}
+async function loadMember(){
+ var m=await q(sb.from('members').select('*').eq('user_id',user.id).maybeSingle());
+ if(!m)return null;
+ var c=mk(m);
+ var r=await Promise.all([
+  q(sb.from('member_months').select('*').eq('member_id',m.id)),
+  q(sb.from('programs').select('data').eq('member_id',m.id).maybeSingle()),
+  q(sb.from('progress').select('data').eq('member_id',m.id).maybeSingle()),
+  q(sb.from('sessions').select('*').eq('member_id',m.id).order('created_at',{ascending:false}).limit(200)),
+  q(sb.from('leaves').select('session_day').eq('member_id',m.id)),
+  q(sb.from('coach_library').select('custom,rename').eq('coach_id',m.coach_id).maybeSingle())]);
+ c.months=r[0]||[];sortMonths(c);c.prog=normProg(r[1]&&r[1].data);c.pr=normPr(r[2]&&r[2].data);c.sessions=r[3]||[];
+ c.leaves=(r[4]||[]).map(function(x){return x.session_day;});
+ LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};
+ return c;
+}
+async function loadCoach(){
+ var r=await Promise.all([
+  q(sb.from('members').select('*').order('created_at',{ascending:true})),
+  q(sb.from('member_months').select('*')),
+  q(sb.from('programs').select('member_id,data')),
+  q(sb.from('progress').select('member_id,data')),
+  q(sb.from('sessions').select('*').order('created_at',{ascending:false}).limit(1000)),
+  q(sb.from('leaves').select('member_id,session_day')),
+  q(sb.from('coach_library').select('custom,rename').eq('coach_id',user.id).maybeSingle())]);
+ var by={}, list=(r[0]||[]).filter(function(m){return m.coach_id===user.id;}).map(function(m){var c=mk(m);by[m.id]=c;return c;});
+ (r[1]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].months.push(x);});
+ (r[2]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].prog=normProg(x.data);});
+ (r[3]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].pr=normPr(x.data);});
+ (r[4]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].sessions.push(x);});
+ (r[5]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].leaves.push(x.session_day);});
+ list.forEach(sortMonths);
+ LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};
+ var keep=cur&&cur.m.id;C={members:list};cur=keep&&by[keep]||null;if(!cur&&coachPage!=='list')coachPage='list';
+}
+async function reload(){if(role==='coach')await loadCoach();else if(role==='member'){var c=await loadMember();if(c){me=c;cur=c;}}}
+async function enter(fromBoot){
+ phase='loading';render(false);
+ try{
+  var c=await q(sb.from('coaches').select('user_id').eq('user_id',user.id).maybeSingle());
+  if(c){role='coach';cur=null;coachPage='list';await loadCoach();phase='app';}
+  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();}else{role=null;phase='claim';}}
+ }catch(e){if(window.console)console.error(e);phase='error';}
+ if(phase==='app'&&fromBoot&&pinRec())phase='lock';
+ render(false);
+}
+async function boot(){
+ try{var r=await sb.auth.getSession();if(r.data&&r.data.session){user=r.data.session.user;await enter(true);return;}}catch(e){}
+ phase='auth';render(false);
+}
+
+/* ---------- derived ---------- */
+function tasks(c){return c.prog.tasks;}
+function tstate(c,id){return c.pr.rev===c.prog.rev?(c.pr.tasks[id]||{}):{};}
+function wstate(c,id){if(c.pr.rev!==c.prog.rev){c.pr.rev=c.prog.rev;c.pr.tasks={};}return c.pr.tasks[id]||(c.pr.tasks[id]={});}
+function coachSess(c){return c.sessions.filter(function(s){return s.kind==='coach';});}
+function isLed(k){return k.type==='w'&&!!k.hide;}
+function sinceRev(c){return coachSess(c).filter(function(s){return new Date(s.created_at).getTime()>=c.prog.rev;}).length;}
+function isDone(c,k){if(isLed(k))return tasks(c).filter(isLed).indexOf(k)<sinceRev(c);return !!tstate(c,k.id).done;}
+function points(c){return c.pr.points+50*coachSess(c).length;}
+function inMonth(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();}
+function attended(c){return coachSess(c).filter(function(s){return inMonth(s.created_at);}).length;}
+function leavesUsed(c){var p=ymd(new Date()).slice(0,7);return c.leaves.filter(function(d){return d.slice(0,7)===p;}).length;}
+function curMonth(c){return c.months.filter(function(x){return x.ym===nowYm();})[0];}
+function leftOf(c){var p=curMonth(c);return p?p.pack-attended(c)-leavesUsed(c):null;}
+function pctOf(c){var ts=tasks(c);if(!ts.length)return 0;return Math.round(ts.filter(function(k){return isDone(c,k);}).length/ts.length*100);}
+function nameOf(c){return (c.pr.profile&&c.pr.profile.name)||c.m.name;}
+function upcoming(c){var out=[],now=new Date(),tm=c.prog.schedule.time.split(':'),days=c.prog.schedule.days;
+ for(var i=0;i<28&&out.length<6;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+tm[0],+tm[1],0);if(days.indexOf(d.getDay())>=0&&d>now)out.push(d);}return out;}
+function taskById(c,id){return tasks(c).filter(function(k){return k.id===id;})[0];}
+function logOf(c,k,write){var s=write?wstate(c,k.id):tstate(c,k.id), src=s.log||{}, out={};
+ k.ex.forEach(function(e){var old=src[e.k]||[],a=[];for(var j=0;j<e.sets;j++)a.push(old[j]&&(old[j].done||old.length===e.sets)?old[j]:{kg:e.kg,reps:e.reps,done:false});out[e.k]=a;});
+ if(write)s.log=out;return out;}
+function checkBonus(c){var ts=tasks(c);if(ts.length&&c.pr.bonusRev!==c.prog.rev&&ts.every(function(k){return isDone(c,k);})){c.pr.bonusRev=c.prog.rev;c.pr.points+=50;}}
+function wNum(c,k){return tasks(c).filter(function(x){return x.type==='w';}).indexOf(k)+1;}
+
+/* ---------- writes ---------- */
+function saveProgress(c){checkBonus(c);return q(sb.from('progress').upsert({member_id:c.m.id,data:c.pr,updated_at:new Date().toISOString()}));}
+function saveProg(c){return q(sb.from('programs').upsert({member_id:c.m.id,data:c.prog,updated_at:new Date().toISOString()}));}
+function saveLib(){return q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename}));}
+async function savePending(){var raw=null;try{raw=localStorage.getItem('kunaba-pending');}catch(e){}if(!raw||!me)return;
+ try{var p=JSON.parse(raw);if(p&&p.uid===user.id){me.pr.profile=Object.assign({},me.pr.profile,p.profile);await saveProgress(me);}localStorage.removeItem('kunaba-pending');}catch(e){}}
+
+/* ---------- quick code (device lock) ---------- */
+function pinRec(){try{var o=JSON.parse(localStorage.getItem('kunaba-pin')||'null');return o&&user&&o.uid===user.id?o:null;}catch(e){return null;}}
+async function pinHash(p){var subtle=window.crypto&&window.crypto.subtle;if(!subtle)return 'x'+p;var b=await subtle.digest('SHA-256',new TextEncoder().encode(user.id+':'+p));return Array.prototype.map.call(new Uint8Array(b),function(x){return p2(x.toString(16));}).join('');}
+async function pinKey(k){
+ pinErr=false;if(k==='del')entry=entry.slice(0,-1);else if(entry.length<4)entry+=k;
+ if(entry.length===4){var e=entry;entry='';
+  if(phase==='lock'){if(await pinHash(e)===pinRec().h)phase='app';else pinErr=true;}
+  else if(pinStage==='new'){pinFirst=e;pinStage='again';}
+  else if(pinStage==='again'){if(e===pinFirst){try{localStorage.setItem('kunaba-pin',JSON.stringify({uid:user.id,h:await pinHash(e)}));}catch(x){}pinStage=null;toast(t('pinSaved'));}else{pinStage=null;toast(t('pinMismatch'));}}}
+ render(true);
+}
+function keypad(title,sub){
+ var pins='';for(var i=0;i<4;i++)pins+='<i class="'+(i<entry.length?'on':'')+'"></i>';
+ var keys='';['1','2','3','4','5','6','7','8','9'].forEach(function(k){keys+='<button data-key="'+k+'">'+k+'</button>';});
+ keys+='<span></span><button data-key="0">0</button><button class="txt" data-key="del">'+t('del')+'</button>';
+ return logo()+'<div style="text-align:center"><div>'+title+'</div><div class="muted">'+sub+'</div></div><div class="pins" role="img" aria-label="'+entry.length+' / 4">'+pins+'</div>'+
+  (pinErr?'<div style="color:var(--gold);font-weight:600">'+t('wrongPin')+'</div>':'')+'<div class="keys">'+keys+'</div>';
+}
+function logo(){return '<div style="position:relative;width:64px;height:64px;border-radius:18px;background:var(--card);border:1px solid #2B3231;color:var(--green);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800">K<i style="position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:4px;background:var(--gold)"></i></div><div style="font-size:22px;font-weight:800;letter-spacing:.04em;margin-top:-8px">Kunaba</div>';}
+
+/* ---------- library names ---------- */
+function custom(k){return LIBX.custom.filter(function(c){return c.k===k;})[0];}
+function exName(k){if(NAME[k]){var r=LIBX.rename[k];return esc(r?(lang==='en'?(r.en||NAME[k].en):(r.mn||NAME[k].mn)):NAME[k][lang]);}var u=custom(k);return u?esc(lang==='en'&&u.en?u.en:u.mn):esc(k);}
+function libItems(cat){return LIB[cat].map(function(x){return x[0];}).concat(LIBX.custom.filter(function(c){return c.cat===cat;}).map(function(c){return c.k;}));}
+function curNames(k){var c=custom(k);if(c)return{mn:c.mn,en:c.en||''};var r=LIBX.rename[k]||{};return{mn:r.mn||NAME[k].mn,en:r.en||NAME[k].en};}
+function catBtns(){return '<div class="row" style="flex-wrap:wrap;gap:6px">'+Object.keys(LIB).map(function(c){return '<button class="btn" data-act="cat" data-c="'+c+'" aria-pressed="'+(c===libCat)+'" style="'+(c===libCat?'background:var(--text);color:var(--bg)':'')+'">'+t('cat_'+c)+'</button>';}).join('')+'</div>';}
+function libGrid(list,act){return '<div class="lib">'+libItems(libCat).map(function(k){var on=list.some(function(e){return e.k===k;});return '<button data-act="'+act+'" data-k="'+esc(k)+'"'+(on?' disabled':'')+'>'+exName(k)+'<span class="small" style="display:block;font-weight:400;color:var(--muted)">'+(on?t('bAdded'):!NAME[k]?t('xMine'):'&nbsp;')+'</span></button>';}).join('')+'</div>';}
+function libAddForm(){
+ var mine=LIBX.custom.filter(function(c){return c.cat===libCat;}).map(function(c){return '<div class="row" style="margin-top:6px"><span class="grow">'+exName(c.k)+'</span><button class="btn" type="button" data-act="xDel" data-k="'+esc(c.k)+'">'+t('xDel')+'</button></div>';}).join('');
+ return '<form class="card" data-form="addEx" novalidate style="display:flex;flex-direction:column;gap:10px"><h2>'+t('xTitle')+'</h2><div class="muted small">“'+t('cat_'+libCat)+'” '+t('xIn')+'</div>'+
+  field('x-mn',t('xMn'),'<input id="x-mn" type="text" maxlength="40" autocomplete="off">')+field('x-en',t('xEn'),'<input id="x-en" type="text" maxlength="40" autocomplete="off">')+
+  '<button class="btn primary" type="submit">'+t('xAdd')+'</button>'+mine+'</form>';
+}
+function renameCard(){
+ var rows=libItems(libCat).map(function(k){
+  if(editKey===k){var n=curNames(k);return '<form data-form="rename" data-k="'+esc(k)+'" novalidate style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+
+   field('r-mn',t('xMn'),'<input id="r-mn" type="text" maxlength="40" autocomplete="off" value="'+esc(n.mn)+'">')+field('r-en',t('xEn'),'<input id="r-en" type="text" maxlength="40" autocomplete="off" value="'+esc(n.en)+'">')+
+   '<div class="row" style="flex-wrap:wrap"><button class="btn primary" type="submit">'+t('rSave')+'</button><button class="btn" type="button" data-act="rCancel">'+t('rCancel')+'</button>'+(LIBX.rename[k]?'<button class="btn" type="button" data-act="rReset" data-k="'+esc(k)+'">'+t('rReset')+'</button>':'')+'</div></form>';}
+  return '<div class="row" style="margin-top:8px"><span class="grow">'+exName(k)+'</span><button class="btn" data-act="rEdit" data-k="'+esc(k)+'">'+t('rEdit')+'</button></div>';}).join('');
+ return '<div class="card"><h2>'+t('rTitle')+' · '+t('cat_'+libCat)+'</h2>'+rows+'</div>';
+}
+
+/* ---------- auth views ---------- */
+function langBtn(){return '<button class="btn" data-act="lang">'+t('lang')+'</button>';}
+function errLine(m){return m?'<div style="color:var(--gold);font-weight:600" role="alert">'+m+'</div>':'';}
+function loginView(){
+ return '<form class="scroll" data-form="login" novalidate style="gap:14px;padding-top:28px"><div class="row" style="justify-content:flex-end">'+langBtn()+'</div>'+
+  '<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'<div class="muted">'+t('lTitle')+'</div></div>'+
+  field('li-email',t('email'),'<input id="li-email" type="email" inputmode="email" autocomplete="username">')+
+  field('li-pass',t('lPass'),'<input id="li-pass" type="password" autocomplete="current-password">')+
+  errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('lBtn')+'</button>'+
+  '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card muted">'+t('forgotReal')+'</div>':'')+
+  '<button class="link" type="button" data-act="signup">'+t('newUser')+'</button></form>';
+}
+function signupView(){
+ var s=su.step, body='';
+ if(s===1)body='<div class="muted">'+t('suInvite2')+'</div>'+
+  field('su-email',t('email'),'<input id="su-email" type="email" inputmode="email" autocomplete="username" value="'+esc(su.email)+'">')+
+  field('su-phone',t('phone'),'<input id="su-phone" type="tel" inputmode="numeric" autocomplete="tel" value="'+esc(su.phone)+'">')+
+  field('su-code',t('code'),'<input id="su-code" type="text" autocapitalize="characters" autocomplete="off" value="'+esc(su.code)+'">');
+ else if(s===2)body='<div class="card" style="color:var(--soft);font-size:14px;line-height:1.5">'+t('agreeText')+'</div>'+
+  '<label class="check" for="su-a1"><input id="su-a1" type="checkbox"'+(su.a1?' checked':'')+'>'+t('agree1')+'</label>'+
+  '<label class="check" for="su-a2"><input id="su-a2" type="checkbox"'+(su.a2?' checked':'')+'>'+t('agree2')+'</label>';
+ else if(s===3)body=field('su-name',t('fName'),'<input id="su-name" type="text" maxlength="30" autocomplete="given-name" value="'+esc(su.name)+'">')+
+  field('su-gender',t('fGender'),'<select id="su-gender"><option value="m"'+(su.gender==='m'?' selected':'')+'>'+t('male')+'</option><option value="f"'+(su.gender==='f'?' selected':'')+'>'+t('female')+'</option></select>')+
+  field('su-goal',t('fGoal'),'<select id="su-goal">'+['g1','g2','g3'].map(function(g){return '<option value="'+g+'"'+(su.goal===g?' selected':'')+'>'+t(g)+'</option>';}).join('')+'</select>');
+ else body=field('su-pass',t('fPass'),'<input id="su-pass" type="password" autocomplete="new-password">')+
+  field('su-pass2',t('fPass2'),'<input id="su-pass2" type="password" autocomplete="new-password">');
+ return '<form class="scroll" data-form="signup" novalidate><div><div class="muted">'+t('suStep')+' '+s+' / 4</div><h1>'+t('su'+s)+'</h1></div>'+body+errLine(su.err)+
+  '<div style="flex:1 1 0"></div><button class="btn primary wide" type="submit">'+(s<4?t('nextBtn'):t('createBtn'))+'</button>'+
+  '<button class="btn" type="button" data-act="suBack">'+t('backHome')+'</button></form>';
+}
+function claimView(){
+ return '<form class="scroll" data-form="claim" novalidate style="gap:14px;padding-top:28px"><h1>'+t('claimTitle')+'</h1><div class="muted">'+t('claimNote')+'</div><div class="muted num">'+esc(user.email||'')+'</div>'+
+  field('cl-code',t('code'),'<input id="cl-code" type="text" autocapitalize="characters" autocomplete="off">')+errLine(claimErr)+
+  '<button class="btn primary wide" type="submit">'+t('claimBtn')+'</button><button class="btn" type="button" data-act="logout">'+t('logout')+'</button></form>';
+}
+async function doLogin(){
+ var e=document.getElementById('li-email').value.trim(), p=document.getElementById('li-pass').value;authErr='';
+ if(!okEmail(e)||!p){authErr=t('lErr');render(true);return;}
+ var r;try{r=await sb.auth.signInWithPassword({email:e,password:p});}catch(x){r={error:x};}
+ if(r.error||!r.data||!r.data.user){authErr=/fetch|network/i.test(String(r.error&&r.error.message))?t('errNet'):t('lErr');render(true);return;}
+ user=r.data.user;await enter(false);
+}
+async function claim(code){var mid=await q(sb.rpc('claim_member',{code:code}));return mid;}
+async function signupSubmit(){
+ var g=function(id){return document.getElementById(id);}, s=su.step;su.err='';
+ if(s===1){su.email=g('su-email').value.trim();su.phone=g('su-phone').value.replace(/\D/g,'');su.code=g('su-code').value.trim();
+  if(!okEmail(su.email))su.err=t('errEmail');else if(!/^\d{8}$/.test(su.phone))su.err=t('errPhone');else if(su.code.length<4)su.err=t('errCode');}
+ else if(s===2){su.a1=g('su-a1').checked;su.a2=g('su-a2').checked;if(!su.a1||!su.a2)su.err=t('errAgree');}
+ else if(s===3){su.name=g('su-name').value.trim();su.gender=g('su-gender').value;su.goal=g('su-goal').value;if(!su.name)su.err=t('errName');}
+ else{var p=g('su-pass').value,pb=g('su-pass2').value;
+  if(p.length<6)su.err=t('errPass');else if(p!==pb)su.err=t('errPass2');
+  else{var r;try{r=await sb.auth.signUp({email:su.email,password:p});}catch(x){r={error:x};}
+   if(r.error){su.err=/already|registered|exists/i.test(String(r.error.message))?t('errTaken'):/fetch|network/i.test(String(r.error.message))?t('errNet'):esc(r.error.message);}
+   else if(!r.data||!r.data.session){su.err=t('errConfirm');}
+   else{user=r.data.session.user;
+    try{localStorage.setItem('kunaba-pending',JSON.stringify({uid:user.id,profile:{name:su.name,gender:su.gender,goal:su.goal,phone:su.phone,agreedAt:new Date().toISOString()}}));}catch(x){}
+    var code=su.code;su=null;var mid=null;try{mid=await claim(code);}catch(x){}
+    if(!mid)claimErr=t('claimErr');
+    await enter(false);if(phase==='app')toast(t('welcome'));return;}}
+  render(true);return;}
+ if(!su.err)su.step++;
+ render(false);
+}
+
+/* ---------- member views ---------- */
+function tabs(){return '<nav class="tabs">'+[['home','home'],['schedule','sched'],['history','hist']].map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+'>'+t(x[1])+'</button>';}).join('')+'</nav>';}
+function taskRow(c,k){
+ var title, sub, right='', cls='task', done=isDone(c,k), s=tstate(c,k.id);
+ if(k.type==='c'){title=t('cardio')+' · '+k.min+' '+t('min');sub=s.pts?('+'+s.pts+' '+t('pts')+' · '+s.did+' '+t('min')):('+'+k.min+' '+t('pts'));
+  if(!done)right='<button class="btn" data-act="cardio" data-id="'+k.id+'">'+t('enterMin')+'</button>';}
+ else if(isLed(k)){title=t('workout')+' '+wNum(c,k)+' · '+t('withCoach');sub=t('coachMarks');}
+ else{title=t('workout')+' '+wNum(c,k)+' · '+t(k.focus);sub='+50 '+t('pts');
+  if(!done){cls+=' now';var lg=s.log||{},started=Object.keys(lg).some(function(x){return lg[x].some(function(l){return l.done;});});right='<button class="btn primary" data-act="open" data-id="'+k.id+'">'+(started?t('cont'):t('start'))+'</button>';}
+  else right='<button class="btn" data-act="open" data-id="'+k.id+'">'+t('viewBtn')+'</button>';}
+ var form='';
+ if(openCardio===k.id)form='<form data-form="cardio" data-id="'+k.id+'" style="flex-basis:100%;display:flex;flex-direction:column;gap:8px"><div class="muted small">'+t('photoLater')+'</div><div class="row"><label for="min-'+k.id+'" class="grow">'+t('didMin')+'</label><input id="min-'+k.id+'" type="number" inputmode="numeric" min="1" max="300" value="'+(s.did||k.min)+'"><button class="btn primary" type="submit">'+t('save')+'</button></div></form>';
+ return '<div class="'+cls+'"><span class="dot'+(done?' on':'')+'"></span><div class="grow"><div style="font-weight:600">'+title+'</div><div class="muted small">'+sub+'</div></div>'+right+form+'</div>';
+}
+function homeView(){
+ var c=me, ts=tasks(c), doneN=ts.filter(function(k){return isDone(c,k);}).length, pct=pctOf(c);
+ var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
+ var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
+  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div>';
+ return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+
+  '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
+  '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+'</div></div></div>'+
+  '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
+  (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+settings+'</div>'+tabs();
+}
+function workoutView(){
+ var c=me, k=taskById(c,taskId);if(!k||k.type!=='w'||isLed(k)){view='home';return homeView();}
+ var done=isDone(c,k), log=logOf(c,k,false), total=0, dn=0, ro=done?' disabled':'';
+ var list=k.ex.map(function(e,i){var rowsDone=0;
+  var rows=log[e.k].map(function(l,j){var lab=t('set')+' '+(j+1);total++;if(l.done){dn++;rowsDone++;}
+   return '<div class="row" style="margin-top:8px"><b class="num" style="width:52px">'+lab+'</b>'+
+    '<input id="ml-'+i+'-'+j+'-kg" type="number" inputmode="decimal" min="0" aria-label="'+lab+', '+t('bKg')+'" data-d="3" data-i="'+i+'" data-j="'+j+'" data-f="kg" value="'+l.kg+'" style="flex:1;min-width:0"'+ro+'>'+
+    '<input id="ml-'+i+'-'+j+'-reps" type="number" inputmode="numeric" min="1" aria-label="'+lab+', '+t('bReps')+'" data-d="3" data-i="'+i+'" data-j="'+j+'" data-f="reps" value="'+l.reps+'" style="flex:1;min-width:0"'+ro+'>'+
+    '<button class="btn'+(l.done?' primary':'')+'" data-act="set" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+!!l.done+'" aria-label="'+lab+': '+t('didIt')+'"'+ro+'>'+(l.done?'✓':t('didIt'))+'</button></div>';}).join('');
+  return '<div class="card"><div class="row"><div class="grow"><b>'+exName(e.k)+'</b><div class="muted num">'+e.sets+' × '+e.reps+' · '+e.kg+' '+t('kg')+'</div></div>'+(rowsDone>=e.sets?'<span class="dot on"></span>':'')+'</div>'+
+   '<div class="row muted small" style="margin-top:10px"><span style="width:52px"></span><span style="flex:1">'+t('sKg')+'</span><span style="flex:1">'+t('sReps')+'</span><span style="width:72px"></span></div>'+rows+'</div>';}).join('');
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="go" data-v="home">'+t('backHome')+'</button><div class="grow"><h1 style="font-size:20px">'+t('workout')+' '+wNum(c,k)+' · '+t(k.focus)+'</h1><div class="muted num">'+dn+' / '+total+' '+t('setsDone')+'</div></div></div>'+
+  (k.note?'<div class="card" style="color:var(--soft);font-size:13px">'+t('noteLbl')+': '+esc(k.note)+'</div>':'')+(total&&!done?'<div class="muted small">'+t('setHint')+'</div>':'')+list+
+  (!total?'<div class="card muted">'+t('noProg')+'</div>':done?'<div class="card" style="background:var(--green-bg);font-weight:700">'+t('finished')+'</div>':
+   '<button class="btn primary wide" data-act="finish"'+(dn<total?' disabled':'')+'>'+t('finish')+'</button>'+(dn<total?'<div class="muted small" style="text-align:center">'+t('finishMore')+'</div>':''))+'</div>';
+}
+function payCard(c){
+ if(!c.months.length)return '<div class="card muted">'+t('noPack')+'</div>';
+ var un=c.months.filter(function(x){return !x.paid;})[0], last=c.months[c.months.length-1];
+ var list='<div class="muted small num" style="margin-top:8px">'+c.months.map(function(x){return monthLabel(x.ym)+' · '+x.pack+' '+t('sessions')+' · '+(x.paid?t('cPaid'):t('cUnpaid'));}).join('<br>')+'</div>';
+ if(un)return '<div class="card" style="background:var(--gold-bg);outline:1px solid var(--gold)"><b>'+t('payFor')+': '+monthLabel(un.ym)+'</b><div class="muted small num">'+un.pack+' '+t('sessions')+' · '+price(un.pack)+'</div>'+list+'<div class="muted small" style="margin-top:8px">'+t('payNote')+'</div></div>';
+ return '<div class="card" style="background:var(--green-bg);outline:1px solid var(--green)"><b>'+(lang==='mn'?monthLabel(last.ym)+' '+t('paidUntil'):t('paidUntil')+' '+monthLabel(last.ym))+'</b>'+list+'<div class="muted small num" style="margin-top:8px">'+t('nextPay')+': '+monthLabel(last.ym+1)+'</div></div>';
+}
+function scheduleView(){
+ var c=me, now=new Date(), y=now.getFullYear(), m=now.getMonth(), used=leavesUsed(c), cm=curMonth(c), att=attended(c);
+ var ups=upcoming(c), marks={};
+ ups.forEach(function(d){if(d.getMonth()===m)marks[d.getDate()]=c.leaves.indexOf(ymd(d))>=0?'l':'s';});
+ var cells='';[1,2,3,4,5,6,0].forEach(function(w){cells+='<span class="hd">'+t('wd')[w]+'</span>';});
+ var off=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate();
+ for(var i=0;i<off;i++)cells+='<span></span>';
+ for(var d=1;d<=dim;d++){var cl=marks[d]||'';if(d===now.getDate()&&!marks[d])cl+=' t';cells+='<span class="'+cl+'">'+d+'</span>';}
+ var rows=ups.map(function(d){var id=ymd(d), on=c.leaves.indexOf(id)>=0;
+  return '<div class="task"><b class="num" style="width:52px;font-size:17px;color:'+(on?'var(--blue)':'var(--green)')+'">'+c.prog.schedule.time+'</b><div class="grow"><div style="font-weight:600">'+dayLabel(d)+'</div><div class="muted small">'+(on?t('onLeave'):t('withCoach'))+'</div></div>'+
+   (on?'<button class="btn" data-act="unleave" data-id="'+id+'">'+t('cancel')+'</button>':'<button class="btn" data-act="leave" data-id="'+id+'" data-ts="'+d.getTime()+'">'+t('askLeave')+'</button>')+'</div>';}).join('');
+ var pack=cm?'<div class="card"><h2>'+monthName(m)+(lang==='mn'?'ын багц':' '+t('pack'))+' · '+cm.pack+' '+t('sessions')+'</h2>'+
+   '<div class="num" style="font-size:22px;font-weight:800;color:var(--gold);margin-top:6px">'+(cm.pack-att-used)+' '+t('left')+'</div>'+
+   '<div class="bar" style="margin-top:10px"><i style="width:'+Math.min(100,Math.round(att/cm.pack*100))+'%"></i></div>'+
+   '<div class="muted small num" style="margin-top:8px">'+att+' '+t('attended')+' · '+t('leave')+' '+used+' / 3 · '+used+' '+t('carried')+'</div></div>':'';
+ return '<div class="scroll"><h1>'+t('sched')+'</h1>'+pack+payCard(c)+
+  '<div class="card"><h2>'+y+' · '+monthName(m)+'</h2><div class="cal num" style="margin-top:10px">'+cells+'</div>'+
+   '<div class="legend"><span><i style="background:var(--green)"></i>'+t('lgS')+'</span><span><i style="background:var(--blue)"></i>'+t('lgL')+'</span><span><i style="border:1px solid var(--text)"></i>'+t('lgT')+'</span></div></div>'+
+  '<h2>'+t('upcoming')+'</h2>'+(rows||'<div class="card muted">'+t('noNext')+'</div>')+'<div class="muted small">'+t('rule')+'</div></div>'+tabs();
+}
+function itemLine(it){var sets=Array.isArray(it.sets)?it.sets:[];return '<div style="margin-top:10px"><div style="font-weight:600">'+exName(it.k)+'</div><div class="muted small num" style="margin-top:2px">'+sets.map(function(st,j){return (j+1)+') '+esc(st.kg)+' '+t('kg')+' × '+esc(st.reps);}).join(' · ')+'</div></div>';}
+function historyList(c){
+ return c.sessions.map(function(h){var d=new Date(h.created_at);
+  return '<div class="card"><div class="row"><div class="grow"><b>'+dayLabel(d)+'</b><div class="muted small num">'+p2(d.getHours())+':'+p2(d.getMinutes())+'</div></div><span class="pill'+(h.kind==='coach'?'':' gold')+'">'+(h.kind==='coach'?t('hCoach'):t('hSolo'))+'</span></div>'+
+   (Array.isArray(h.items)?h.items:[]).map(itemLine).join('')+(h.note?'<div class="muted small" style="margin-top:10px">'+t('noteLbl')+': '+esc(h.note)+'</div>':'')+'</div>';}).join('');
+}
+function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
+
+/* ---------- coach views ---------- */
+function memberCard(c){
+ var cm=curMonth(c), left=leftOf(c), pct=pctOf(c), col=pct>=50?'var(--green)':'var(--gold)', joined=!!c.m.user_id;
+ return '<div class="card"><div class="row"><div class="grow"><b>'+esc(nameOf(c))+'</b><div class="muted small num">'+(joined?(cm?cm.pack+' '+t('sessions')+' · '+left+' '+t('cLeft'):t('mNoMonth')):t('cPending')+' · '+esc(c.m.invite_code))+'</div></div>'+
+  (joined?'<b class="num" style="color:'+col+'">'+pct+'%</b>':'')+'<button class="btn" data-act="mOpen" data-id="'+c.m.id+'">'+t('mOpen')+'</button></div>'+
+  (joined?'<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%;background:'+col+'"></i></div>':'')+'</div>';
+}
+function coachList(){
+ var act=C.members.filter(function(c){return c.m.active;}), off=C.members.filter(function(c){return !c.m.active;});
+ var pending=act.filter(function(c){return !c.m.user_id;}).length;
+ act.sort(function(a,b){return pctOf(b)-pctOf(a)||points(b)-points(a);});
+ var form=addOpen?'<form class="card" data-form="addMember" novalidate style="display:flex;flex-direction:column;gap:12px">'+
+  field('am-name',t('cName'),'<input id="am-name" type="text" maxlength="30" autocomplete="off">')+
+  field('am-email',t('email'),'<input id="am-email" type="email" inputmode="email" autocomplete="off">')+
+  field('am-pack',t('cPack'),'<select id="am-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
+  errLine(addErr)+'<button class="btn primary" type="submit">'+t('cSend')+'</button></form>':'';
+ return '<div class="scroll"><div><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+
+  '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
+  (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>')+
+  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+
+  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div></div>';
+}
+function memberPage(){
+ var c=cur, joined=!!c.m.user_id, cm=curMonth(c), last=c.months[c.months.length-1], nextYm=last?last.ym+1:nowYm();
+ var ms=c.months.map(function(x){return '<div class="row" style="margin-top:10px"><div class="grow"><b>'+monthLabel(x.ym)+'</b><div class="muted small num">'+x.pack+' '+t('sessions')+' · '+price(x.pack)+'</div></div><span class="pill'+(x.paid?'':' gold')+'">'+(x.paid?t('cPaid'):t('cUnpaid'))+'</span><button class="btn" data-act="togglePaid" data-ym="'+x.ym+'">'+(x.paid?t('cMarkUnpaid'):t('cMarkPaid'))+'</button></div>';}).join('');
+ var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / 3 · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
+  '<div class="card" style="background:var(--gold-bg)"><span class="muted small">'+t('code')+'</span><div class="num" style="font-size:24px;font-weight:800;letter-spacing:.08em">'+esc(c.m.invite_code)+'</div><div class="muted small" style="margin-top:8px">'+t('mCodeNote')+'</div></div>';
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
+  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button></div>'+
+  '<div class="card"><h2>'+t('cMonths')+'</h2>'+ms+(c.months.length>1?'<button class="btn" data-act="delMonth" style="margin-top:10px">'+t('cRemove')+'</button>':'')+
+  '<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'+
+  field('mo-pack',t('cAddMonth')+': '+monthLabel(nextYm),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
+  '<label class="check" for="mo-paid"><input id="mo-paid" type="checkbox" checked>'+t('cPaidNow')+'</label><button class="btn primary" type="submit">'+t('cAddMonth')+'</button></form></div>'+
+  (c.sessions.length?'<h2>'+t('hist')+'</h2>'+historyList(c):'')+
+  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+(joined?'<button class="btn" data-act="mActive">'+(c.m.active?t('mOff'):t('mOn'))+'</button>':'<button class="btn'+(confirmDel?' gold':'')+'" data-act="mDel">'+(confirmDel?t('mDel2'):t('mDel'))+'</button>')+'</div></div>';
+}
+function builderView(){
+ var c=cur, ts=tasks(c);
+ var days=[1,2,3,4,5,6,0].map(function(w){var on=c.prog.schedule.days.indexOf(w)>=0;return '<button class="btn'+(on?' primary':'')+'" data-act="day" data-w="'+w+'" aria-pressed="'+on+'" style="padding:0 12px">'+t('wd')[w]+'</button>';}).join('');
+ var rows=ts.map(function(k,i){var title=k.type==='c'?t('cardio')+' · '+k.min+' '+t('min'):t('workout')+' '+wNum(c,k)+' · '+(isLed(k)?t('withCoach'):t(k.focus)+' · '+k.ex.length+' '+t('exercises'));
+  return '<div class="task"><span class="dot'+(isDone(c,k)?' on':'')+'"></span><div class="grow" style="font-weight:600">'+title+'</div>'+
+   (k.type==='c'?'<input type="number" inputmode="numeric" min="1" max="300" aria-label="'+t('bCardioMin')+'" data-f="min" data-i="'+i+'" value="'+k.min+'">':'<button class="btn" data-act="tEdit" data-id="'+k.id+'">'+t('bEdit')+'</button>')+
+   '<button class="btn" data-act="tDel" data-id="'+k.id+'" aria-label="'+t('bRemove')+'">−</button></div>';}).join('');
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+esc(nameOf(c))+'</div><h1 style="font-size:20px">'+t('bTitle')+'</h1></div></div>'+
+  '<div class="card"><h2>'+t('bSched')+'</h2><div class="muted small" style="margin:8px 0">'+t('bDays')+'</div><div class="row" style="flex-wrap:wrap;gap:6px">'+days+'</div>'+
+  '<div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+c.prog.schedule.time+'">')+'</div></div>'+
+  '<h2>'+t('bTasks')+' · '+ts.length+'</h2>'+(rows||'<div class="card muted">'+t('bNoTasks')+'</div>')+
+  '<div class="row"><button class="btn primary" data-act="tAddW">'+t('bAddW')+'</button><button class="btn" data-act="tAddC">'+t('bAddC')+'</button></div>'+
+  '<div class="card"><div class="muted small">'+t('bWeekNote')+'</div><button class="btn'+(confirmWeek?' gold':'')+'" data-act="week" style="margin-top:10px">'+(confirmWeek?t('bWeek2'):t('bWeek'))+'</button></div></div>';
+}
+function numField(i,f,label,v){var id='ex-'+i+'-'+f;return '<label class="field grow" for="'+id+'">'+label+'<input id="'+id+'" type="number" inputmode="decimal" min="0" data-i="'+i+'" data-f="'+f+'" data-d="1" value="'+v+'"></label>';}
+function taskView(){
+ var c=cur, k=taskById(c,taskId);if(!k){coachPage='builder';return builderView();}
+ var shown=!k.hide;
+ var sel=k.ex.map(function(e,i){return '<div class="card"><div class="row"><b class="grow">'+exName(e.k)+'</b><button class="btn" data-act="exDel" data-i="'+i+'">'+t('bRemove')+'</button></div><div class="row" style="margin-top:10px;align-items:flex-end">'+numField(i,'sets',t('bSets'),e.sets)+numField(i,'reps',t('bReps'),e.reps)+numField(i,'kg',t('bKg'),e.kg)+'</div></div>';}).join('');
+ var foc=FOCUS.map(function(f){return '<option value="'+f+'"'+(k.focus===f?' selected':'')+'>'+t(f)+'</option>';}).join('');
+ return '<div class="scroll"><div><div class="muted">'+esc(nameOf(c))+' · '+t('workout')+' '+wNum(c,k)+'</div><h1>'+t('bTitle')+'</h1></div>'+
+  field('b-focus',t('bFocus'),'<select id="b-focus">'+foc+'</select>')+
+  '<div class="card row"><div class="grow"><b>'+t('bShow')+'</b><div class="muted small">'+t('bShowHint')+'</div></div><button class="btn'+(shown?' primary':'')+'" data-act="toggleHide" role="switch" aria-checked="'+shown+'">'+(shown?t('bOn'):t('bOff'))+'</button></div>'+
+  '<h2>'+t('bSel')+' · '+k.ex.length+'</h2>'+(sel||'<div class="card muted">'+t('bEmpty')+'</div>')+
+  '<h2>'+t('bLib')+'</h2>'+catBtns()+libGrid(k.ex,'exAdd')+libAddForm()+renameCard()+
+  field('b-note',t('bNote'),'<textarea id="b-note" maxlength="300">'+esc(k.note||'')+'</textarea>')+
+  '<button class="btn primary wide" data-act="tDone">'+t('bSave')+'</button></div>';
+}
+function draftKey(){return 'kunaba-draft-'+cur.m.id;}
+function loadDraft(){draft=[];draftNote='';try{var o=JSON.parse(localStorage.getItem(draftKey())||'null');if(o&&Array.isArray(o.items)){draft=o.items;draftNote=o.note||'';}}catch(e){}}
+function saveDraft(){try{localStorage.setItem(draftKey(),JSON.stringify({items:draft,note:draftNote}));}catch(e){}}
+function sessionView(){
+ var c=cur;
+ var sel=draft.map(function(e,i){
+  var rows=e.sets.map(function(st,j){var lab=t('set')+' '+(j+1);
+   return '<div class="row" style="margin-top:8px"><b class="num" style="width:52px">'+lab+'</b>'+
+    '<input id="ds-'+i+'-'+j+'-kg" type="number" inputmode="decimal" min="0" aria-label="'+lab+', '+t('bKg')+'" data-d="2" data-i="'+i+'" data-j="'+j+'" data-f="kg" value="'+st.kg+'" style="flex:1;min-width:0">'+
+    '<input id="ds-'+i+'-'+j+'-reps" type="number" inputmode="numeric" min="1" aria-label="'+lab+', '+t('bReps')+'" data-d="2" data-i="'+i+'" data-j="'+j+'" data-f="reps" value="'+st.reps+'" style="flex:1;min-width:0">'+
+    '<button class="btn" data-act="sDel" data-i="'+i+'" data-j="'+j+'" aria-label="'+lab+': '+t('sDelSet')+'"'+(e.sets.length<2?' disabled':'')+'>−</button></div>';}).join('');
+  return '<div class="card"><div class="row"><b class="grow">'+exName(e.k)+'</b><button class="btn" data-act="dDel" data-i="'+i+'">'+t('bRemove')+'</button></div>'+
+   '<div class="row muted small" style="margin-top:10px"><span style="width:52px"></span><span style="flex:1">'+t('sKg')+'</span><span style="flex:1">'+t('sReps')+'</span><span style="width:44px"></span></div>'+rows+
+   '<button class="btn" data-act="sAdd" data-i="'+i+'" style="margin-top:10px"'+(e.sets.length>=10?' disabled':'')+'>'+t('sAddSet')+'</button></div>';}).join('');
+ return '<div class="scroll"><div><div class="muted">'+esc(nameOf(c))+' · '+dayLabel(new Date())+'</div><h1>'+t('sTitle')+'</h1><div class="muted small" style="margin-top:6px">'+t('sHint')+'</div></div>'+
+  '<h2>'+t('sDone')+' · '+draft.length+'</h2>'+(sel||'<div class="card muted">'+t('bEmpty')+'</div>')+
+  '<button class="btn" data-act="dCopy">'+t('sCopy')+'</button>'+
+  '<h2>'+t('bLib')+'</h2>'+catBtns()+libGrid(draft,'dAdd')+libAddForm()+renameCard()+
+  field('s-note',t('sNote'),'<textarea id="s-note" maxlength="300">'+esc(draftNote)+'</textarea>')+
+  '<button class="btn primary wide" data-act="dFinish">'+t('sFinish')+'</button><button class="btn" data-act="mBackTo">'+t('backHome')+'</button></div>';
+}
+
+/* ---------- render ---------- */
+function centered(inner){return '<div class="scroll" style="align-items:center;justify-content:center;gap:18px">'+inner+'</div>';}
+function render(keepScroll){
+ var sc=app.querySelector('.scroll'), top=keepScroll&&sc?sc.scrollTop:0, h;
+ document.documentElement.lang=lang;
+ if(phase==='loading')h=centered(logo()+'<div class="muted">'+t('loading')+'</div>');
+ else if(phase==='error')h=centered(logo()+'<div class="muted" style="text-align:center">'+t('errNet')+'</div><button class="btn primary" data-act="retry">'+t('retry')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button>');
+ else if(phase==='auth')h=su?signupView():loginView();
+ else if(phase==='claim')h=claimView();
+ else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
+ else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachList();
+ else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():homeView();
+ app.innerHTML=h;
+ sc=app.querySelector('.scroll');if(sc)sc.scrollTop=top;
+}
+
+/* ---------- actions ---------- */
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);}
+async function click(b){
+ var act=b.getAttribute('data-act'), c=cur, k, i, j;
+ if(act==='lang'){lang=lang==='mn'?'en':'mn';try{localStorage.setItem('kunaba-lang',lang);}catch(e){}render(true);}
+ else if(act==='forgot'){forgot=!forgot;render(true);}
+ else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
+ else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
+ else if(act==='retry'){await enter(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}user=null;role=null;me=null;C=null;cur=null;su=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
+ else if(act==='refresh'){await reload();render(true);}
+ else if(act==='pinSet'){pinStage='new';entry='';render(true);}
+ else if(act==='pinCancel'){pinStage=null;entry='';render(true);}
+ else if(act==='pinOff'){try{localStorage.removeItem('kunaba-pin');}catch(e){}toast(t('pinRemoved'));render(true);}
+ else if(act==='go'){view=b.getAttribute('data-v');openCardio=null;render(false);}
+ /* member */
+ else if(act==='open'){taskId=b.getAttribute('data-id');view='workout';render(false);}
+ else if(act==='cardio'){var id=b.getAttribute('data-id');openCardio=openCardio===id?null:id;render(true);}
+ else if(act==='set'){k=taskById(me,taskId);if(!k||isDone(me,k))return;var log=logOf(me,k,true), l=log[k.ex[+b.getAttribute('data-i')].k][+b.getAttribute('data-j')];l.done=!l.done;render(true);await saveProgress(me);}
+ else if(act==='finish'){k=taskById(me,taskId);if(!k||isDone(me,k))return;var lg=logOf(me,k,true);
+  if(!k.ex.every(function(e){return lg[e.k].every(function(x){return x.done;});}))return;
+  var items=k.ex.map(function(e){return{k:e.k,sets:lg[e.k].map(function(x){return{kg:x.kg,reps:x.reps};})};});
+  var row=await q(sb.from('sessions').insert({member_id:me.m.id,kind:'solo',items:items,note:''}).select().single());
+  me.sessions.unshift(row);var s=wstate(me,k.id);s.done=true;me.pr.points+=50;await saveProgress(me);view='home';render(false);toast(t('finished'));}
+ else if(act==='leave'){
+  if(+b.getAttribute('data-ts')-Date.now()<24*3600*1000){toast(t('late'));return;}
+  if(leavesUsed(me)>=3){toast(t('noLeave'));return;}
+  var day=b.getAttribute('data-id');await q(sb.from('leaves').insert({member_id:me.m.id,session_day:day}));me.leaves.push(day);render(true);toast(t('leaveOk'));}
+ else if(act==='unleave'){var dy=b.getAttribute('data-id');await q(sb.from('leaves').delete().eq('member_id',me.m.id).eq('session_day',dy));me.leaves=me.leaves.filter(function(x){return x!==dy;});render(true);toast(t('leaveOff'));}
+ /* coach: navigation */
+ else if(act==='addToggle'){addOpen=!addOpen;addErr='';render(true);}
+ else if(act==='mOpen'){var mid=b.getAttribute('data-id');cur=C.members.filter(function(x){return x.m.id===mid;})[0]||null;coachPage=cur?'member':'list';confirmDel=false;render(false);}
+ else if(act==='cBack'){cur=null;coachPage='list';render(false);}
+ else if(act==='mBackTo'){coachPage='member';confirmWeek=false;render(false);}
+ else if(act==='builder'){coachPage='builder';confirmWeek=false;if(!c.prog.rev){c.prog.rev=Date.now();}render(false);}
+ else if(act==='session'){loadDraft();coachPage='session';render(false);}
+ else if(act==='cat'){libCat=b.getAttribute('data-c');editKey=null;render(true);}
+ /* coach: member */
+ else if(act==='togglePaid'){var ym=+b.getAttribute('data-ym'), mo=c.months.filter(function(x){return x.ym===ym;})[0];if(!mo)return;mo.paid=!mo.paid;render(true);await q(sb.from('member_months').update({paid:mo.paid}).eq('member_id',c.m.id).eq('ym',ym));}
+ else if(act==='delMonth'){if(c.months.length<2)return;var lm=c.months.pop();render(true);await q(sb.from('member_months').delete().eq('member_id',c.m.id).eq('ym',lm.ym));}
+ else if(act==='mActive'){c.m.active=!c.m.active;render(true);await q(sb.from('members').update({active:c.m.active}).eq('id',c.m.id));}
+ else if(act==='mDel'){if(c.m.user_id)return;if(!confirmDel){confirmDel=true;render(true);return;}
+  await q(sb.from('members').delete().eq('id',c.m.id));C.members=C.members.filter(function(x){return x!==c;});cur=null;coachPage='list';confirmDel=false;render(false);toast(t('mDeleted'));}
+ /* coach: program */
+ else if(act==='day'){var w=+b.getAttribute('data-w'), ds=c.prog.schedule.days, at=ds.indexOf(w);if(at>=0)ds.splice(at,1);else ds.push(w);render(true);await saveProg(c);}
+ else if(act==='tAddW'){k={id:newId('w'),type:'w',focus:'full',hide:false,note:'',ex:[]};c.prog.tasks.push(k);taskId=k.id;coachPage='task';render(false);await saveProg(c);}
+ else if(act==='tAddC'){c.prog.tasks.push({id:newId('c'),type:'c',min:30});render(true);await saveProg(c);}
+ else if(act==='tEdit'){taskId=b.getAttribute('data-id');coachPage='task';editKey=null;render(false);}
+ else if(act==='tDel'){var tid=b.getAttribute('data-id');c.prog.tasks=c.prog.tasks.filter(function(x){return x.id!==tid;});render(true);await saveProg(c);}
+ else if(act==='tDone'){coachPage='builder';render(false);await saveProg(c);toast(t('bSaved'));}
+ else if(act==='week'){if(!confirmWeek){confirmWeek=true;render(true);return;}confirmWeek=false;c.prog.rev=Date.now();render(true);await saveProg(c);toast(t('bWeekOk'));}
+ else if(act==='toggleHide'){k=taskById(c,taskId);k.hide=!k.hide;render(true);await saveProg(c);}
+ else if(act==='exAdd'){k=taskById(c,taskId);k.ex.push({k:b.getAttribute('data-k'),sets:3,reps:12,kg:20});render(true);await saveProg(c);}
+ else if(act==='exDel'){k=taskById(c,taskId);k.ex.splice(+b.getAttribute('data-i'),1);render(true);await saveProg(c);}
+ /* coach: library */
+ else if(act==='rEdit'){editKey=b.getAttribute('data-k');render(true);}
+ else if(act==='rCancel'){editKey=null;render(true);}
+ else if(act==='rReset'){delete LIBX.rename[b.getAttribute('data-k')];editKey=null;render(true);await saveLib();}
+ else if(act==='xDel'){var xk=b.getAttribute('data-k');LIBX.custom=LIBX.custom.filter(function(x){return x.k!==xk;});render(true);await saveLib();}
+ /* coach: session log */
+ else if(act==='dAdd'){draft.push({k:b.getAttribute('data-k'),sets:[{kg:20,reps:10},{kg:20,reps:10},{kg:20,reps:10}]});saveDraft();render(true);}
+ else if(act==='sAdd'){var se=draft[+b.getAttribute('data-i')].sets,ls=se[se.length-1];if(se.length<10){se.push({kg:ls.kg,reps:ls.reps});saveDraft();render(true);}}
+ else if(act==='sDel'){var sd=draft[+b.getAttribute('data-i')].sets;if(sd.length>1){sd.splice(+b.getAttribute('data-j'),1);saveDraft();render(true);}}
+ else if(act==='dDel'){draft.splice(+b.getAttribute('data-i'),1);saveDraft();render(true);}
+ else if(act==='dCopy'){tasks(c).forEach(function(tk){if(tk.type==='w')tk.ex.forEach(function(e){if(!draft.some(function(x){return x.k===e.k;})){var a=[];for(var n=0;n<e.sets;n++)a.push({kg:e.kg,reps:e.reps});draft.push({k:e.k,sets:a});}});});saveDraft();render(true);}
+ else if(act==='dFinish'){if(!draft.length){toast(t('sEmpty'));return;}
+  var srow=await q(sb.from('sessions').insert({member_id:c.m.id,kind:'coach',items:draft,note:draftNote}).select().single());
+  c.sessions.unshift(srow);draft=[];draftNote='';try{localStorage.removeItem(draftKey());}catch(e){}coachPage='member';render(false);toast(t('sSaved'));}
+}
+async function submit(f){
+ var id=f.getAttribute('data-form'), c=cur, g=function(x){return document.getElementById(x);};
+ if(id==='login'){await doLogin();}
+ else if(id==='signup'){await signupSubmit();}
+ else if(id==='claim'){claimErr='';var mid=null;try{mid=await claim(g('cl-code').value.trim());}catch(e){}if(mid){await enter(false);if(phase==='app')toast(t('welcome'));}else{claimErr=t('claimErr');render(true);}}
+ else if(id==='cardio'){var tid=f.getAttribute('data-id'), k=taskById(me,tid), v=Math.round(Number(g('min-'+tid).value));
+  if(!k)return;if(!(v>=1&&v<=300)){toast(t('badMin'));return;}
+  var s=wstate(me,tid), p=cardioPoints(k.min,v);me.pr.points+=p-(s.pts||0);s.pts=p;s.did=v;s.done=v>=k.min;openCardio=null;render(true);await saveProgress(me);
+  toast(s.done?t('cardioDone')+' +'+p+' '+t('pts'):t('cardioPart')+' +'+p);}
+ else if(id==='addMember'){var n=g('am-name').value.trim(), e=g('am-email').value.trim().toLowerCase(), pk=+g('am-pack').value;addErr='';
+  if(!n)addErr=t('errName');else if(!okEmail(e))addErr=t('errEmail');else if(C.members.some(function(x){return x.m.email.toLowerCase()===e;}))addErr=t('errDup');
+  if(addErr){render(true);return;}
+  var row;try{row=await q(sb.from('members').insert({coach_id:user.id,name:n,email:e,invite_code:'K'+Math.floor(10000+Math.random()*90000)}).select().single());}
+  catch(x){if(x&&x.code==='23505'){addErr=t('errDup');render(true);return;}throw x;}
+  var nc=mk(row);nc.prog.rev=Date.now();C.members.push(nc);
+  await q(sb.from('member_months').insert({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false}));nc.months.push({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false});
+  await saveProg(nc);addOpen=false;cur=nc;coachPage='member';confirmDel=false;render(false);toast(t('cMade'));}
+ else if(id==='addMonth'){if(c.months.length>=12)return;var last=c.months[c.months.length-1], mrow={member_id:c.m.id,ym:last?last.ym+1:nowYm(),pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
+  await q(sb.from('member_months').insert(mrow));c.months.push(mrow);render(true);toast(t('cMonthAdded'));}
+ else if(id==='rename'){var rk=f.getAttribute('data-k'), rm=g('r-mn').value.trim(), re=g('r-en').value.trim();
+  if(!rm){toast(t('errName'));return;}var cu=custom(rk);if(cu){cu.mn=rm;cu.en=re;}else LIBX.rename[rk]={mn:rm,en:re};editKey=null;render(true);await saveLib();toast(t('rSaved'));}
+ else if(id==='addEx'){var xm=g('x-mn').value.trim(), xe=g('x-en').value.trim();
+  if(!xm){toast(t('errName'));return;}
+  if(libItems(libCat).some(function(x){return curNames(x).mn.toLowerCase()===xm.toLowerCase();})){toast(t('xDup'));return;}
+  LIBX.custom.push({k:newId('u'),cat:libCat,mn:xm,en:xe});render(true);await saveLib();toast(t('xAdded'));}
+}
+async function change(el){
+ var f=el.getAttribute('data-f'), d=el.getAttribute('data-d'), c=cur, k, v;
+ if(el.id==='b-focus'){k=taskById(c,taskId);k.focus=FOCUS.indexOf(el.value)>=0?el.value:'full';await saveProg(c);}
+ else if(el.id==='b-note'){k=taskById(c,taskId);k.note=el.value.trim();await saveProg(c);}
+ else if(el.id==='b-time'){if(/^\d\d:\d\d$/.test(el.value)){c.prog.schedule.time=el.value;await saveProg(c);}}
+ else if(el.id==='s-note'){draftNote=el.value.trim();saveDraft();}
+ else if(d==='3'){k=taskById(me,taskId);if(!k||isDone(me,k))return;var l=logOf(me,k,true)[k.ex[+el.getAttribute('data-i')].k][+el.getAttribute('data-j')];v=Math.max(0,Number(el.value)||0);if(f==='reps')v=Math.max(1,Math.round(v));l[f]=v;el.value=v;await saveProgress(me);}
+ else if(d==='2'){var st=draft[+el.getAttribute('data-i')].sets[+el.getAttribute('data-j')];v=Math.max(0,Number(el.value)||0);if(f==='reps')v=Math.max(1,Math.round(v));st[f]=v;el.value=v;saveDraft();}
+ else if(d==='1'){k=taskById(c,taskId);var e=k.ex[+el.getAttribute('data-i')];v=Math.max(0,Number(el.value)||0);if(f==='sets')v=Math.min(10,Math.max(1,Math.round(v)));else if(f==='reps')v=Math.max(1,Math.round(v));e[f]=v;el.value=v;await saveProg(c);}
+ else if(f==='min'){k=tasks(c)[+el.getAttribute('data-i')];v=Math.min(300,Math.max(1,Math.round(Number(el.value)||0)));k.min=v;el.value=v;await saveProg(c);}
+}
+app.addEventListener('click',function(ev){
+ var b=ev.target.closest('button');if(!b||b.disabled)return;
+ var key=b.getAttribute('data-key');
+ if(key){run(function(){return pinKey(key);});return;}
+ if(b.getAttribute('data-act'))run(function(){return click(b);});
+});
+app.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target;if(f.getAttribute('data-form'))run(function(){return submit(f);});});
+app.addEventListener('change',function(ev){var el=ev.target;run(function(){return change(el);});});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&phase==='app'&&!pending&&(role==='member'||coachPage==='list')&&!pinStage&&!openCardio)run(async function(){await reload();render(true);});});
+window.__kunaba={ready:boot(),idle:function(){return chain;}};
+})();

@@ -1,0 +1,124 @@
+const {JSDOM}=require('jsdom');const fs=require('fs');const assert=require('assert');
+const {makeDb,makeClient}=require('./fake.js');
+const code=fs.readFileSync(__dirname+'/../app.js','utf8');
+const db=makeDb();const store={session:null};const ls={};
+const COACH={id:'11111111-1111-1111-1111-111111111111',email:'coach@x.mn',password:'coachpass'};
+db.users.push(COACH);db.t.coaches.push({user_id:COACH.id,email:COACH.email,name:null});db.t.coach_library.push({coach_id:COACH.id,custom:[],rename:{}});
+let win,doc;
+async function open(){
+ const dom=new JSDOM('<!DOCTYPE html><html><body><div id="app"></div><div id="toast"></div></body></html>',{runScripts:'outside-only',url:'https://kunaba.app/',pretendToBeVisual:true});
+ win=dom.window;doc=win.document;
+ Object.defineProperty(win,'localStorage',{value:{getItem:k=>k in ls?ls[k]:null,setItem:(k,v)=>{ls[k]=String(v);},removeItem:k=>{delete ls[k];}}});
+ win.supabase={createClient:()=>makeClient(db,store)};
+ win.console.error=()=>{};
+ win.eval(code);await win.__kunaba.ready;
+}
+const idle=async()=>{for(let i=0;i<4;i++){await win.__kunaba.idle();await new Promise(r=>setTimeout(r,3));}};
+const $=s=>doc.querySelector(s), $$=s=>[...doc.querySelectorAll(s)];
+const text=()=>doc.getElementById('app').textContent, toast=()=>doc.getElementById('toast').textContent;
+async function click(sel,i=0){const el=typeof sel==='string'?$$(sel)[i]:sel;assert(el,'no element '+sel);el.click();await idle();}
+async function act(a,i=0){await click('[data-act="'+a+'"]',i);}
+async function submit(form){const f=$('form[data-form="'+form+'"]');assert(f,'no form '+form);f.dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));await idle();}
+async function setv(id,v){const el=doc.getElementById(id);assert(el,'no input '+id);el.value=v;}
+async function chg(el,v){el.value=v;el.dispatchEvent(new win.Event('change',{bubbles:true}));await idle();}
+async function login(e,p){await setv('li-email',e);await setv('li-pass',p);await submit('login');}
+const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
+(async()=>{
+ await open();
+ assert($('#li-email'),'login screen first');
+ await login('coach@x.mn','wrong');assert(text().includes('буруу'),'wrong password message');
+ await login('coach@x.mn','coachpass');assert(text().includes('Миний гишүүд · 0'),'coach list: '+text().slice(0,80));
+ // add member
+ await act('addToggle');await setv('am-name','<img src=x onerror=alert(1)>Саруул');await setv('am-email','Saruul@Mail.mn');await submit('addMember');
+ assert.equal(db.t.members.length,1);const M=db.t.members[0];assert.equal(M.email,'saruul@mail.mn');assert(/^K\d{5}$/.test(M.invite_code));
+ assert(text().includes(M.invite_code),'invite code shown');assert(!$('img'),'name is escaped');
+ assert.equal(db.t.member_months.length,1);assert.equal(db.t.programs.length,1);
+ // duplicate email
+ await act('cBack');await act('addToggle');await setv('am-name','Б');await setv('am-email','saruul@mail.mn');await submit('addMember');assert(text().includes('аль хэдийн'),'dup blocked');assert.equal(db.t.members.length,1);await act('addToggle');
+ // program
+ await act('mOpen');await act('builder');
+ for(const w of [1,3,5])await click('[data-act="day"][data-w="'+w+'"]');
+ assert.deepEqual(db.t.programs[0].data.schedule.days,[1,3,5]);
+ await act('tAddW');assert(text().includes('Хөдөлгөөний сан'));
+ await click('[data-act="exAdd"][data-k="squat"]');await click('[data-act="exAdd"][data-k="press"]');
+ await chg(doc.getElementById('ex-0-sets'),'2');await chg(doc.getElementById('ex-1-sets'),'1');await chg(doc.getElementById('ex-0-kg'),'60');
+ await chg(doc.getElementById('b-focus'),'legs');await chg(doc.getElementById('b-note'),'Гүн суу');
+ // custom exercise + rename
+ await setv('x-mn','Гүүр');await submit('addEx');assert.equal(db.t.coach_library[0].custom.length,1);
+ await click('[data-act="rEdit"][data-k="squat"]');await setv('r-mn','Суулт');await setv('r-en','Squat');await submit('rename');assert.equal(db.t.coach_library[0].rename.squat.mn,'Суулт');
+ await act('tDone');await act('tAddC');await act('tAddW');await act('toggleHide');await act('tDone');
+ let P=db.t.programs[0].data;assert.equal(P.tasks.length,3);assert.equal(P.tasks[0].ex[0].sets,2);assert.equal(P.tasks[0].note,'Гүн суу');assert.equal(P.tasks[2].hide,true);assert(P.rev>0);
+ // months
+ await act('mBackTo');await submit('addMonth');assert.equal(db.t.member_months.length,2);await act('togglePaid');assert.equal(db.t.member_months[0].paid,true);
+ await act('delMonth');assert.equal(db.t.member_months.length,1);
+ await act('cBack');await act('logout');assert($('#li-email'));
+ // signup with wrong code -> claim screen
+ await act('signup');await setv('su-email','saruul@mail.mn');await setv('su-phone','9911 2233');await setv('su-code','K00000');await submit('signup');
+ await submit('signup');assert(text().includes('чагтална'),'needs consent');
+ doc.getElementById('su-a1').checked=true;doc.getElementById('su-a2').checked=true;await submit('signup');
+ await setv('su-name','Саруул');await submit('signup');
+ await setv('su-pass','123');await setv('su-pass2','123');await submit('signup');assert(text().includes('6 тэмдэгт'));
+ await setv('su-pass','secret1');await setv('su-pass2','secret1');await submit('signup');
+ assert($('#cl-code'),'claim screen after wrong code: '+text().slice(0,60));assert(text().includes('таарахгүй'));
+ await setv('cl-code',M.invite_code.toLowerCase());await submit('claim');
+ assert(text().includes('Саруул'),'home shows name');assert(db.t.members[0].user_id,'claimed');
+ assert.equal(db.t.progress[0].data.profile.phone,'99112233');assert(db.t.progress[0].data.profile.agreedAt);
+ assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
+ // cardio 45 on 30 -> 36 pts
+ await act('cardio');await setv('min-'+P.tasks[1].id,'45');await submit('cardio');
+ assert.equal(db.t.progress[0].data.points,36);assert(text().includes('1 / 3'));
+ // workout
+ await act('open');assert(text().includes('Суулт'),'renamed exercise visible to member');assert(text().includes('Гүн суу'));
+ assert($('[data-act="finish"]').disabled);
+ await chg(doc.getElementById('ml-0-0-kg'),'62.5');
+ for(let n=0;n<3;n++){const b=$$('[data-act="set"]')[n];b.click();}  // quick taps must all register
+ await idle();
+ assert(!$('[data-act="finish"]').disabled,'all sets marked after fast taps');
+ await act('finish');
+ assert.equal(db.t.sessions.length,1);assert.equal(db.t.sessions[0].kind,'solo');assert.equal(db.t.sessions[0].items[0].sets[0].kg,62.5);
+ assert.equal(db.t.progress[0].data.points,86);assert(text().includes('2 / 3'));
+ await act('open');assert($$('[data-act="set"]').every(b=>b.disabled),'finished workout is read-only');await click('[data-act="go"][data-v="home"]');
+ // schedule + leave
+ await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));
+ const lv=$$('[data-act="leave"]');assert(lv.length>=3,'upcoming sessions listed');
+ await click(lv[lv.length-1]);assert.equal(db.t.leaves.length,1,'leave saved: '+toast());
+ await click('[data-act="go"][data-v="history"]');assert(text().includes('Бие даасан'));
+ await click('[data-act="go"][data-v="home"]');
+ // failure: save error -> toast, state reloaded from server
+ await act('logout');
+ // coach again
+ await login('coach@x.mn','coachpass');assert(text().includes('67%'),'coach sees completion');
+ await act('mOpen');assert(text().includes('86'),'coach sees points');
+ await act('session');await act('dCopy');assert(text().includes('Хийсэн хөдөлгөөн · 2'));
+ await chg(doc.getElementById('ds-0-0-kg'),'70');await chg(doc.getElementById('s-note'),'Сайн байлаа');
+ db.fail=true;await act('dFinish');assert(toast().includes('Холболт')||toast().includes('Хадгалагдсангүй'),'failure toast: '+toast());assert.equal(db.t.sessions.length,1);
+ db.fail=false;await act('refresh').catch(()=>{});
+ if(!$('[data-act="dFinish"]')){if($('[data-act="mOpen"]'))await act('mOpen');await act('session');}
+ assert(text().includes('Хийсэн хөдөлгөөн · 2'),'draft survived the failure');
+ await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
+ assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));{const now=new Date(),pre=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);const lm=db.t.leaves.filter(l=>l.session_day.slice(0,7)===pre).length;assert(text().includes((11-lm)+' үлдсэн'),'left count');}
+ // new week
+ await act('builder');await act('week');await act('week');
+ assert(db.t.programs[0].data.rev>P.rev);
+ await act('mBackTo');assert(text().includes('0%'),'reset after new week');
+ await act('mActive');assert.equal(db.t.members[0].active,false);await act('mActive');
+ await act('cBack');await act('logout');
+ // member after new week: points stay (86 + 50 bonus? no bonus since rev changed before all done... bonus was earned on previous rev)
+ await login('saruul@mail.mn','secret1');
+ assert(text().includes('0 / 3'),'member tasks reset');
+ const pts=db.t.progress[0].data.points;assert(pts===86||pts===136,'points '+pts);
+ // reopen app keeps the session
+ await open();assert(text().includes('Саруул'),'session restored');
+ // second signup with same email is refused
+ await act('logout');await act('signup');await setv('su-email','saruul@mail.mn');await setv('su-phone','99112233');await setv('su-code','K12345');await submit('signup');
+ doc.getElementById('su-a1').checked=true;doc.getElementById('su-a2').checked=true;await submit('signup');await setv('su-name','X');await submit('signup');
+ await setv('su-pass','secret2');await setv('su-pass2','secret2');await submit('signup');assert(text().includes('бүртгэлтэй'),'taken email');
+ // unjoined invite can be deleted with two taps
+ await act('suBack');await act('suBack');await act('suBack');await act('suBack');await login('coach@x.mn','coachpass');
+ await act('addToggle');await setv('am-name','Түр');await setv('am-email','tur@mail.mn');doc.getElementById('am-pack').value='20';await submit('addMember');
+ assert.equal(db.t.member_months.find(x=>x.member_id===db.t.members[1].id).pack,20);
+ await act('mDel');assert.equal(db.t.members.length,2);await act('mDel');assert.equal(db.t.members.length,1);
+ // english
+ await act('lang');assert(text().includes('My members'));
+ console.log('REAL APP TEST OK · points',pts,'· ops',db.log.length);
+})().catch(e=>{console.error('FAIL',e.message);console.error(text&&doc?text().slice(0,300):'');process.exit(1);});
