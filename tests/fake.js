@@ -39,6 +39,8 @@ function makeClient(db,store){
  const setS=u=>{session=u?{user:{id:u.id,email:u.email}}:null;store.session=session;};
  return{from,
   rpc(name,args){return new Promise(res=>setTimeout(()=>{if(db.fail)return res({data:null,error:{message:'Failed to fetch'}});
+   if(name==='leaderboard'){const lib=db.t.coach_library[0];if(!session||!lib||!lib.contest||lib.contest.on!==true)return res({data:[],error:null});
+    return res({data:db.t.members.filter(m=>m.active&&m.user_id).map(m=>{const pr=(db.t.progress.find(x=>x.member_id===m.id)||{data:{}}).data;return{initial:((pr.profile&&pr.profile.name)||m.name).trim().slice(0,1).toUpperCase()+'.',pct:50,points:(pr.points||0)+50*db.t.sessions.filter(x=>x.member_id===m.id&&x.kind==='coach').length,is_me:m.user_id===session.user.id};}),error:null});}
    if(name!=='claim_member'||!session)return res({data:null,error:{message:'no'}});
    const m=db.t.members.find(r=>!r.user_id&&r.email.toLowerCase()===session.user.email.toLowerCase()&&r.invite_code===String(args.code).trim().toUpperCase());
    if(m){m.user_id=session.user.id;m.joined_at=new Date().toISOString();}res({data:m?m.id:null,error:null});},1));},

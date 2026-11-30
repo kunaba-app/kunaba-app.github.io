@@ -123,6 +123,7 @@ Object.assign(T.mn,{
  bWeekNote:'Шинэ долоо хоног эхлүүлэхэд гишүүний энэ долоо хоногийн биелэлт тэглэгдэнэ. Оноо, түүх хэвээр үлдэнэ.', bWeekOk:'Шинэ долоо хоног эхэллээ.',
  bDays:'Багштай хичээлийн өдрүүд', bTime:'Хичээлийн цаг', bCardioMin:'Кардио, минут', bDone:'Болсон', bNoTasks:'Даалгавар алга. Доорх товчоор нэмнэ үү.', bSched:'Хичээлийн хуваарь',
  mOpenMs:'Биеийн хэмжээ', msTitle:'Биеийн хэмжээ', msDate:'Огноо', m_weight:'Жин', m_chest:'Цээж', m_waist:'Бүсэлхий', m_hip:'Ташаа', m_thigh:'Гуя', m_arm:'Бугалга', cmU:'см', kgU:'кг', msAdd:'Хэмжилт хадгалах', msSaved:'Хэмжилт хадгалагдлаа. Гишүүний нүүр хуудсанд харагдана.', msEmpty:'Дор хаяж нэг хэмжээ оруулна уу.', msNone:'Хэмжилт алга. Эхний хэмжилтээ дээрээс оруулна уу.', msHint:'Хоосон орхисон талбар хадгалагдахгүй. Ижил огноогоор дахин хадгалбал тэр өдрийн хэмжилт солигдоно.', msDel:'Устгах', msDel2:'Баталгаажуулах', msFirst:'Эхний хэмжилт бүртгэгдлээ. Дараагийн хэмжилтээс өөрчлөлт харагдана.', msPrivate:'Зөвхөн танд болон багшид тань харагдана.', msList:'Өмнөх хэмжилтүүд', mealT:'Хоолны зөвлөгөө', mealHint:'Энд бичсэн зөвлөгөө гишүүний нүүр хуудсанд харагдана.', dailyT:'Өнөөдөр', dWater:'Усаа уусан', dMeal:'Хоолоо дагасан', dOk:'Тэмдэглэгдлээ! +10 оноо',
+ lb:'Уралдаан', lbOn:'Уралдаан зарлах', lbOff:'Уралдааныг дуусгах', lbName:'Уралдааны нэр (заавал биш)', lbNote:'Зарласан үед л гишүүдэд самбар харагдана. Бусдын нэр зөвхөн эхний үсгээр гарна.', lbLive:'Уралдаан явагдаж байна', lbOffNow:'Одоогоор уралдаан зарлагдаагүй.', lbYou:'та', lbEmpty:'Одоогоор оролцогч алга.', lbPrivacy:'Бусад гишүүдэд таны нэрийн эхний үсэг, биелэлт, оноо л харагдана. Жин, хэмжээ, хоол, төлбөр харагдахгүй.', lbStarted:'Уралдаан зарлагдлаа. Гишүүдэд самбар харагдана.', lbEnded:'Уралдаан дууслаа. Самбар гишүүдэд харагдахаа болилоо.', lbSee:'Самбар харах',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -141,6 +142,7 @@ Object.assign(T.en,{
  bWeekNote:"Starting a new week resets the member's completion for this week. Points and history stay.", bWeekOk:'New week started.',
  bDays:'Coach session days', bTime:'Session time', bCardioMin:'Cardio, minutes', bDone:'Done', bNoTasks:'No tasks. Add one with the buttons below.', bSched:'Session schedule',
  mOpenMs:'Body measurements', msTitle:'Body measurements', msDate:'Date', m_weight:'Weight', m_chest:'Chest', m_waist:'Waist', m_hip:'Hips', m_thigh:'Thigh', m_arm:'Arm', cmU:'cm', kgU:'kg', msAdd:'Save measurement', msSaved:"Measurement saved. It shows on the member's home.", msEmpty:'Enter at least one value.', msNone:'No measurements yet. Enter the first one above.', msHint:'Empty fields are not saved. Saving again with the same date replaces that day.', msDel:'Delete', msDel2:'Confirm', msFirst:'First measurement recorded. Changes show from the next one.', msPrivate:'Visible only to you and your coach.', msList:'Earlier measurements', mealT:'Meal advice', mealHint:"What you write here shows on the member's home.", dailyT:'Today', dWater:'Drank my water', dMeal:'Followed my meals', dOk:'Marked! +10 pts',
+ lb:'Contest', lbOn:'Announce a contest', lbOff:'End the contest', lbName:'Contest name (optional)', lbNote:'Members see the board only while a contest is announced. Other names show as an initial only.', lbLive:'A contest is running', lbOffNow:'No contest is announced right now.', lbYou:'you', lbEmpty:'No participants yet.', lbPrivacy:'Other members see only your initial, completion and points. Weight, measurements, meals and payments are never shown.', lbStarted:'Contest announced. Members can see the board.', lbEnded:'Contest ended. Members no longer see the board.', lbSee:'View board',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -152,6 +154,8 @@ var view='home', taskId=null, openCardio=null, coachPage='list', libCat='legs', 
 var msDelKey=null;
 var entry='', pinErr=false, pinStage=null, pinFirst='';
 var LIBX={custom:[],rename:{}}, draft=[], draftNote='';
+var CONTEST={on:false,title:''}, board=null;
+function normContest(x){x=x||{};return{on:x.on===true,title:typeof x.title==='string'?x.title.slice(0,40):''};}
 
 var LIB={legs:[['squat','Штангтай суулт','Barbell squat'],['press','Хөлний пресс','Leg press'],['lunge','Урагш алхалт','Walking lunge'],['ext','Хөл тэнийлгэх','Leg extension'],['curl','Хөл нугалах','Leg curl'],['calf','Шилбэ өргөлт','Calf raise']],
  chest:[['bench','Хэвтээ шахалт','Bench press'],['incline','Налуу шахалт','Incline press'],['fly','Гантель дэлгэлт','Dumbbell fly'],['pushup','Суниалт','Push-up']],
@@ -197,10 +201,10 @@ async function loadMember(){
   q(sb.from('progress').select('data').eq('member_id',m.id).maybeSingle()),
   q(sb.from('sessions').select('*').eq('member_id',m.id).order('created_at',{ascending:false}).limit(200)),
   q(sb.from('leaves').select('session_day').eq('member_id',m.id)),
-  q(sb.from('coach_library').select('custom,rename').eq('coach_id',m.coach_id).maybeSingle())]);
+  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',m.coach_id).maybeSingle())]);
  c.months=r[0]||[];sortMonths(c);c.prog=normProg(r[1]&&r[1].data);c.pr=normPr(r[2]&&r[2].data);c.sessions=r[3]||[];
  c.leaves=(r[4]||[]).map(function(x){return x.session_day;});
- LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};
+ LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};CONTEST=normContest(r[5]&&r[5].contest);if(!CONTEST.on&&view==='board')view='home';
  return c;
 }
 async function loadCoach(){
@@ -211,7 +215,7 @@ async function loadCoach(){
   q(sb.from('progress').select('member_id,data')),
   q(sb.from('sessions').select('*').order('created_at',{ascending:false}).limit(1000)),
   q(sb.from('leaves').select('member_id,session_day')),
-  q(sb.from('coach_library').select('custom,rename').eq('coach_id',user.id).maybeSingle())]);
+  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',user.id).maybeSingle())]);
  var by={}, list=(r[0]||[]).filter(function(m){return m.coach_id===user.id;}).map(function(m){var c=mk(m);by[m.id]=c;return c;});
  (r[1]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].months.push(x);});
  (r[2]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].prog=normProg(x.data);});
@@ -219,7 +223,7 @@ async function loadCoach(){
  (r[4]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].sessions.push(x);});
  (r[5]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].leaves.push(x.session_day);});
  list.forEach(sortMonths);
- LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};
+ LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};CONTEST=normContest(r[6]&&r[6].contest);
  var keep=cur&&cur.m.id;C={members:list};cur=keep&&by[keep]||null;if(!cur&&coachPage!=='list')coachPage='list';
 }
 async function reload(){if(role==='coach')await loadCoach();else if(role==='member'){var c=await loadMember();if(c){me=c;cur=c;}}}
@@ -266,7 +270,7 @@ function wNum(c,k){return tasks(c).filter(function(x){return x.type==='w';}).ind
 /* ---------- writes ---------- */
 function saveProgress(c){checkBonus(c);return q(sb.from('progress').upsert({member_id:c.m.id,data:c.pr,updated_at:new Date().toISOString()}));}
 function saveProg(c){return q(sb.from('programs').upsert({member_id:c.m.id,data:c.prog,updated_at:new Date().toISOString()}));}
-function saveLib(){return q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename}));}
+function saveLib(){return q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));}
 async function savePending(){var raw=null;try{raw=localStorage.getItem('kunaba-pending');}catch(e){}if(!raw||!me)return;
  try{var p=JSON.parse(raw);if(p&&p.uid===user.id){me.pr.profile=Object.assign({},me.pr.profile,p.profile);await saveProgress(me);}localStorage.removeItem('kunaba-pending');}catch(e){}}
 
@@ -415,7 +419,7 @@ async function signupSubmit(){
 }
 
 /* ---------- member views ---------- */
-function tabs(){return '<nav class="tabs">'+[['home','home'],['schedule','sched'],['history','hist']].map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+'>'+t(x[1])+'</button>';}).join('')+'</nav>';}
+function tabs(){var ts=[['home','home'],['schedule','sched'],['history','hist']];if(CONTEST.on)ts.push(['board','lb']);return '<nav class="tabs" style="grid-template-columns:repeat('+ts.length+',1fr)">'+ts.map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+'>'+t(x[1])+'</button>';}).join('')+'</nav>';}
 function taskRow(c,k){
  var title, sub, right='', cls='task', done=isDone(c,k), s=tstate(c,k.id);
  if(k.type==='c'){title=t('cardio')+' · '+k.min+' '+t('min');sub=s.pts?('+'+s.pts+' '+t('pts')+' · '+s.did+' '+t('min')):('+'+k.min+' '+t('pts'));
@@ -433,7 +437,7 @@ function homeView(){
  var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
  var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div>';
- return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+
+ return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+'</div></div></div>'+
   '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
@@ -490,6 +494,20 @@ function historyList(c){
 }
 function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
 
+/* ---------- contest ---------- */
+function boardRows(){
+ if(!board)return '<div class="card muted">'+t('loading')+'</div>';
+ if(!board.length)return '<div class="card muted">'+t('lbEmpty')+'</div>';
+ return board.map(function(r,i){var mine=role==='member'&&r.is_me;
+  return '<div class="task'+(mine?' now':'')+'"><b class="num" style="width:28px;font-size:17px;color:'+(i<3?'var(--gold)':'var(--muted)')+'">'+(i+1)+'</b><div class="grow"><div style="font-weight:700">'+(mine?esc(nameOf(me))+' · '+t('lbYou'):esc(r.initial))+'</div><div class="muted small num">'+t('level')+' '+(Math.floor(r.points/300)+1)+' · '+Number(r.points).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green);font-size:17px">'+r.pct+'%</b></div>';}).join('');
+}
+function boardView(){return '<div class="scroll"><div><div class="muted">'+t('lbLive')+'</div><h1>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</h1></div>'+boardRows()+'<div class="muted small">'+t('lbPrivacy')+'</div></div>'+tabs();}
+function contestCard(){
+ return '<form class="card" data-form="contest" novalidate style="display:flex;flex-direction:column;gap:10px"><div class="row"><h2 class="grow">'+t('lb')+'</h2><span class="pill'+(CONTEST.on?' gold':'')+'" style="'+(CONTEST.on?'':'background:var(--raise);color:var(--muted)')+'">'+(CONTEST.on?t('lbLive'):t('lbOffNow'))+'</span></div>'+
+  (CONTEST.on?(CONTEST.title?'<b>'+esc(CONTEST.title)+'</b>':'')+(board?boardRows():''):field('lb-title',t('lbName'),'<input id="lb-title" type="text" maxlength="40" autocomplete="off">'))+
+  '<div class="muted small">'+t('lbNote')+'</div><div class="row" style="flex-wrap:wrap">'+(CONTEST.on?'<button class="btn" type="button" data-act="lbSee">'+t('lbSee')+'</button>':'')+'<button class="btn'+(CONTEST.on?'':' gold')+'" type="submit">'+(CONTEST.on?t('lbOff'):t('lbOn'))+'</button></div></form>';
+}
+
 /* ---------- coach views ---------- */
 function memberCard(c){
  var cm=curMonth(c), left=leftOf(c), pct=pctOf(c), col=pct>=50?'var(--green)':'var(--gold)', joined=!!c.m.user_id;
@@ -509,7 +527,7 @@ function coachList(){
  return '<div class="scroll"><div><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+
   '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
   (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>')+
-  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+
+  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+contestCard()+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div></div>';
 }
 function memberPage(){
@@ -588,7 +606,7 @@ function render(keepScroll){
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
  else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachList();
- else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():homeView();
+ else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():homeView();
  app.innerHTML=h;
  sc=app.querySelector('.scroll');if(sc)sc.scrollTop=top;
 }
@@ -602,12 +620,13 @@ async function click(b){
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
- else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}user=null;role=null;me=null;C=null;cur=null;su=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='pinSet'){pinStage='new';entry='';render(true);}
  else if(act==='pinCancel'){pinStage=null;entry='';render(true);}
  else if(act==='pinOff'){try{localStorage.removeItem('kunaba-pin');}catch(e){}toast(t('pinRemoved'));render(true);}
- else if(act==='go'){view=b.getAttribute('data-v');openCardio=null;render(false);}
+ else if(act==='go'){view=b.getAttribute('data-v');openCardio=null;if(view==='board'){board=null;render(false);board=await q(sb.rpc('leaderboard'))||[];render(true);}else render(false);}
+ else if(act==='lbSee'){board=await q(sb.rpc('leaderboard'))||[];render(true);}
  /* member */
  else if(act==='open'){taskId=b.getAttribute('data-id');view='workout';render(false);}
  else if(act==='cardio'){var id=b.getAttribute('data-id');openCardio=openCardio===id?null:id;render(true);}
@@ -687,6 +706,8 @@ async function submit(f){
   MF.forEach(function(f){var raw=g('ms-'+f).value.trim(), n=Number(raw.replace(',','.'));if(raw&&n>0&&n<500){ent[f]=Math.round(n*10)/10;any=true;}});
   if(!any){toast(t('msEmpty'));return;}
   c.prog.measures=c.prog.measures.filter(function(x){return x.d!==dv;});c.prog.measures.push(ent);c.prog.measures.sort(function(x,y){return x.d<y.d?-1:1;});render(true);await saveProg(c);toast(t('msSaved'));}
+ else if(id==='contest'){var was=CONTEST.on, ti=g('lb-title');CONTEST=was?{on:false,title:''}:{on:true,title:ti?ti.value.trim().slice(0,40):''};board=null;render(true);
+  await q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));toast(was?t('lbEnded'):t('lbStarted'));}
  else if(id==='addMonth'){if(c.months.length>=12)return;var last=c.months[c.months.length-1], mrow={member_id:c.m.id,ym:last?last.ym+1:nowYm(),pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
   await q(sb.from('member_months').insert(mrow));c.months.push(mrow);render(true);toast(t('cMonthAdded'));}
  else if(id==='rename'){var rk=f.getAttribute('data-k'), rm=g('r-mn').value.trim(), re=g('r-en').value.trim();
