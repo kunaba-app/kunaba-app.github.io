@@ -156,6 +156,7 @@ Object.assign(T.en,{
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
+if(!window.supabase||!window.supabase.createClient){document.getElementById('app').innerHTML='<div class="scroll" style="align-items:center;justify-content:center;gap:16px;text-align:center"><b style="font-size:22px">Kunaba</b><div class="muted">Ачаалж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.<br>Could not load. Check your connection and try again.</div><button class="btn primary" onclick="location.reload()">Дахин ачаалах · Reload</button></div>';return;}
 var sb=window.supabase.createClient(CFG.url,CFG.key);
 var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl==='mn')lang=sl;}catch(e){}
 var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
