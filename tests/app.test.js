@@ -111,7 +111,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('mBackTo');await act('builder');await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');
  assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // contest: announce from the coach list
- await act('cBack');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
+ await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
  await setv('lb-title','12-р сарын уралдаан');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,true);assert.equal(db.t.coach_library[0].custom.length,1,'library kept');
  await act('lbSee');assert(text().includes('С.'),'coach sees board');
  await act('mOpen');
@@ -125,11 +125,11 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await login('saruul@mail.mn','secret1');
  assert(text().includes('0 / 3'),'member tasks reset');
  assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,4);
- await click('[data-act="go"][data-v="board"]');assert(text().includes('Саруул · та'),'own row named');assert(text().includes('136'),'board points');await click('[data-act="go"][data-v="home"]');
+ await click('[data-act="go"][data-v="board"]');assert(text().includes('Саруул · та'),'own row named');assert(text().includes('186'),'board points');await click('[data-act="go"][data-v="home"]');
  assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Өглөө: өндөг'));assert(text().includes('<b>Орой</b>'),'meal text shown as plain text, not HTML');
  {const before=db.t.progress[0].data.points;await click('[data-act="daily"][data-k="water"]');assert.equal(db.t.progress[0].data.points,before+10);
   assert(doc.querySelector('[data-act="daily"][data-k="water"]').disabled,'water once a day');await click('[data-act="daily"][data-k="meal"]');assert.equal(db.t.progress[0].data.points,before+20);db.t.progress[0].data.points=before;}
- await act('refresh');const pts=db.t.progress[0].data.points;assert(pts===86||pts===136,'points '+pts);
+ await act('refresh');const pts=db.t.progress[0].data.points;assert.equal(pts,136,'full week closed by the coach still earns the bonus');assert.equal(db.t.progress[0].data.streak,1,'streak counted');assert(text().includes('дараалан'),'streak shown');
  // reopen app keeps the session
  await open();assert(text().includes('Саруул'),'session restored');
  // second signup with same email is refused

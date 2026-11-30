@@ -124,6 +124,7 @@ Object.assign(T.mn,{
  bDays:'Багштай хичээлийн өдрүүд', bTime:'Хичээлийн цаг', bCardioMin:'Кардио, минут', bDone:'Болсон', bNoTasks:'Даалгавар алга. Доорх товчоор нэмнэ үү.', bSched:'Хичээлийн хуваарь',
  mOpenMs:'Биеийн хэмжээ', msTitle:'Биеийн хэмжээ', msDate:'Огноо', m_weight:'Жин', m_chest:'Цээж', m_waist:'Бүсэлхий', m_hip:'Ташаа', m_thigh:'Гуя', m_arm:'Бугалга', cmU:'см', kgU:'кг', msAdd:'Хэмжилт хадгалах', msSaved:'Хэмжилт хадгалагдлаа. Гишүүний нүүр хуудсанд харагдана.', msEmpty:'Дор хаяж нэг хэмжээ оруулна уу.', msNone:'Хэмжилт алга. Эхний хэмжилтээ дээрээс оруулна уу.', msHint:'Хоосон орхисон талбар хадгалагдахгүй. Ижил огноогоор дахин хадгалбал тэр өдрийн хэмжилт солигдоно.', msDel:'Устгах', msDel2:'Баталгаажуулах', msFirst:'Эхний хэмжилт бүртгэгдлээ. Дараагийн хэмжилтээс өөрчлөлт харагдана.', msPrivate:'Зөвхөн танд болон багшид тань харагдана.', msList:'Өмнөх хэмжилтүүд', mealT:'Хоолны зөвлөгөө', mealHint:'Энд бичсэн зөвлөгөө гишүүний нүүр хуудсанд харагдана.', dailyT:'Өнөөдөр', dWater:'Усаа уусан', dMeal:'Хоолоо дагасан', dOk:'Тэмдэглэгдлээ! +10 оноо',
  lb:'Уралдаан', lbOn:'Уралдаан зарлах', lbOff:'Уралдааныг дуусгах', lbName:'Уралдааны нэр (заавал биш)', lbNote:'Зарласан үед л гишүүдэд самбар харагдана. Бусдын нэр зөвхөн эхний үсгээр гарна.', lbLive:'Уралдаан явагдаж байна', lbOffNow:'Одоогоор уралдаан зарлагдаагүй.', lbYou:'та', lbEmpty:'Одоогоор оролцогч алга.', lbPrivacy:'Бусад гишүүдэд таны нэрийн эхний үсэг, биелэлт, оноо л харагдана. Жин, хэмжээ, хоол, төлбөр харагдахгүй.', lbStarted:'Уралдаан зарлагдлаа. Гишүүдэд самбар харагдана.', lbEnded:'Уралдаан дууслаа. Самбар гишүүдэд харагдахаа болилоо.', lbSee:'Самбар харах',
+ incT:'Орлого', incPaid:'Төлөгдсөн', incDue:'Хүлээгдэж буй', incNone:'Энэ сард багц бүртгэгдээгүй.', incUnpaid:'Төлөөгүй', incNext:'Дараа сар', incNote:'Багцын саруудад тэмдэглэснээс тооцсон дүн.', streak1:'долоо хоног дараалан бүрэн биелүүлсэн',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -143,6 +144,7 @@ Object.assign(T.en,{
  bDays:'Coach session days', bTime:'Session time', bCardioMin:'Cardio, minutes', bDone:'Done', bNoTasks:'No tasks. Add one with the buttons below.', bSched:'Session schedule',
  mOpenMs:'Body measurements', msTitle:'Body measurements', msDate:'Date', m_weight:'Weight', m_chest:'Chest', m_waist:'Waist', m_hip:'Hips', m_thigh:'Thigh', m_arm:'Arm', cmU:'cm', kgU:'kg', msAdd:'Save measurement', msSaved:"Measurement saved. It shows on the member's home.", msEmpty:'Enter at least one value.', msNone:'No measurements yet. Enter the first one above.', msHint:'Empty fields are not saved. Saving again with the same date replaces that day.', msDel:'Delete', msDel2:'Confirm', msFirst:'First measurement recorded. Changes show from the next one.', msPrivate:'Visible only to you and your coach.', msList:'Earlier measurements', mealT:'Meal advice', mealHint:"What you write here shows on the member's home.", dailyT:'Today', dWater:'Drank my water', dMeal:'Followed my meals', dOk:'Marked! +10 pts',
  lb:'Contest', lbOn:'Announce a contest', lbOff:'End the contest', lbName:'Contest name (optional)', lbNote:'Members see the board only while a contest is announced. Other names show as an initial only.', lbLive:'A contest is running', lbOffNow:'No contest is announced right now.', lbYou:'you', lbEmpty:'No participants yet.', lbPrivacy:'Other members see only your initial, completion and points. Weight, measurements, meals and payments are never shown.', lbStarted:'Contest announced. Members can see the board.', lbEnded:'Contest ended. Members no longer see the board.', lbSee:'View board',
+ incT:'Income', incPaid:'Paid', incDue:'Pending', incNone:'No packages registered for this month.', incUnpaid:'Unpaid', incNext:'Next month', incNote:'Calculated from what you marked under package months.', streak1:'weeks fully completed in a row',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -187,8 +189,8 @@ var chain=Promise.resolve(), pending=0;
 function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(window.console)console.error(e);toast(errMsg(e));try{await reload();}catch(e2){}render(true);}).then(function(){pending--;});return chain;}
 
 /* ---------- data ---------- */
-function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||''}};}
-function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,profile:d.profile||{},daily:d.daily||{}};}
+function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||''}};}
+function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,streak:d.streak>0?Math.floor(d.streak):0,profile:d.profile||{},daily:d.daily||{}};}
 function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[]};}
 function sortMonths(c){c.months=c.months.filter(function(x){return x.ym>=nowYm();}).sort(function(a,b){return a.ym-b.ym;});}
 async function loadMember(){
@@ -226,13 +228,13 @@ async function loadCoach(){
  LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};CONTEST=normContest(r[6]&&r[6].contest);
  var keep=cur&&cur.m.id;C={members:list};cur=keep&&by[keep]||null;if(!cur&&coachPage!=='list')coachPage='list';
 }
-async function reload(){if(role==='coach')await loadCoach();else if(role==='member'){var c=await loadMember();if(c){me=c;cur=c;}}}
+async function reload(){if(role==='coach')await loadCoach();else if(role==='member'){var c=await loadMember();if(c){me=c;cur=c;await settleWeek(me);}}}
 async function enter(fromBoot){
  phase='loading';render(false);
  try{
   var c=await q(sb.from('coaches').select('user_id').eq('user_id',user.id).maybeSingle());
   if(c){role='coach';cur=null;coachPage='list';await loadCoach();phase='app';}
-  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();}else{role=null;phase='claim';}}
+  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);}else{role=null;phase='claim';}}
  }catch(e){if(window.console)console.error(e);phase='error';}
  if(phase==='app'&&fromBoot&&pinRec())phase='lock';
  render(false);
@@ -245,7 +247,8 @@ async function boot(){
 /* ---------- derived ---------- */
 function tasks(c){return c.prog.tasks;}
 function tstate(c,id){return c.pr.rev===c.prog.rev?(c.pr.tasks[id]||{}):{};}
-function wstate(c,id){if(c.pr.rev!==c.prog.rev){c.pr.rev=c.prog.rev;c.pr.tasks={};}return c.pr.tasks[id]||(c.pr.tasks[id]={});}
+function syncRev(c){if(c.pr.rev===c.prog.rev)return false;if(c.pr.rev&&c.pr.bonusRev!==c.pr.rev){if(c.prog.lastFull===c.pr.rev){c.pr.bonusRev=c.pr.rev;c.pr.points+=50;c.pr.streak=(c.pr.streak||0)+1;}else c.pr.streak=0;}c.pr.rev=c.prog.rev;c.pr.tasks={};return true;}
+function wstate(c,id){syncRev(c);return c.pr.tasks[id]||(c.pr.tasks[id]={});}
 function coachSess(c){return c.sessions.filter(function(s){return s.kind==='coach';});}
 function isLed(k){return k.type==='w'&&!!k.hide;}
 function sinceRev(c){return coachSess(c).filter(function(s){return new Date(s.created_at).getTime()>=c.prog.rev;}).length;}
@@ -264,7 +267,7 @@ function taskById(c,id){return tasks(c).filter(function(k){return k.id===id;})[0
 function logOf(c,k,write){var s=write?wstate(c,k.id):tstate(c,k.id), src=s.log||{}, out={};
  k.ex.forEach(function(e){var old=src[e.k]||[],a=[];for(var j=0;j<e.sets;j++)a.push(old[j]&&(old[j].done||old.length===e.sets)?old[j]:{kg:e.kg,reps:e.reps,done:false});out[e.k]=a;});
  if(write)s.log=out;return out;}
-function checkBonus(c){var ts=tasks(c);if(ts.length&&c.pr.bonusRev!==c.prog.rev&&ts.every(function(k){return isDone(c,k);})){c.pr.bonusRev=c.prog.rev;c.pr.points+=50;}}
+function checkBonus(c){var ts=tasks(c);if(ts.length&&c.pr.bonusRev!==c.prog.rev&&ts.every(function(k){return isDone(c,k);})){c.pr.bonusRev=c.prog.rev;c.pr.points+=50;c.pr.streak=(c.pr.streak||0)+1;return true;}return false;}
 function wNum(c,k){return tasks(c).filter(function(x){return x.type==='w';}).indexOf(k)+1;}
 
 /* ---------- writes ---------- */
@@ -273,6 +276,8 @@ function saveProg(c){return q(sb.from('programs').upsert({member_id:c.m.id,data:
 function saveLib(){return q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));}
 async function savePending(){var raw=null;try{raw=localStorage.getItem('kunaba-pending');}catch(e){}if(!raw||!me)return;
  try{var p=JSON.parse(raw);if(p&&p.uid===user.id){me.pr.profile=Object.assign({},me.pr.profile,p.profile);await saveProgress(me);}localStorage.removeItem('kunaba-pending');}catch(e){}}
+
+async function settleWeek(c){if(!c.prog.rev)return;var a=syncRev(c), b=checkBonus(c);if(a||b){try{await saveProgress(c);}catch(e){}}}
 
 /* ---------- quick code (device lock) ---------- */
 function pinRec(){try{var o=JSON.parse(localStorage.getItem('kunaba-pin')||'null');return o&&user&&o.uid===user.id?o:null;}catch(e){return null;}}
@@ -439,7 +444,7 @@ function homeView(){
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div>';
  return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
-  '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+'</div></div></div>'+
+  '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+(c.pr.streak>0?' · <span class="num">'+c.pr.streak+'</span> '+t('streak1'):'')+'</div></div></div>'+
   '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
   (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+dailyCard(c)+mealCard(c)+settings+'</div>'+tabs();
 }
@@ -508,6 +513,15 @@ function contestCard(){
   '<div class="muted small">'+t('lbNote')+'</div><div class="row" style="flex-wrap:wrap">'+(CONTEST.on?'<button class="btn" type="button" data-act="lbSee">'+t('lbSee')+'</button>':'')+'<button class="btn'+(CONTEST.on?'':' gold')+'" type="submit">'+(CONTEST.on?t('lbOff'):t('lbOn'))+'</button></div></form>';
 }
 
+function money(n){return n.toLocaleString('en-US')+' ₮';}
+function incomeCard(){
+ var ym=nowYm(), paid=0, due=0, next=0, un=[];
+ C.members.forEach(function(c){c.months.forEach(function(x){var v=x.pack===20?2500000:1500000;if(x.ym===ym){if(x.paid)paid+=v;else{due+=v;un.push(esc(nameOf(c)));}}else if(x.ym===ym+1)next+=v;});});
+ if(!paid&&!due&&!next)return '<div class="card"><h2>'+t('incT')+' · '+monthLabel(ym)+'</h2><div class="muted small" style="margin-top:8px">'+t('incNone')+'</div></div>';
+ return '<div class="card"><h2>'+t('incT')+' · '+monthLabel(ym)+'</h2><div class="row" style="margin-top:10px;align-items:flex-start"><div class="grow"><div class="muted small">'+t('incPaid')+'</div><b class="num" style="font-size:18px;color:var(--green)">'+money(paid)+'</b></div><div class="grow"><div class="muted small">'+t('incDue')+'</div><b class="num" style="font-size:18px;color:var(--gold)">'+money(due)+'</b></div></div>'+
+  (un.length?'<div class="muted small" style="margin-top:10px">'+t('incUnpaid')+': '+un.join(', ')+'</div>':'')+(next?'<div class="muted small num" style="margin-top:6px">'+t('incNext')+': '+money(next)+'</div>':'')+'<div class="muted small" style="margin-top:6px">'+t('incNote')+'</div></div>';
+}
+
 /* ---------- coach views ---------- */
 function memberCard(c){
  var cm=curMonth(c), left=leftOf(c), pct=pctOf(c), col=pct>=50?'var(--green)':'var(--gold)', joined=!!c.m.user_id;
@@ -527,7 +541,7 @@ function coachList(){
  return '<div class="scroll"><div><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+
   '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
   (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>')+
-  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+contestCard()+
+  (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+incomeCard()+contestCard()+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div></div>';
 }
 function memberPage(){
@@ -666,7 +680,7 @@ async function click(b){
  else if(act==='tEdit'){taskId=b.getAttribute('data-id');coachPage='task';editKey=null;render(false);}
  else if(act==='tDel'){var tid=b.getAttribute('data-id');c.prog.tasks=c.prog.tasks.filter(function(x){return x.id!==tid;});render(true);await saveProg(c);}
  else if(act==='tDone'){coachPage='builder';render(false);await saveProg(c);toast(t('bSaved'));}
- else if(act==='week'){if(!confirmWeek){confirmWeek=true;render(true);return;}confirmWeek=false;c.prog.rev=Date.now();render(true);await saveProg(c);toast(t('bWeekOk'));}
+ else if(act==='week'){if(!confirmWeek){confirmWeek=true;render(true);return;}confirmWeek=false;if(tasks(c).length&&tasks(c).every(function(x){return isDone(c,x);}))c.prog.lastFull=c.prog.rev;c.prog.rev=Date.now();render(true);await saveProg(c);toast(t('bWeekOk'));}
  else if(act==='toggleHide'){k=taskById(c,taskId);k.hide=!k.hide;render(true);await saveProg(c);}
  else if(act==='exAdd'){k=taskById(c,taskId);k.ex.push({k:b.getAttribute('data-k'),sets:3,reps:12,kg:20});render(true);await saveProg(c);}
  else if(act==='exDel'){k=taskById(c,taskId);k.ex.splice(+b.getAttribute('data-i'),1);render(true);await saveProg(c);}
