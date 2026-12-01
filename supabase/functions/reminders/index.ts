@@ -153,7 +153,7 @@ async function runSchedule(admin: DB) {
     for (const a of acts) {
       const v = hm(a?.tm);
       if (v === null || !kinds[a?.k] || !due(v - 30)) continue;
-      items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + (a.k === "cardio" ? ctOf(a.ct) : "") + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
+      items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + (a.k === "cardio" ? ctOf(a.ct) + (a.fast === true ? " өлөн үедээ" : "") : "") + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
     }
     // Tasks the coach put on a day and time: remind 30 minutes before, unless already done.
     const tk: DB[] = Array.isArray(p.tasks) ? p.tasks : [];
@@ -162,7 +162,7 @@ async function runSchedule(admin: DB) {
       const v = hm(k?.tm);
       if (k?.d !== now.day || v === null || !due(v - 30)) continue;
       if (sameWeek && g.tasks?.[k.id]?.done) continue;
-      const what = k.type === "c" ? "кардио" + ctOf(k.ct) + " " + (Number(k.min) || 0) + " минут" : "дасгал";
+      const what = k.type === "c" ? "кардио" + ctOf(k.ct) + (k.fast === true ? " өлөн үедээ" : "") + " " + (Number(k.min) || 0) + " минут" : "дасгал";
       items.push({ key: "task-" + String(k.id).slice(0, 40), body: name + ", 30 минутын дараа " + what + " хийх цаг. Амжилт хүсье!" });
     }
     items.push(...water); // water last, so the daily cap never drops a meal or session reminder for it
