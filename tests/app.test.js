@@ -127,6 +127,9 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await idle();
  assert(!$('[data-act="finish"]').disabled,'all sets marked after fast taps');
  await act('finish');
+ // summary screen after a workout: totals, points, no record on a first log
+ assert(text().includes('Дасгал дууслаа!')&&text().includes('нийт өргөсөн')&&text().includes('+50'),'summary screen: '+text().slice(0,200));assert(!$('.tabs'),'summary is its own screen');assert(!text().includes('Шинэ рекорд'),'first log is a baseline, not a record');
+ await click('[data-act="go"][data-v="home"]');
  assert.equal(db.t.sessions.length,1);assert.equal(db.t.sessions[0].kind,'solo');assert.equal(db.t.sessions[0].items[0].sets[0].kg,62.5);
  assert.equal(db.t.progress[0].data.points,86);assert(text().includes('2 / 3'));
  assert(text().includes('Өнөөдөр шатаасан'),'calorie card on home');assert(text().includes('≈ 500 ккал'),'estimate = stairs cardio 460 (8.8 x 70 kg x 0.75 h = 462) + workout 40: '+(text().match(/≈ [\d,]+ ккал/)||[''])[0]);
@@ -240,6 +243,10 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // ending the contest hides the board from members
  await act('cBack').catch(()=>{});await click('[data-act="cTab"][data-v="more"]');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
  await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
+ // personal records: a heavier top set than any earlier session earns a badge; equal weight does not
+ {const mid=db.t.members[0].id;[['2026-10-05',50],['2026-10-19',55],['2026-11-02',55],['2026-11-16',60]].forEach((x,i)=>db.t.sessions.push({id:'rc'+i,member_id:mid,kind:'coach',created_at:x[0]+'T10:00:00Z',items:[{k:'dbbench',sets:[{kg:x[1]-10,reps:10},{kg:x[1],reps:6},{kg:999,reps:0}]}],note:''}));
+  await act('refresh');await click('[data-act="go"][data-v="history"]');const badges=$$('.hx').filter(x=>x.textContent.includes('Гантельтай хэвтээ шахалт')).map(x=>x.querySelector('.pill.gold')).filter(b=>b&&b.textContent.includes('рекорд'));assert.equal(badges.length,2,'two records (55 and 60), not the baseline, not the repeat, not a set with no reps: '+badges.length);
+  assert(text().includes('Хувийн рекорд')&&text().includes('60 кг'),'best lift listed');await click('[data-act="go"][data-v="home"]');}
  // progress charts: body measurements and lifting weight, one series each, tap a point for its value
  {await click('[data-act="go"][data-v="history"]');assert(text().includes('Ахиц'),'progress card');const svgs=$$('svg[role="img"]');assert(svgs.length>=1,'chart drawn: '+text().slice(0,200));
   assert(svgs[0].querySelector('polyline'),'line');assert.equal(svgs[0].querySelectorAll('circle').length,2,'one marker per measurement');assert(text().includes('82.4')&&text().includes('(−4.4)'),'start, now and change: '+text().slice(0,260));

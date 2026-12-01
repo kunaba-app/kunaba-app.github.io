@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=46;
+var VERSION=47;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -118,6 +118,7 @@ Object.assign(T.mn,{
  in2T:'Аппыг нүүр дэлгэцэндээ нэмээрэй', in2B:'Ингэвэл жирийн апп шиг нэг дараад нээгдэнэ, сануулга ч ирдэг болно.', in2Done:'Апп нүүр дэлгэцээс нээгдсэн байна. Энэ алхам бэлэн.', in2Ios:'iPhone дээр (Safari):', in2Ios1:'Доод талын “Хуваалцах” товчийг дарна (дөрвөлжин дотор дээш сумтай).', in2Ios2:'“Add to Home Screen” буюу “Нүүр дэлгэцэнд нэмэх”-ийг сонгоно.', in2Ios3:'“Add” дарна. Дараа нь нүүр дэлгэц дээрх Kunaba-г нээж нэвтэрнэ.', in2And:'Android дээр (Chrome):', in2And1:'Баруун дээд буланд гурван цэг дээр дарна.', in2And2:'“Install app” буюу “Нүүр дэлгэцэнд нэмэх”-ийг сонгоно.', in2Btn:'Одоо суулгах', in2Pc:'Компьютер дээр хөтчийн хаягийн мөрний баруун талд суулгах дүрс гарна. Гэхдээ утсан дээрээ нэмэх нь илүү хэрэгтэй.',
  in3T:'Сануулгаа асаагаарай', in3B:'Хичээлийн цаг, хоолны цаг, ус уухыг утас тань өөрөө сануулна. Шөнө 22:00-оос өглөө 08:00 хүртэл сануулга ирэхгүй.', in3On:'Сануулга асаалттай байна.', in3Ios:'iPhone дээр сануулга зөвхөн нүүр дэлгэцээс нээсэн апп дээр ажиллана. Өмнөх алхмыг хийгээд, тэндээс нээсний дараа цэс (☰) → “Сануулга асаах” дарна уу.', in3No:'Энэ хөтөч сануулга дэмжихгүй байна. Утсан дээрээ аппыг нүүр дэлгэцэнд нэмээд оролдоно уу.', in3Later:'Дараа нь цэс (☰) дотроос асааж, төрлөөр нь унтрааж болно.',
  in4T:'Яаж ашиглах вэ', in4a:'“Нүүр” дээр өнөөдрийн даалгавар, оноо, дараагийн хичээл харагдана.', in4b:'Даалгавраа биелүүлэх бүрт оноо авна. Долоо хоногийн бүх даалгавраа хийвэл нэмэлт оноотой.', in4c:'“Хуваарь” дээр хичээлээ харж, 24 цагийн өмнө чөлөө хүснэ.', in4d:'“Түүх” дээр хийсэн дасгал, ахицын графикаа харна.', in4e:'Асуух зүйл гарвал “Чат”-аар багшдаа бичээрэй.',
+ smT:'Дасгал дууслаа!', smSub:'Сайн ажиллалаа', smVol:'нийт өргөсөн', smSets:'сет', smEx:'хөдөлгөөн', smKcal:'ккал шатаасан', smPts:'оноо авсан', smRec:'Шинэ рекорд', smWas:'өмнө', smHome:'Нүүр рүү буцах', smHist:'Түүхээс харах', rcBadge:'рекорд', rcT:'Хувийн рекорд', rcNote:'Дасгал бүрт өргөсөн хамгийн их жин',
  hmWeek:'Энэ долоо хоног', hmTasksOf:'даалгавар', hmStreak:'долоо хоног дараалан', hmPts:'оноо', hmLvl:'түвшин', hmLeft:'хичээл үлдсэн', hmToday:'Өнөөдрийн хуваарь', hmNothing:'Өнөөдөр товлосон зүйл алга.', hmFromList:'Доорх даалгавруудаас хийж болно.', hmNextSess:'Дараагийн хичээл', hmOnLeave:'чөлөөтэй', hmAllDone:'Энэ долоо хоногийн бүх даалгавар биеллээ. Сайн байна!', hmDoneMark:'биелсэн', hmTaskToday:'Өнөөдрийн даалгавар',
  pgT:'Ахиц', pgBody:'Биеийн хэмжээ', pgLift:'Дасгалын жин', pgLiftNote:'Хичээл бүрийн хамгийн их өргөсөн жин', pgEx:'Дасгал сонгох', pgNone:'График гарахын тулд дор хаяж хоёр хэмжилт эсвэл нэг дасгалыг хоёр удаа бүртгэсэн байх хэрэгтэй.', pgNeed2:'Энэ үзүүлэлтээр хоёр ба түүнээс дээш хэмжилт хэрэгтэй.', pgFirst:'Эхэнд', pgNow:'Одоо', pgTap:'Цэг дээр дарж тоог харна.', secChart:'Ахицын график',
  ovT:'Өнөөдрийн тойм', ovSess:'Өнөөдрийн хичээл', ovNoSess:'Өнөөдөр багштай хичээл алга.', ovNext:'Дараагийнх', ovDoneN:'орсон', ovLeaveN:'чөлөөтэй', ovPay:'Төлбөр хүлээгдэж буй', ovEnd:'Багц дуусаж байна', ovLeft:'үлдсэн', ovQuiet:'Идэвхгүй байгаа', ovDays:'хоног', ovNever:'нэг ч удаа ороогүй', ovAllGood:'Анхаарах зүйл алга. Бүх зүйл хэвийн.', ovSee:'Хуваарь харах',
@@ -158,6 +159,7 @@ Object.assign(T.en,{
  in2T:'Add the app to your home screen', in2B:'It then opens with one tap like any app, and reminders can reach you.', in2Done:'The app was opened from the home screen. This step is done.', in2Ios:'On iPhone (Safari):', in2Ios1:'Tap the Share button at the bottom (a square with an arrow up).', in2Ios2:'Choose “Add to Home Screen”.', in2Ios3:'Tap “Add”. Then open Kunaba from the home screen and log in.', in2And:'On Android (Chrome):', in2And1:'Tap the three dots in the top right corner.', in2And2:'Choose “Install app” or “Add to Home screen”.', in2Btn:'Install now', in2Pc:'On a computer an install icon appears at the right of the address bar. Adding it on your phone is more useful, though.',
  in3T:'Turn on reminders', in3B:'Your phone reminds you of session times, meal times and drinking water. No reminders between 22:00 and 08:00.', in3On:'Reminders are on.', in3Ios:'On iPhone reminders only work in the app opened from the home screen. Do the previous step, open it from there, then tap menu (☰) → “Turn on reminders”.', in3No:'This browser does not support reminders. Add the app to your phone\'s home screen and try there.', in3Later:'You can turn them on later from the menu (☰), and switch off each kind.',
  in4T:'How to use it', in4a:'“Home” shows today\'s tasks, your points and the next session.', in4b:'You earn points for every task. Finish the whole week for a bonus.', in4c:'On “Schedule” you see your sessions and ask for leave 24 hours ahead.', in4d:'“History” shows your workouts and progress charts.', in4e:'Any question? Write to your coach in “Chat”.',
+ smT:'Workout finished!', smSub:'Well done', smVol:'total lifted', smSets:'sets', smEx:'exercises', smKcal:'kcal burned', smPts:'points earned', smRec:'New record', smWas:'was', smHome:'Back to home', smHist:'See in history', rcBadge:'record', rcT:'Personal records', rcNote:'Heaviest weight lifted for each exercise',
  hmWeek:'This week', hmTasksOf:'tasks', hmStreak:'weeks in a row', hmPts:'points', hmLvl:'level', hmLeft:'sessions left', hmToday:'Today\'s plan', hmNothing:'Nothing is booked for today.', hmFromList:'You can do any task from the list below.', hmNextSess:'Next session', hmOnLeave:'on leave', hmAllDone:'Every task this week is done. Well done!', hmDoneMark:'done', hmTaskToday:'Task for today',
  pgT:'Progress', pgBody:'Body measurements', pgLift:'Lifting weight', pgLiftNote:'Heaviest weight lifted in each session', pgEx:'Choose an exercise', pgNone:'A chart appears once there are at least two measurements, or one exercise logged twice.', pgNeed2:'This measure needs two or more entries.', pgFirst:'Start', pgNow:'Now', pgTap:'Tap a point to see the number.', secChart:'Progress charts',
  ovT:'Today at a glance', ovSess:'Sessions today', ovNoSess:'No coach sessions today.', ovNext:'Next', ovDoneN:'done', ovLeaveN:'on leave', ovPay:'Payment pending', ovEnd:'Package running out', ovLeft:'left', ovQuiet:'Gone quiet', ovDays:'days', ovNever:'never opened', ovAllGood:'Nothing needs attention. All good.', ovSee:'See schedule',
@@ -754,14 +756,14 @@ function scheduleView(){
    '<div class="legend"><span><i style="background:var(--green)"></i>'+t('lgS')+'</span><span><i style="background:var(--blue)"></i>'+t('lgL')+'</span><span><i style="border:1px solid var(--gold)"></i>'+t('lgK')+'</span><span><i style="border:1px solid var(--text)"></i>'+t('lgT')+'</span></div><div class="muted small" style="margin-top:6px">'+ICON.coach+ICON.solo+ICON.cardio+ICON.abs+' '+t('lgIcons')+'</div></div>'+
   '<h2>'+t('upcoming')+'</h2>'+(rows||'<div class="card muted">'+t('noNext')+'</div>')+(trows?'<h2>'+t('tkList')+'</h2>'+trows:'')+'<div class="muted small">'+t('rule')+'</div></div>'+tabs();
 }
-function itemTable(it,col){
+function itemTable(it,col,rec){
  var sets=Array.isArray(it.sets)?it.sets:[];
- return '<div class="hx"><div class="hx-h"><span style="color:'+col+'">'+exName(it.k)+'</span><span class="muted small num">'+sets.length+' '+t('hSetsN')+'</span></div>'+
+ return '<div class="hx"><div class="hx-h"><span style="color:'+col+'">'+exName(it.k)+(rec?' <span class="pill gold" style="padding:2px 8px;margin-left:4px">🏆 '+t('rcBadge')+'</span>':'')+'</span><span class="muted small num">'+sets.length+' '+t('hSetsN')+'</span></div>'+
   '<table><thead><tr><th scope="col">'+t('hSetCol')+'</th><th scope="col">'+t('hKgCol')+'</th><th scope="col">'+t('hRepCol')+'</th></tr></thead><tbody>'+
   sets.map(function(st,j){return '<tr><th scope="row">'+(j+1)+'</th><td>'+esc(st.kg)+'</td><td>'+esc(st.reps)+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
 function historyList(c){
- var out='', lastM='';
+ var out='', lastM='', recs=recordMap(c).by;
  c.sessions.forEach(function(h){
   var d=new Date(h.created_at), items=Array.isArray(h.items)?h.items:[], coach=h.kind==='coach', col=coach?'var(--green)':'var(--gold)', mk=d.getFullYear()*12+d.getMonth();
   if(mk!==lastM){lastM=mk;var n=c.sessions.filter(function(x){var xd=new Date(x.created_at);return xd.getFullYear()*12+xd.getMonth()===mk;}).length;
@@ -769,9 +771,26 @@ function historyList(c){
   var nsets=0, vol=0;items.forEach(function(it){(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){nsets++;vol+=(Number(st.kg)||0)*(Number(st.reps)||0);});});
   out+='<div class="card" style="border-left:4px solid '+col+'"><div class="row"><div class="grow"><b>'+dayLabel(d)+'</b><div class="muted small num">'+p2(d.getHours())+':'+p2(d.getMinutes())+'</div></div><span class="pill'+(coach?'':' gold')+'">'+(coach?t('hCoach'):t('hSolo'))+'</span></div>'+
    '<div class="small num" style="margin-top:8px;color:var(--soft)">'+items.length+' '+t('exercises')+' · '+nsets+' '+t('hSetsN')+' · '+t('hVol')+' <b style="color:'+col+'">'+Math.round(vol).toLocaleString('en-US')+' '+t('kg')+'</b>'+(sessionKcal(c,h)?' · <b style="color:var(--gold)">≈ '+sessionKcal(c,h)+' '+t('kcal')+'</b>':'')+'</div>'+
-   items.map(function(it){return itemTable(it,col);}).join('')+(h.note?'<div class="small" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--raise);color:var(--soft)"><b>'+t('noteLbl')+':</b> '+esc(h.note)+'</div>':'')+'</div>';
+   items.map(function(it){return itemTable(it,col,(recs[h.id]||{})[it.k]);}).join('')+(h.note?'<div class="small" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--raise);color:var(--soft)"><b>'+t('noteLbl')+':</b> '+esc(h.note)+'</div>':'')+'</div>';
  });
  return out;
+}
+/* ---------- personal records ---------- */
+// A record is a heavier top weight than any earlier session for that exercise. The first time an exercise is logged sets the baseline, it is not a record.
+function topKg(it){var mx=0;(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){var kg=Number(st.kg)||0;if((Number(st.reps)||0)>0&&kg>mx)mx=kg;});return mx;}
+function recordMap(c){var best={}, out={}, bestAt={};c.sessions.slice().sort(function(a,b){return Date.parse(a.created_at)-Date.parse(b.created_at);}).forEach(function(h){(Array.isArray(h.items)?h.items:[]).forEach(function(it){var mx=topKg(it);if(!it.k||mx<=0)return;
+  if(best[it.k]>0&&mx>best[it.k]){(out[h.id]=out[h.id]||{})[it.k]={kg:mx,prev:best[it.k]};}if(!(best[it.k]>=mx)){best[it.k]=mx;bestAt[it.k]=h.created_at;}});});
+ return{by:out,best:best,at:bestAt};}
+var summaryId=null;
+function summaryView(){
+ var c=me, h=c.sessions.filter(function(x){return x.id===summaryId;})[0];if(!h){view='home';return homeView();}
+ var items=Array.isArray(h.items)?h.items:[], nsets=0, vol=0;items.forEach(function(it){(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){nsets++;vol+=(Number(st.kg)||0)*(Number(st.reps)||0);});});
+ var kc=sessionKcal(c,h), rec=recordMap(c).by[h.id]||{}, rk=Object.keys(rec);
+ var tile=function(v,l,col){return '<div style="flex:1 1 40%;min-width:120px;padding:12px;border-radius:14px;background:var(--raise)"><b class="num" style="display:block;font-size:22px;color:'+(col||'var(--text)')+'">'+v+'</b><span class="muted small">'+l+'</span></div>';};
+ return '<div class="scroll" style="padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--green);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800">✓</div><h1>'+t('smT')+'</h1><div class="muted">'+t('smSub')+', '+esc(nameOf(c))+'</div></div>'+
+  '<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">'+tile(Math.round(vol).toLocaleString('en-US')+' '+t('kg'),t('smVol'),'var(--green)')+tile('+50',t('smPts'),'var(--gold)')+tile(nsets,t('smSets')+' · '+items.length+' '+t('smEx'))+(kc?tile('≈ '+kc,t('smKcal')):'')+'</div></div>'+
+  (rk.length?'<div class="card" style="outline:1px solid var(--gold);background:var(--gold-bg)"><h2 style="color:var(--gold)">🏆 '+t('smRec')+(rk.length>1?' · '+rk.length:'')+'</h2>'+rk.map(function(k){return '<div class="row" style="margin-top:10px"><span class="grow" style="font-weight:600">'+exName(k)+'</span><b class="num" style="font-size:18px">'+fmtN(rec[k].kg)+' '+t('kg')+'</b><span class="muted small num">'+t('smWas')+' '+fmtN(rec[k].prev)+'</span></div>';}).join('')+'</div>':'')+
+  '<div style="flex:1 1 0"></div><button class="btn primary wide" data-act="go" data-v="home">'+t('smHome')+'</button><button class="btn wide" data-act="go" data-v="history">'+t('smHist')+'</button></div>';
 }
 /* ---------- progress charts ---------- */
 // One series per chart, one axis. Line in the brand green, values and labels in text inks; tap a point for its exact value.
@@ -809,6 +828,8 @@ function progressCard(c,bare){var open=bare?'<div>':'<div class="card"><h2>'+t('
    (bs.length>=2?chgLine(bs,bu)+lineChart('b-'+chMetric,bs,bu):'<div class="muted small" style="margin-top:10px">'+t('pgNeed2')+'</div>');}
  if(lk.length){var ls=lifts[chEx], ku=t('kg');
   out+='<div class="dr-h" style="margin:18px 0 4px">'+t('pgLift')+'</div><div class="muted small">'+t('pgLiftNote')+'</div><label class="field" for="ch-ex" style="margin-top:8px">'+t('pgEx')+'<select id="ch-ex">'+lk.map(function(k){return '<option value="'+esc(k)+'"'+(k===chEx?' selected':'')+'>'+exName(k)+' ('+lifts[k].length+')</option>';}).join('')+'</select></label>'+chgLine(ls,ku)+lineChart('l-'+chEx,ls,ku);}
+ var rm=recordMap(c), bk=Object.keys(rm.best).sort(function(a,b){return Date.parse(rm.at[b])-Date.parse(rm.at[a]);}).slice(0,6);
+ if(bk.length)out+='<div class="dr-h" style="margin:18px 0 4px">'+t('rcT')+'</div><div class="muted small">'+t('rcNote')+'</div>'+bk.map(function(k){return '<div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--raise)"><span class="grow" style="font-weight:600;min-width:0">'+exName(k)+'</span><b class="num">'+fmtN(rm.best[k])+' '+t('kg')+'</b><span class="muted small num" style="width:44px;text-align:right">'+shortDay(new Date(rm.at[k]))+'</span></div>';}).join('');
  return out+'</div>';
 }
 function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+progressCard(me)+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
@@ -1187,7 +1208,7 @@ function render(keepScroll){
  else if(intro!=null&&phase==='app'&&role==='member')h=introView();
  else if(acct&&phase==='app')h=accountView();
  else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachPage==='plan'&&cur?planView():coachPage==='meal'&&cur?mealView():coachPage==='cal'?calView():coachPage==='more'?moreView():coachList();
- else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():view==='meals'?mealsView():homeView();
+ else h=view==='summary'?summaryView():view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():view==='meals'?mealsView():homeView();
  app.innerHTML=h+drawer();
  sc=app.querySelector('.scroll');if(sc)sc.scrollTop=sc.getAttribute('data-chat')?sc.scrollHeight:top;
  if(typing){var ci=document.getElementById('ch-in');if(ci){ci.focus();try{ci.setSelectionRange(ci.value.length,ci.value.length);}catch(e){}}}
@@ -1230,7 +1251,7 @@ async function click(b){
   if(!k.ex.every(function(e){return lg[e.k].every(function(x){return x.done;});}))return;
   var items=k.ex.map(function(e){return{k:e.k,sets:lg[e.k].map(function(x){return{kg:x.kg,reps:x.reps};})};});
   var row=await q(sb.from('sessions').insert({member_id:me.m.id,kind:'solo',items:items,note:''}).select().single());
-  me.sessions.unshift(row);var s=wstate(me,k.id);s.done=true;me.pr.points+=50;await saveProgress(me);view='home';render(false);toast(t('finished'));}
+  me.sessions.unshift(row);var s=wstate(me,k.id);s.done=true;me.pr.points+=50;await saveProgress(me);summaryId=row.id;view='summary';render(false);}
  else if(act==='leave'){
   if(+b.getAttribute('data-ts')-Date.now()<24*3600*1000){toast(t('late'));return;}
   var day=b.getAttribute('data-id'), dparts=day.split('-');
