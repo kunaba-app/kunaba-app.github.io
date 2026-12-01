@@ -89,7 +89,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // months
  await act('mBackTo');
  // package months: add the previous month as paid, use it, then remove it again
- {const nowYm=new Date().getFullYear()*12+new Date().getMonth();assert(text().includes('Одоо ашиглаж буй багц'));
+ {const nowYm=new Date().getFullYear()*12+new Date().getMonth();assert(text().includes('✓ Ашиглаж байна'));
+  assert(!doc.getElementById('mo-ym'),'add-month form stays folded');await click('[data-act="pkForm"][data-k="add"]');
   doc.getElementById('mo-ym').value=String(nowYm-1);doc.getElementById('mo-pack').value='20';await submit('addMonth');assert.equal(db.t.member_months.length,2);
   const prev=db.t.member_months.find(x=>x.ym===nowYm-1);assert(prev&&prev.pack===20&&prev.paid===true,'previous month added as paid');
   await click('[data-act="togglePaid"][data-ym="'+nowYm+'"]');assert.equal(db.t.member_months.find(x=>x.ym===nowYm).paid,true);await click('[data-act="togglePaid"][data-ym="'+nowYm+'"]');
@@ -163,6 +164,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));
  // the coach sets the package in use by hand: last month's, not yet registered, 12 sessions, paid
  {const nowYm=new Date().getFullYear()*12+new Date().getMonth();await click('[data-act="sec"][data-k="left"]');await setv('lf-n','2');await submit('leftFix');assert(text().includes('2 үлдсэн'));
+  if(!doc.getElementById('pk-ym'))await click('[data-act="pkForm"][data-k="set"]');
   await chg(doc.getElementById('pk-ym'),String(nowYm-1));doc.getElementById('pk-pack').value='12';doc.getElementById('pk-paid').checked=true;await submit('pkSet');
   assert.equal(db.t.programs[0].data.activeYm,nowYm-1,'package in use set by hand');const r=db.t.member_months.find(x=>x.ym===nowYm-1);assert(r&&r.paid===true&&r.pack===12,'month created as paid');
   assert(text().includes('12 хичээл · 2 үлдсэн'),'hand-corrected sessions left carried over: '+(text().match(/\d+ хичээл · -?\d+ үлдсэн/)||[''])[0]);
