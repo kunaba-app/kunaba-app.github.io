@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1112">
+<script>
+// Apply the saved colour theme before the first paint, so the page does not flash the wrong colours.
+(function(){var m="dark";try{m=localStorage.getItem("kunaba-theme")||"dark";}catch(e){}
+if(m==="auto")m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+if(m==="light")document.documentElement.setAttribute("data-theme","light");})();
+</script>
 <title>Kunaba</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -18,12 +24,21 @@
   /* layout: one phone-width column, cards stacked with a 12px gap, tab bar pinned to the bottom */
   --bg:#0E1112; --card:#171B1C; --raise:#232929; --text:#F2F4F3; --soft:#C9D1CE; --muted:#9AA3A0;
   --green:#C6F135; --green-bg:#1D2413; --gold:#FFC629; --gold-bg:#2B2408; --blue:#7FB0FF; --blue-bg:#14202F;
+  /* --on: text on a green/gold/blue fill. --page: area outside the phone column. --strip: table header tint. */
+  --on:#0E1112; --page:#050606; --strip:rgba(0,0,0,.18);
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
+/* Light theme: the same roles with darker accents so text and buttons keep their contrast on white. */
+:root[data-theme=light]{
+  --bg:#F5F6F4; --card:#FFFFFF; --raise:#E9ECE8; --text:#101413; --soft:#38413E; --muted:#66706C;
+  --green:#3D7A0A; --green-bg:#E6F2D5; --gold:#946200; --gold-bg:#FBEFCF; --blue:#2463C4; --blue-bg:#DDE9FB;
+  --on:#FFFFFF; --page:#DDE0DC; --strip:rgba(0,0,0,.06);
+  color-scheme:light;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:#050606;color:var(--text);font-family:var(--font);font-size:15px;line-height:1.4}
+body{background:var(--page);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.4}
 button,input{font-family:inherit;color:inherit}
 button{border:0;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
@@ -31,14 +46,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .hx{margin-top:12px;border-radius:12px;overflow:hidden;background:var(--raise)}
 .hx-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;font-weight:700;font-size:15px}
 .hx table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.hx thead th{font-size:11px;font-weight:600;color:var(--muted);padding:6px;background:rgba(0,0,0,.18)}
+.hx thead th{font-size:11px;font-weight:600;color:var(--muted);padding:6px;background:var(--strip)}
 .hx td,.hx tbody th{text-align:center;padding:8px 6px;border-top:1px solid var(--card);font-weight:600}
 .hx tbody th{color:var(--muted);font-weight:400;width:22%}
 .dr-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;border-radius:0}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(84%,320px);z-index:21;background:var(--card);padding:calc(20px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;overflow-y:auto;box-shadow:-12px 0 32px rgba(0,0,0,.45);animation:drIn .2s ease-out}
 .dr-h{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .dr-item{min-height:48px;border-radius:12px;background:var(--raise);color:var(--text);font-size:15px;font-weight:600;text-align:left;padding:0 14px}
-.dr-item.gold{background:var(--gold);color:var(--bg)}
+.dr-item.gold{background:var(--gold);color:var(--on)}
 .dr-note{font-size:12px;color:var(--muted);line-height:1.4}
 @keyframes drIn{from{transform:translateX(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.drawer{animation:none}}
@@ -53,20 +68,20 @@ h1{font-size:22px;font-weight:800;margin:2px 0 0;text-wrap:balance}
 h2{font-size:15px;font-weight:700;margin:0}
 .num{font-variant-numeric:tabular-nums}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:700;background:var(--raise)}
-.btn.primary{background:var(--green);color:var(--bg)}
-.btn.gold{background:var(--gold);color:var(--bg)}
+.btn.primary{background:var(--green);color:var(--on)}
+.btn.gold{background:var(--gold);color:var(--on)}
 .btn.wide{width:100%;min-height:52px;font-size:16px;font-weight:800;border-radius:14px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .card .row .btn.primary[disabled]{opacity:1}
 input[disabled]{opacity:.7}
-.pill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--green);color:var(--bg);white-space:nowrap}
+.pill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--green);color:var(--on);white-space:nowrap}
 .pill.blue{background:var(--blue)}
 .pill.gold{background:var(--gold)}
 .bar{height:8px;border-radius:4px;background:var(--raise);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--green);border-radius:4px}
 .task{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
 .task.now{background:var(--green-bg);outline:1px solid var(--green)}
-.dot{width:24px;height:24px;border-radius:12px;border:2px solid #5E6865;flex:none}
+.dot{width:24px;height:24px;border-radius:12px;border:2px solid var(--muted);flex:none}
 .dot.on{border:0;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230E1112' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--raise);padding:6px 8px calc(14px + env(safe-area-inset-bottom))}
 .tabs button{background:none;min-height:44px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -75,16 +90,16 @@ input[disabled]{opacity:.7}
 .keys button{height:58px;border-radius:16px;background:var(--card);font-size:24px;font-weight:700}
 .keys button.txt{background:none;font-size:13px}
 .pins{display:flex;gap:16px}
-.pins i{width:16px;height:16px;border-radius:8px;border:2px solid #5E6865}
+.pins i{width:16px;height:16px;border-radius:8px;border:2px solid var(--muted)}
 .pins i.on{border:0;background:var(--green)}
 .sets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .sets button{min-height:44px;border-radius:10px;background:var(--raise);font-size:13px;font-weight:700}
-.sets button[aria-pressed=true]{background:var(--green);color:var(--bg)}
+.sets button[aria-pressed=true]{background:var(--green);color:var(--on)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal span{height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border:1px solid transparent}
 .cal .hd{height:auto;font-size:11px;color:var(--muted);font-weight:400}
-.cal .s{background:var(--green);color:var(--bg)}
-.cal .l{background:var(--blue);color:var(--bg)}
+.cal .s{background:var(--green);color:var(--on)}
+.cal .l{background:var(--blue);color:var(--on)}
 .cal .p{border-color:var(--gold)}
 .cal .t{border-color:var(--text)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin-top:10px}
@@ -112,6 +127,6 @@ input[type=number]{width:84px;height:44px;border-radius:10px;border:0;background
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Kunaba ажиллахад JavaScript хэрэгтэй.</noscript>
 <script src="vendor/supabase.js?v=2.119.2"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

@@ -31,6 +31,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await login('coach@x.mn','coachpass');assert(text().includes('Миний гишүүд · 0'),'coach list: '+text().slice(0,80));
  assert(!$('.drawer'),'menu closed at first');assert(!$$('button').some(b=>b.getAttribute('data-act')==='logout'),'logout is not on the page itself');
  await click('[data-act="menu"]');assert($('.drawer[aria-modal="true"]'),'side menu opens');assert($('.drawer [data-act="logout"]')&&$('.drawer [data-act="lang"]'));
+ await click('[data-act="theme"][data-v="light"]');assert.equal(doc.documentElement.getAttribute('data-theme'),'light');assert.equal(ls['kunaba-theme'],'light');assert($('.drawer'),'menu stays open while choosing colours');
+ await click('[data-act="theme"][data-v="dark"]');assert(!doc.documentElement.hasAttribute('data-theme'));
  await click('.dr-bg');assert(!$('.drawer'),'tapping outside closes it');
  await act('lang');assert(!$('.drawer'),'menu closes after choosing');assert(text().includes('My members'));await act('lang');assert(text().includes('Миний гишүүд'));
  // add member
