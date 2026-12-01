@@ -246,6 +246,12 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   await setv('li-pass','secret9');await submit('login');assert(nm.user_id,'membership linked from the remembered invite code');assert(!doc.getElementById('cl-code'),'no second code prompt');
   assert.equal(db.t.progress.find(x=>x.member_id===nm.id).data.profile.phone,'88112233','profile saved after confirming');assert.equal(win.localStorage.getItem('kunaba-pending'),null);
   await act('logout');await login('coach@x.mn','coachpass');}
+ // backup file: every table, full rows, date remembered
+ {let blob=null;win.URL.createObjectURL=b=>{blob=b;return 'blob:x';};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){};
+  await click('[data-act="cTab"][data-v="more"]');assert(text().includes('нөөц татаагүй'),'never backed up yet');await act('bkGet');assert(blob,'file made');
+  const txt=await new Promise(r=>{const fr=new win.FileReader();fr.onload=()=>r(fr.result);fr.readAsText(blob);});const bk=JSON.parse(txt);
+  assert.equal(bk.app,'Kunaba');for(const tn of ['members','member_months','programs','progress','sessions','leaves','messages','coach_library'])assert.equal(bk.tables[tn].length,db.t[tn].length,'backup has all of '+tn);
+  assert(bk.tables.members.some(m=>m.email==='bold@mail.mn')&&bk.tables.programs[0].data.tasks,'rows are complete');assert(win.localStorage.getItem('kunaba-backup-at'));assert(text().includes('Сүүлд татсан'));await click('[data-act="cTab"][data-v="list"]');}
  // english
  await act('lang');assert(text().includes('My members'));
  console.log('REAL APP TEST OK · points',pts,'· ops',db.log.length);process.exit(0);

@@ -12,7 +12,7 @@ function makeClient(db,store){
    const rows=db.t[st.tn],match=r=>st.filters.every(([c,v])=>String(r[c])===String(v));
    db.log.push(st.op+' '+st.tn);
    let out=[];
-   if(st.op==='select'){out=rows.filter(match);if(st.order)out=out.slice().sort((a,b)=>(a[st.order[0]]<b[st.order[0]]?-1:1)*(st.order[1]?1:-1));if(st.limit)out=out.slice(0,st.limit);}
+   if(st.op==='select'){out=rows.filter(match);if(st.order)out=out.slice().sort((a,b)=>(a[st.order[0]]<b[st.order[0]]?-1:1)*(st.order[1]?1:-1));if(st.limit)out=out.slice(0,st.limit);if(st.range)out=out.slice(st.range[0],st.range[1]+1);}
    else if(st.op==='insert'||st.op==='upsert'){
     const p=clone(st.payload),pk=PK[st.tn],ex=rows.find(r=>pk.every(k=>p[k]!==undefined&&String(r[k])===String(p[k])));
     if(ex){if(st.op==='insert')return res({data:null,error:{message:'duplicate key',code:'23505'}});Object.assign(ex,p);out=[ex];}
@@ -34,7 +34,7 @@ function makeClient(db,store){
  function from(tn){
   const st={tn,op:'select',filters:[],order:null,limit:null,single:null,payload:null,returning:false};
   const b={select(){if(st.op!=='select')st.returning=true;return b;},insert(p){st.op='insert';st.payload=p;return b;},upsert(p){st.op='upsert';st.payload=p;return b;},update(p){st.op='update';st.payload=p;return b;},delete(){st.op='delete';return b;},
-   eq(c,v){st.filters.push([c,v]);return b;},order(c,o){st.order=[c,o?o.ascending:true];return b;},limit(n){st.limit=n;return b;},maybeSingle(){st.single='maybe';return b;},single(){st.single='one';return b;},then(a,r){return exec(st).then(a,r);}};
+   eq(c,v){st.filters.push([c,v]);return b;},order(c,o){st.order=[c,o?o.ascending:true];return b;},limit(n){st.limit=n;return b;},range(x,y){st.range=[x,y];return b;},maybeSingle(){st.single='maybe';return b;},single(){st.single='one';return b;},then(a,r){return exec(st).then(a,r);}};
   return b;
  }
  const setS=u=>{session=u?{user:{id:u.id,email:u.email}}:null;store.session=session;};
