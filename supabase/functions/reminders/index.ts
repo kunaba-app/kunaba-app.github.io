@@ -1,5 +1,6 @@
 // Kunaba · автомат сануулга илгээгч.
 // 1) Цагийн хуваариас (x-cron-secret толгойтой) дуудагдахад: цаг нь болсон сануулгуудыг илгээнэ.
+// 1b) Мэдээллийн сангаас (мөн x-cron-secret) event-тэй дуудагдахад: гишүүн чат бичсэн, чөлөө хүссэн/цуцалсныг багшийн утсанд мэдэгдэнэ.
 // 2) Нэвтэрсэн хэрэглэгч дуудахад: зөвхөн тэр хэрэглэгчийн утсанд туршилтын мэдэгдэл илгээнэ.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
@@ -17,7 +18,7 @@ const b64u = (buf: ArrayBuffer) =>
 
 // deno-lint-ignore no-explicit-any
 type DB = any;
-type Sub = { id: string; member_id: string; user_id: string; endpoint: string; p256dh: string; auth: string; tz: string };
+type Sub = { id: string; member_id: string | null; user_id: string; endpoint: string; p256dh: string; auth: string; tz: string };
 
 async function config(admin: DB) {
   let { data: c, error } = await admin.from("push_config").select("*").eq("id", 1).maybeSingle();
@@ -78,7 +79,10 @@ async function runSchedule(admin: DB) {
   const { data: subs, error } = await admin.from("push_subs").select("*");
   if (error) throw new Error("subs: " + error.message);
   const byMember = new Map<string, Sub[]>();
-  for (const s of (subs ?? []) as Sub[]) byMember.set(s.member_id, [...(byMember.get(s.member_id) ?? []), s]);
+  for (const s of (subs ?? []) as Sub[]) {
+    if (!s.member_id) continue; // a coach's phone: no schedule reminders
+    byMember.set(s.member_id, [...(byMember.get(s.member_id) ?? []), s]);
+  }
   const ids = [...byMember.keys()];
   if (!ids.length) return { members: 0, sent: 0, errors };
   const [mem, prog, pr, lv] = await Promise.all([
@@ -183,6 +187,37 @@ async function runSchedule(admin: DB) {
   return { members: ids.length, sent, errors };
 }
 
+// A member wrote in chat, asked for leave, or cancelled a leave: tell the coach's phones.
+async function runEvent(admin: DB, ev: DB) {
+  const errors: string[] = [];
+  const kind = String(ev?.event ?? "");
+  const mid = String(ev?.member_id ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(mid) || !["chat", "leave", "unleave"].includes(kind)) return { event: kind, sent: 0, errors: ["bad event"] };
+  const { data: m } = await admin.from("members").select("id,name,coach_id").eq("id", mid).maybeSingle();
+  if (!m?.coach_id) return { event: kind, sent: 0, errors };
+  const { data: subs } = await admin.from("push_subs").select("*").eq("user_id", m.coach_id).is("member_id", null);
+  if (!(subs ?? []).length) return { event: kind, sent: 0, errors };
+  const { data: pr } = await admin.from("progress").select("data").eq("member_id", mid).maybeSingle();
+  const name = String(pr?.data?.profile?.name || m.name).slice(0, 30);
+  const dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(ev?.day ?? ""));
+  const day = dm ? +dm[2] + "-р сарын " + +dm[3] : "";
+  let body = "";
+  if (kind === "chat") {
+    const { data: last } = await admin.from("messages").select("body").eq("member_id", mid).eq("from_coach", false).order("created_at", { ascending: false }).limit(1);
+    const txt = String(last?.[0]?.body ?? "").replace(/\s+/g, " ").trim();
+    body = name + ": " + (txt.length > 90 ? txt.slice(0, 90) + "…" : txt || "шинэ зурвас");
+  } else if (kind === "leave") {
+    body = name + " " + (day ? day + "-нд " : "") + "чөлөө хүслээ.";
+  } else {
+    body = name + " " + (day ? day + "-ний " : "") + "чөлөөгөө цуцаллаа.";
+  }
+  let sent = 0;
+  for (const s of (subs ?? []) as Sub[]) {
+    if (await send(admin, s, { title: kind === "chat" ? "Kunaba · зурвас" : "Kunaba · чөлөө", body, tag: kind + "-" + mid + "-" + Date.now() }, errors)) sent++;
+  }
+  return { event: kind, sent, errors };
+}
+
 const handler = withSupabase({ auth: ["user", "none"] }, async (req: Request, ctx: DB) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
   try {
@@ -191,6 +226,9 @@ const handler = withSupabase({ auth: ["user", "none"] }, async (req: Request, ct
     const secret = req.headers.get("x-cron-secret");
     if (secret) {
       if (secret !== c.cron_secret) return json({ error: "forbidden" }, 403);
+      let ev: DB = null;
+      try { ev = await req.json(); } catch (_e) { ev = null; }
+      if (ev && typeof ev === "object" && ev.event) return json(await runEvent(admin, ev));
       return json(await runSchedule(admin));
     }
     const uid = ctx.authMode === "user" ? (ctx.userClaims?.id ?? ctx.jwtClaims?.sub) : null;
