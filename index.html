@@ -49,6 +49,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .hx thead th{font-size:11px;font-weight:600;color:var(--muted);padding:6px;background:var(--strip)}
 .hx td,.hx tbody th{text-align:center;padding:8px 6px;border-top:1px solid var(--card);font-weight:600}
 .hx tbody th{color:var(--muted);font-weight:400;width:22%}
+.nav-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;text-align:left;color:inherit;border-top:1px solid var(--raise);border-radius:0;font-size:15px}
+.nav-ic{width:40px;height:40px;border-radius:12px;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 16px;background:none;text-align:left;color:inherit;border-radius:20px;font-size:15px}
 .dr-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;border-radius:0}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(84%,320px);z-index:21;background:var(--card);padding:calc(20px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;overflow-y:auto;box-shadow:-12px 0 32px rgba(0,0,0,.45);animation:drIn .2s ease-out}
 .dr-h{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -127,6 +130,6 @@ input[type=number]{width:84px;height:44px;border-radius:10px;border:0;background
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Kunaba ажиллахад JavaScript хэрэгтэй.</noscript>
 <script src="vendor/supabase.js?v=2.119.2"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

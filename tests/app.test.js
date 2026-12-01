@@ -135,6 +135,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert(text().includes('Хийсэн хөдөлгөөн · 2'),'draft survived the failure');
  await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
  assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));
+ assert(!doc.getElementById('lf-n'),'correction form is tucked away until opened');await click('[data-act="sec"][data-k="left"]');
  {await setv('lf-n','7');await submit('leftFix');assert(text().includes('7 үлдсэн'),'left corrected by hand');assert(text().includes('Гараар зассан'));const adj=Object.values(db.t.programs[0].data.adjust)[0];assert(adj<0,'stored as a difference: '+adj);
   await setv('lf-n','99');await submit('leftFix');assert(toast().includes('60'),'out of range refused');await act('lfReset');assert.equal(Object.keys(db.t.programs[0].data.adjust).length,0);}assert(text().includes('11 үлдсэн'),'12 minus 1 attended; leave does not use up a session');
  // body measurements + meal advice
