@@ -87,7 +87,17 @@ input[disabled]{opacity:.7}
 .dot{width:24px;height:24px;border-radius:12px;border:2px solid var(--muted);flex:none}
 .dot.on{border:0;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230E1112' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--raise);padding:6px 8px calc(14px + env(safe-area-inset-bottom))}
-.tabs button{background:none;min-height:44px;font-size:14px;font-weight:600;color:var(--muted)}
+.tabs button{position:relative;background:none;min-height:50px;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabs .tbadge{position:absolute;top:0;left:50%;margin-left:6px;padding:1px 6px;font-size:10px}
+.btn,.tabs button,.dr-item,.nav-row{transition:transform .08s ease,background-color .15s ease}
+.btn:active,.tabs button:active,.dr-item:active{transform:scale(.96)}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ringIn{from{stroke-dashoffset:var(--ring-c)}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.enter>.scroll{animation:pgIn .22s ease-out}
+.enter .ring-fg{animation:ringIn .7s cubic-bezier(.2,.8,.2,1)}
+.enter .pop{animation:popIn .45s ease-out}
+@media (prefers-reduced-motion:reduce){.enter>.scroll,.enter .ring-fg,.enter .pop{animation:none}.btn,.tabs button,.dr-item,.nav-row{transition:none}.btn:active,.tabs button:active,.dr-item:active{transform:none}}
 .tabs button[aria-current=page]{color:var(--green);font-weight:800}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
 .keys button{height:58px;border-radius:16px;background:var(--card);font-size:24px;font-weight:700}
@@ -130,6 +140,6 @@ input[type=number]{width:84px;height:44px;border-radius:10px;border:0;background
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Kunaba ажиллахад JavaScript хэрэгтэй.</noscript>
 <script src="vendor/supabase.js?v=2.119.2"></script>
-<script src="app.js?v=47"></script>
+<script src="app.js?v=48"></script>
 </body>
 </html>

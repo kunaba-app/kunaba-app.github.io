@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=47;
+var VERSION=48;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -659,7 +659,18 @@ async function signupSubmit(){
 }
 
 /* ---------- member views ---------- */
-function tabs(){var ts=[['home','home'],['schedule','sched'],['meals','meals'],['history','hist'],['chat','chat']], un=me?unread(me):0;return '<nav class="tabs" style="grid-template-columns:repeat('+ts.length+',1fr)">'+ts.map(function(x){return '<button data-act="go" data-v="'+x[0]+'"'+(view===x[0]?' aria-current="page"':'')+' style="font-size:13px">'+t(x[1])+(x[0]==='chat'&&un?' <span class="pill gold num" style="padding:2px 7px">'+un+'</span>':'')+'</button>';}).join('')+'</nav>';}
+var ICONS={
+ home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ meals:'<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 2-3 5-3 8h3"/>',
+ history:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+ chat:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4V6a1 1 0 0 1 1-1z"/>',
+ list:'<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14.600c2.500.3 4 1.900 4.600 5.400"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/>',
+ more:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'};
+function icon(n,size){return '<svg viewBox="0 0 24 24" width="'+(size||22)+'" height="'+(size||22)+'" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+ICONS[n]+'</svg>';}
+function tabBtn(act,v,on,label,badge){return '<button data-act="'+act+'" data-v="'+v+'"'+(on?' aria-current="page"':'')+'><span class="tic">'+icon(v)+'</span><span>'+label+'</span>'+(badge?' <span class="pill gold num tbadge">'+badge+'</span>':'')+'</button>';}
+function tabs(){var ts=[['home','home'],['schedule','sched'],['meals','meals'],['history','hist'],['chat','chat']], un=me?unread(me):0;return '<nav class="tabs" style="grid-template-columns:repeat('+ts.length+',1fr)">'+ts.map(function(x){return tabBtn('go',x[0],view===x[0],t(x[1]),x[0]==='chat'&&un?un:0);}).join('')+'</nav>';}
 function taskRow(c,k){
  var title, sub, right='', cls='task', done=isDone(c,k), s=tstate(c,k.id);
  if(k.type==='c'){title=t('cardio')+cardioTail(k)+' · '+k.min+' '+t('min');sub=s.pts?('+'+s.pts+' '+t('pts')+' · '+s.did+' '+t('min')):('+'+k.min+' '+t('pts'));
@@ -676,7 +687,7 @@ function taskRow(c,k){
 // Home answers two questions at a glance: where am I this week, and what do I do today.
 function ringSvg(pct,size){var r=42, c=2*Math.PI*r, off=c*(1-Math.max(0,Math.min(100,pct))/100);
  return '<div style="position:relative;flex:none;width:'+size+'px;height:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true" style="display:block;width:100%;height:100%;transform:rotate(-90deg)"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--raise)" stroke-width="10"/>'+
-  (pct>0?'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>':'')+'</svg>'+
+  (pct>0?'<circle class="ring-fg" style="--ring-c:'+c.toFixed(1)+'" cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>':'')+'</svg>'+
   '<div class="num" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:'+Math.round(size*0.25)+'px;line-height:1">'+pct+'%</b></div></div>';}
 function heroCard(c){
  var ts=tasks(c), doneN=ts.filter(function(k){return isDone(c,k);}).length, pct=pctOf(c), pts=points(c), left=leftOf(c), lvl=Math.floor(pts/300)+1;
@@ -787,7 +798,7 @@ function summaryView(){
  var items=Array.isArray(h.items)?h.items:[], nsets=0, vol=0;items.forEach(function(it){(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){nsets++;vol+=(Number(st.kg)||0)*(Number(st.reps)||0);});});
  var kc=sessionKcal(c,h), rec=recordMap(c).by[h.id]||{}, rk=Object.keys(rec);
  var tile=function(v,l,col){return '<div style="flex:1 1 40%;min-width:120px;padding:12px;border-radius:14px;background:var(--raise)"><b class="num" style="display:block;font-size:22px;color:'+(col||'var(--text)')+'">'+v+'</b><span class="muted small">'+l+'</span></div>';};
- return '<div class="scroll" style="padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--green);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800">✓</div><h1>'+t('smT')+'</h1><div class="muted">'+t('smSub')+', '+esc(nameOf(c))+'</div></div>'+
+ return '<div class="scroll" style="padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div class="pop" aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--green);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800">✓</div><h1>'+t('smT')+'</h1><div class="muted">'+t('smSub')+', '+esc(nameOf(c))+'</div></div>'+
   '<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">'+tile(Math.round(vol).toLocaleString('en-US')+' '+t('kg'),t('smVol'),'var(--green)')+tile('+50',t('smPts'),'var(--gold)')+tile(nsets,t('smSets')+' · '+items.length+' '+t('smEx'))+(kc?tile('≈ '+kc,t('smKcal')):'')+'</div></div>'+
   (rk.length?'<div class="card" style="outline:1px solid var(--gold);background:var(--gold-bg)"><h2 style="color:var(--gold)">🏆 '+t('smRec')+(rk.length>1?' · '+rk.length:'')+'</h2>'+rk.map(function(k){return '<div class="row" style="margin-top:10px"><span class="grow" style="font-weight:600">'+exName(k)+'</span><b class="num" style="font-size:18px">'+fmtN(rec[k].kg)+' '+t('kg')+'</b><span class="muted small num">'+t('smWas')+' '+fmtN(rec[k].prev)+'</span></div>';}).join('')+'</div>':'')+
   '<div style="flex:1 1 0"></div><button class="btn primary wide" data-act="go" data-v="home">'+t('smHome')+'</button><button class="btn wide" data-act="go" data-v="history">'+t('smHist')+'</button></div>';
@@ -920,7 +931,7 @@ function drawer(){
 /* ---------- coach: tabs, schedule agenda, more ---------- */
 var coachHome='list', calDay=null;
 function coachTabs(){var ts=[['list','ctMembers'],['cal','ctCal'],['more','ctMore']], un=0;if(C)C.members.forEach(function(c){un+=unread(c)+(c.m.active?lvNew(c).length:0);});
- return '<nav class="tabs" style="grid-template-columns:repeat(3,1fr)">'+ts.map(function(x){return '<button data-act="cTab" data-v="'+x[0]+'"'+(coachPage===x[0]?' aria-current="page"':'')+'>'+t(x[1])+(x[0]==='list'&&un?' <span class="pill gold num" style="padding:2px 7px">'+un+'</span>':'')+'</button>';}).join('')+'</nav>';}
+ return '<nav class="tabs" style="grid-template-columns:repeat(3,1fr)">'+ts.map(function(x){return tabBtn('cTab',x[0],coachPage===x[0],t(x[1]),x[0]==='list'&&un?un:0);}).join('')+'</nav>';}
 function keyDate(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
 function dayItems(key){var d=keyDate(key), out=[];
  C.members.forEach(function(c){if(!c.m.active||!c.m.user_id)return;var tm=sessTime(c,d);
@@ -1199,6 +1210,7 @@ function centered(inner){return '<div class="scroll" style="align-items:center;j
 function render(keepScroll){
  var sc=app.querySelector('.scroll'), top=keepScroll&&sc?sc.scrollTop:0, h, ae=document.activeElement, typing=ae&&ae.id==='ch-in';
  document.documentElement.lang=lang;
+ app.classList.toggle('enter',!keepScroll); // new screens ease in; in-place updates do not move
  if(phase==='loading')h=centered(logo()+'<div class="muted">'+t('loading')+'</div>');
  else if(phase==='error')h=centered(logo()+'<div class="muted" style="text-align:center">'+t('errNet')+'</div><button class="btn primary" data-act="retry">'+t('retry')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button>');
  else if(phase==='newpass')h=newPassView();
