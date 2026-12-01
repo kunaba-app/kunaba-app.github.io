@@ -17,7 +17,8 @@ const idle=async()=>{for(let i=0;i<4;i++){await win.__kunaba.idle();await new Pr
 const $=s=>doc.querySelector(s), $$=s=>[...doc.querySelectorAll(s)];
 const text=()=>doc.getElementById('app').textContent, toast=()=>doc.getElementById('toast').textContent;
 async function click(sel,i=0){const el=typeof sel==='string'?$$(sel)[i]:sel;assert(el,'no element '+sel);el.click();await idle();}
-async function act(a,i=0){await click('[data-act="'+a+'"]',i);}
+// Settings live in the side menu: open it first when the action is not on the page itself.
+async function act(a,i=0){if(!$$('[data-act="'+a+'"]')[i]&&$('[data-act="menu"]'))await click('[data-act="menu"]');await click('[data-act="'+a+'"]',i);}
 async function submit(form){const f=$('form[data-form="'+form+'"]');assert(f,'no form '+form);f.dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));await idle();}
 async function setv(id,v){const el=doc.getElementById(id);assert(el,'no input '+id);el.value=v;}
 async function chg(el,v){el.value=v;el.dispatchEvent(new win.Event('change',{bubbles:true}));await idle();}
@@ -28,6 +29,10 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert($('#li-email'),'login screen first');assert(text().includes('Өдөр бүр нэг алхам урагш'),'slogan on login');
  await login('coach@x.mn','wrong');assert(text().includes('буруу'),'wrong password message');
  await login('coach@x.mn','coachpass');assert(text().includes('Миний гишүүд · 0'),'coach list: '+text().slice(0,80));
+ assert(!$('.drawer'),'menu closed at first');assert(!$$('button').some(b=>b.getAttribute('data-act')==='logout'),'logout is not on the page itself');
+ await click('[data-act="menu"]');assert($('.drawer[aria-modal="true"]'),'side menu opens');assert($('.drawer [data-act="logout"]')&&$('.drawer [data-act="lang"]'));
+ await click('.dr-bg');assert(!$('.drawer'),'tapping outside closes it');
+ await act('lang');assert(!$('.drawer'),'menu closes after choosing');assert(text().includes('My members'));await act('lang');assert(text().includes('Миний гишүүд'));
  // add member
  await act('addToggle');await setv('am-name','<img src=x onerror=alert(1)>Саруул');await setv('am-email','Saruul@Mail.mn');await submit('addMember');
  assert.equal(db.t.members.length,1);const M=db.t.members[0];assert.equal(M.email,'saruul@mail.mn');assert(/^K\d{5}$/.test(M.invite_code));

@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=13;
+var VERSION=14;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -130,7 +130,7 @@ Object.assign(T.mn,{
  slogan:'Өдөр бүр нэг алхам урагш',
  chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
  nOn:'Сануулга асаах', nOff:'Сануулга унтраах', nOk:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээлээ.', nOkNoTest:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээгдсэнгүй, дараа дахин оролдоно уу.', nOffOk:'Сануулга унтарлаа.', nDenied:'Мэдэгдэл хаалттай байна. Утасны тохиргооноос Kunaba-д мэдэгдэл зөвшөөрнө үү.', nNoSupport:'Энэ хөтөч мэдэгдэл дэмжихгүй байна. iPhone дээр эхлээд Kunaba-г нүүр дэлгэцэд нэмээд, тэндээс нээнэ үү.', nNotReady:'Сануулгын сервер бэлэн болоогүй байна. Багшдаа мэдэгдэнэ үү.', nHint:'Ус, хоол, хичээлийн сануулга энэ утсанд ирнэ. Шөнө 22:00-оос өглөө 08:00 хүртэл ирэхгүй.', mealTimes:'Хоолны цагууд (сануулга 30 минутын өмнө очно)', mealTime:'Хоолны цаг',
- ver:'Хувилбар', tkDate:'Хийх өдөр', tkTime:'Цаг', tkWhen:'Хийх өдөр, цаг (заавал биш)', tkList:'Товлосон даалгавар', lgK:'Даалгавар', tkClear:'Өдрийг арилгах', lfT:'Үлдсэн хичээлийг гараар засах', lfLabel:'Энэ сард үлдсэн хичээл', lfSave:'Хадгалах', lfSaved:'Үлдэгдэл шинэчлэгдлээ.', lfNote:'Гараар зассан', lfReset:'Засварыг арилгах', lfResetOk:'Гар засвар арилгагдлаа.', lfBad:'0-ээс 60 хүртэлх тоо оруулна уу.', lfHint:'Тооцооллоор гарсан үлдэгдэл буруу бол энд зөв тоог бичнэ. Дараа нь хичээл тэмдэглэх бүрд энэ тооноос хасагдана.', plOpen:'Сарын хуваарь', plTitle:'Хичээлийн сарын хуваарь', plHint:'Өдөр дээр дарж сонгоод, доор нь хичээл нэмэх, цагийг нь өөрчлөх, хасах боломжтой.', plPlanned:'Төлөвлөсөн', plOf:'багцаас', plNoPack:'энэ сард багц бүртгэгдээгүй', plAdd:'Энэ өдөр хичээл нэмэх', plDel:'Хичээлийг хасах', plTime:'Цаг', plNone:'Энэ өдөр хичээлгүй.', plHas:'Хичээлтэй', plPick:'Календараас өдөр сонгоно уу.', plFillT:'Давтагдах өдрүүдээр бөглөх', plFillHint:'Долоо хоногийн өдрүүд, цагаа сонгоод товчийг дарахад энэ сарын үлдсэн хоосон өдрүүдэд хичээл нэмэгдэнэ. Гараар тавьсан хичээл хөндөгдөхгүй.', plFill:'Энэ сарыг бөглөх', plFilled:'хичээл нэмэгдлээ.', plFillNone:'Нэмэх өдөр олдсонгүй. Долоо хоногийн өдрүүдээ сонгоно уу.', plClear:'Энэ сарын хуваарийг арилгах', plClear2:'Баталгаажуулах: арилгах', plCleared:'Энэ сарын үлдсэн хичээлүүд арилгагдлаа.', plPrev:'Өмнөх сар', plNext:'Дараа сар', plLeave:'Гишүүн энэ өдөр чөлөө авсан.', plSummary:'Энэ сард төлөвлөсөн хичээл', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
+ ver:'Хувилбар', menu:'Цэс', menuT:'Тохиргоо', menuClose:'Цэсийг хаах', langNow:'Хэл: Монгол', langTo:'English болгох', mAcct:'Бүртгэл', mApp:'App', mNotif:'Сануулга', mLock:'Түгжээ', tkDate:'Хийх өдөр', tkTime:'Цаг', tkWhen:'Хийх өдөр, цаг (заавал биш)', tkList:'Товлосон даалгавар', lgK:'Даалгавар', tkClear:'Өдрийг арилгах', lfT:'Үлдсэн хичээлийг гараар засах', lfLabel:'Энэ сард үлдсэн хичээл', lfSave:'Хадгалах', lfSaved:'Үлдэгдэл шинэчлэгдлээ.', lfNote:'Гараар зассан', lfReset:'Засварыг арилгах', lfResetOk:'Гар засвар арилгагдлаа.', lfBad:'0-ээс 60 хүртэлх тоо оруулна уу.', lfHint:'Тооцооллоор гарсан үлдэгдэл буруу бол энд зөв тоог бичнэ. Дараа нь хичээл тэмдэглэх бүрд энэ тооноос хасагдана.', plOpen:'Сарын хуваарь', plTitle:'Хичээлийн сарын хуваарь', plHint:'Өдөр дээр дарж сонгоод, доор нь хичээл нэмэх, цагийг нь өөрчлөх, хасах боломжтой.', plPlanned:'Төлөвлөсөн', plOf:'багцаас', plNoPack:'энэ сард багц бүртгэгдээгүй', plAdd:'Энэ өдөр хичээл нэмэх', plDel:'Хичээлийг хасах', plTime:'Цаг', plNone:'Энэ өдөр хичээлгүй.', plHas:'Хичээлтэй', plPick:'Календараас өдөр сонгоно уу.', plFillT:'Давтагдах өдрүүдээр бөглөх', plFillHint:'Долоо хоногийн өдрүүд, цагаа сонгоод товчийг дарахад энэ сарын үлдсэн хоосон өдрүүдэд хичээл нэмэгдэнэ. Гараар тавьсан хичээл хөндөгдөхгүй.', plFill:'Энэ сарыг бөглөх', plFilled:'хичээл нэмэгдлээ.', plFillNone:'Нэмэх өдөр олдсонгүй. Долоо хоногийн өдрүүдээ сонгоно уу.', plClear:'Энэ сарын хуваарийг арилгах', plClear2:'Баталгаажуулах: арилгах', plCleared:'Энэ сарын үлдсэн хичээлүүд арилгагдлаа.', plPrev:'Өмнөх сар', plNext:'Дараа сар', plLeave:'Гишүүн энэ өдөр чөлөө авсан.', plSummary:'Энэ сард төлөвлөсөн хичээл', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -155,7 +155,7 @@ Object.assign(T.en,{
  slogan:'One step forward, every day',
  chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
  nOn:'Turn on reminders', nOff:'Turn off reminders', nOk:'Reminders are on. A test notification was sent.', nOkNoTest:'Reminders are on. The test notification was not sent; try again later.', nOffOk:'Reminders are off.', nDenied:'Notifications are blocked. Allow notifications for Kunaba in your phone settings.', nNoSupport:'This browser does not support notifications. On iPhone, first add Kunaba to the Home Screen and open it from there.', nNotReady:'The reminder server is not ready yet. Tell your coach.', nHint:'Water, meal and session reminders arrive on this phone. None between 22:00 and 08:00.', mealTimes:'Meal times (the reminder arrives 30 minutes before)', mealTime:'Meal time',
- ver:'Version', tkDate:'Day', tkTime:'Time', tkWhen:'Day and time (optional)', tkList:'Scheduled tasks', lgK:'Task', tkClear:'Clear the day', lfT:'Correct remaining sessions by hand', lfLabel:'Sessions left this month', lfSave:'Save', lfSaved:'Remaining sessions updated.', lfNote:'Corrected by hand', lfReset:'Remove the correction', lfResetOk:'Hand correction removed.', lfBad:'Enter a number from 0 to 60.', lfHint:'If the calculated number is wrong, write the right one here. Each session you log afterwards is subtracted from it.', plOpen:'Monthly schedule', plTitle:'Monthly session schedule', plHint:'Tap a day to select it, then add a session, change its time or remove it below.', plPlanned:'Planned', plOf:'of package', plNoPack:'no package registered for this month', plAdd:'Add a session on this day', plDel:'Remove the session', plTime:'Time', plNone:'No session on this day.', plHas:'Session', plPick:'Pick a day on the calendar.', plFillT:'Fill with repeating days', plFillHint:'Pick weekdays and a time, then press the button: sessions are added to the remaining empty days of this month. Sessions you set by hand are not touched.', plFill:'Fill this month', plFilled:'sessions added.', plFillNone:'No days to add. Pick the weekdays first.', plClear:"Clear this month's schedule", plClear2:'Confirm: clear', plCleared:"This month's remaining sessions were cleared.", plPrev:'Previous month', plNext:'Next month', plLeave:'The member is on leave this day.', plSummary:'Sessions planned this month', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
+ ver:'Version', menu:'Menu', menuT:'Settings', menuClose:'Close the menu', langNow:'Language: English', langTo:'Монгол болгох', mAcct:'Account', mApp:'App', mNotif:'Reminders', mLock:'Lock', tkDate:'Day', tkTime:'Time', tkWhen:'Day and time (optional)', tkList:'Scheduled tasks', lgK:'Task', tkClear:'Clear the day', lfT:'Correct remaining sessions by hand', lfLabel:'Sessions left this month', lfSave:'Save', lfSaved:'Remaining sessions updated.', lfNote:'Corrected by hand', lfReset:'Remove the correction', lfResetOk:'Hand correction removed.', lfBad:'Enter a number from 0 to 60.', lfHint:'If the calculated number is wrong, write the right one here. Each session you log afterwards is subtracted from it.', plOpen:'Monthly schedule', plTitle:'Monthly session schedule', plHint:'Tap a day to select it, then add a session, change its time or remove it below.', plPlanned:'Planned', plOf:'of package', plNoPack:'no package registered for this month', plAdd:'Add a session on this day', plDel:'Remove the session', plTime:'Time', plNone:'No session on this day.', plHas:'Session', plPick:'Pick a day on the calendar.', plFillT:'Fill with repeating days', plFillHint:'Pick weekdays and a time, then press the button: sessions are added to the remaining empty days of this month. Sessions you set by hand are not touched.', plFill:'Fill this month', plFilled:'sessions added.', plFillNone:'No days to add. Pick the weekdays first.', plClear:"Clear this month's schedule", plClear2:'Confirm: clear', plCleared:"This month's remaining sessions were cleared.", plPrev:'Previous month', plNext:'Next month', plLeave:'The member is on leave this day.', plSummary:'Sessions planned this month', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -476,13 +476,12 @@ function taskRow(c,k){
 function homeView(){
  var c=me, ts=tasks(c), doneN=ts.filter(function(k){return isDone(c,k);}).length, pct=pctOf(c);
  var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
- var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
-  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn'+(pushOn?'':' gold')+'" data-act="'+(pushOn?'nOff':'nOn')+'">'+(pushOn?t('nOff'):t('nOn'))+'</button>'+(pushOn?'<button class="btn" data-act="nTest">'+t('nTest')+'</button>':'')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small">'+t('nHint')+'</div><div class="muted small num">'+t('ver')+' '+VERSION+'</div>';
- return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
+ var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':'';
+ return '<div class="scroll"><div class="row" style="align-items:flex-start"><h1 class="grow">'+greet()+', '+esc(nameOf(c))+'</h1>'+menuBtn()+'</div>'+settings+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+hmOf(nx)+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+(c.pr.streak>0?' · <span class="num">'+c.pr.streak+'</span> '+t('streak1'):'')+'</div></div></div>'+
   '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
-  (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+dailyCard(c)+mealCard(c)+settings+'</div>'+tabs();
+  (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+dailyCard(c)+mealCard(c)+'</div>'+tabs();
 }
 function workoutView(){
  var c=me, k=taskById(c,taskId);if(!k||k.type!=='w'||isLed(k)){view='home';return homeView();}
@@ -580,6 +579,21 @@ async function pollChat(){if(!chatOpen()||pending)return;var c=role==='member'?m
  var ms=await fetchMsgs(c);if(!chatOpen()||(role==='member'?me:cur)!==c)return;
  if(ms.length!==n||(ms.length&&ms[ms.length-1].id!==last)){c.msgs=ms;render(true);try{await markRead(c);}catch(e){}}}
 
+/* ---------- side menu ---------- */
+var menuOpen=false;
+function menuBtn(){return '<button class="btn" data-act="menu" aria-label="'+t('menu')+'" aria-haspopup="dialog" aria-expanded="'+menuOpen+'" style="width:48px;padding:0;font-size:22px;line-height:1">☰</button>';}
+function drawer(){
+ if(!menuOpen||phase!=='app')return '';
+ var item=function(act,label,gold){return '<button class="dr-item'+(gold?' gold':'')+'" data-act="'+act+'">'+label+'</button>';};
+ var sec=function(h){return '<div class="dr-h">'+h+'</div>';};
+ var who=role==='member'&&me?esc(nameOf(me)):(user&&user.email?esc(user.email):'');
+ var body=sec(t('mApp'))+'<div class="dr-note">'+t('langNow')+'</div>'+item('lang',t('langTo'))+item('refresh',t('refresh'));
+ if(role==='member')body+=sec(t('mNotif'))+(pushOn?item('nTest',t('nTest'))+item('nOff',t('nOff')):item('nOn',t('nOn'),true))+'<div class="dr-note">'+t('nHint')+'</div>'+
+  sec(t('mLock'))+(pinRec()?item('pinOff',t('pinOff')):item('pinSet',t('pinSet')))+'<div class="dr-note">'+t('pinNote')+'</div>';
+ body+=sec(t('mAcct'))+item('logout',t('logout'));
+ return '<button class="dr-bg" data-act="menuClose" aria-label="'+t('menuClose')+'"></button><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+t('menuT')+'"><div class="row"><div class="grow"><b style="font-size:18px">'+t('menuT')+'</b><div class="muted small">'+who+'</div></div><button class="btn" data-act="menuClose" aria-label="'+t('menuClose')+'" style="width:48px;padding:0;font-size:20px">✕</button></div>'+body+'<div style="flex:1"></div><div class="muted small num">Kunaba · '+t('ver')+' '+VERSION+'</div></aside>';
+}
+
 /* ---------- coach: monthly schedule ---------- */
 var planYm=0, planDay=null, confirmClear=false;
 function planView(){
@@ -655,11 +669,11 @@ function coachList(){
   field('am-email',t('email'),'<input id="am-email" type="email" inputmode="email" autocomplete="off">')+
   field('am-pack',t('cPack'),'<select id="am-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
   errLine(addErr)+'<button class="btn primary" type="submit">'+t('cSend')+'</button></form>':'';
- return '<div class="scroll"><div><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+
+ return '<div class="scroll"><div class="row" style="align-items:flex-start"><div class="grow"><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+menuBtn()+'</div>'+
   '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
   (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>')+
   (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+scheduleCard()+incomeCard()+contestCard()+
-  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small num">'+t('ver')+' '+VERSION+'</div></div>';
+  '</div>';
 }
 function leftFixCard(c){
  if(!c.m.user_id||!curMonth(c))return '';var adj=c.prog.adjust[nowYm()]||0;
@@ -743,7 +757,7 @@ function render(keepScroll){
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
  else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachPage==='plan'&&cur?planView():coachList();
  else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():homeView();
- app.innerHTML=h;
+ app.innerHTML=h+drawer();
  sc=app.querySelector('.scroll');if(sc)sc.scrollTop=sc.getAttribute('data-chat')?sc.scrollHeight:top;
  if(typing){var ci=document.getElementById('ch-in');if(ci){ci.focus();try{ci.setSelectionRange(ci.value.length,ci.value.length);}catch(e){}}}
 }
@@ -752,12 +766,15 @@ function render(keepScroll){
 function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);}
 async function click(b){
  var act=b.getAttribute('data-act'), c=cur, k, i, j;
+ if(act==='menu'){menuOpen=true;render(true);var fb=app.querySelector('.drawer button');if(fb)fb.focus();return;}
+ if(act==='menuClose'){menuOpen=false;render(true);return;}
+ if(menuOpen&&b.closest('.drawer'))menuOpen=false;
  if(act==='lang'){lang=lang==='mn'?'en':'mn';try{localStorage.setItem('kunaba-lang',lang);}catch(e){}render(true);}
  else if(act==='forgot'){forgot=!forgot;render(true);}
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
- else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}menuOpen=false;user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='nOn'){await pushEnable();}
  else if(act==='nOff'){await pushDisable();}
