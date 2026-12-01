@@ -136,8 +136,15 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('msDel');assert.equal(db.t.programs[0].data.measures.length,2);await act('msDel');assert.equal(db.t.programs[0].data.measures.length,1,'delete needs two taps');
  await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');
  await setv('ms-weight','78');await setv('ms-waist','90');await setv('ms-arm','35.5');await submit('addMeasure');assert.equal(db.t.programs[0].data.measures.length,2);
- await act('mBackTo');await act('builder');await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');
- {const mt=doc.querySelector('[data-mt="1"]');await chg(mt,'13:00');const m0=doc.querySelector('[data-mt="0"]');await chg(m0,'08:30');assert.deepEqual(db.t.programs[0].data.meal.times,['08:30','13:00'],'meal times saved sorted');assert(db.t.programs[0].data.meal.text.includes('өндөг'),'meal text kept');}
+ await act('mBackTo');await act('meal');assert(text().includes('хоол оруулаагүй'));
+ await act('mlAdd');await act('mlAdd');assert.equal(db.t.programs[0].data.meal.plan.length,2);
+ {const q=(m,i,f)=>doc.querySelector('[data-ml="'+m+'"][data-it="'+i+'"][data-f="'+f+'"]');
+  await chg(q(0,0,'n'),'Цагаан будаа');await chg(q(0,0,'q'),'150');await chg(q(0,0,'u'),'g');await chg(q(0,0,'s'),'dry');
+  await click('[data-act="itAdd"][data-m="0"]');await chg(q(0,1,'n'),'<i>Тахианы цээж</i>');await chg(q(0,1,'q'),'120.5');await chg(q(0,1,'s'),'cooked');
+  await chg(doc.getElementById('ml-t-0'),'13:00');await chg(doc.getElementById('ml-t-1'),'08:30');await chg(q(1,0,'n'),'Өндөг');await chg(q(1,0,'q'),'3');await chg(q(1,0,'u'),'pc');
+  const M=db.t.programs[0].data.meal;assert.deepEqual(M.times,['08:30','13:00'],'reminder times follow the meals');assert.equal(M.plan[0].items[1].q,120.5);assert.equal(M.plan[0].items[0].s,'dry');assert.equal(M.plan[1].items[0].u,'pc');
+  await click('[data-act="itAdd"][data-m="1"]');await click('[data-act="itDel"][data-m="1"][data-i="1"]');assert.equal(db.t.programs[0].data.meal.plan[1].items.length,1);}
+ await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');
  assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // contest: announce from the coach list
  await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('Ирэх 7 хоногийн хичээл'),'schedule card');{const L=db.t.leaves[0].session_day;const inWeek=(new Date(L+'T23:59:59')-Date.now())<7*864e5;assert(!inWeek||doc.querySelector('.pill.blue'),'leave marked in coach schedule');}assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
@@ -154,12 +161,16 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await login('saruul@mail.mn','secret1');
  assert(text().includes('0 / 3'),'member tasks reset');
  await act('nOn');assert(toast().includes('дэмжихгүй'),'no push support message in this test browser');assert(doc.querySelector('.tabs .pill'),'member sees unread badge');
- assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,5);
+ assert(text().includes('12-р сарын уралдаан'),'contest banner on home');assert.equal($$('.tabs button').length,5);assert(!$('.tabs [data-v="board"]'),'board is opened from the home banner');
  await click('[data-act="go"][data-v="board"]');assert(text().includes('Саруул · та'),'own row named');assert(text().includes('186'),'board points');await click('[data-act="go"][data-v="home"]');
- assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Өглөө: өндөг'));assert(text().includes('<b>Орой</b>'),'meal text shown as plain text, not HTML');
+ assert(text().includes('Бүсэлхий −6 см'),'member sees body changes');assert(text().includes('Дараагийн хоол'),'next meal on home');assert(!$('[data-act="daily"][data-k="meal"]'),'meal tick moved to the meals tab');
+ await click('[data-act="go"][data-v="meals"]');assert(text().includes('Өглөө: өндөг'));assert(text().includes('Хоол 1'));assert(text().includes('Цагаан будаа'));assert(text().includes('150 г'));assert(text().includes('хуурай жин'));assert(text().includes('120.5 г'));assert(text().includes('3 ш'));assert(text().includes('<i>Тахианы цээж</i>'),'food name shown as plain text');assert(text().includes('<b>Орой</b>'),'advice shown as plain text');
+ {const before=db.t.progress[0].data.points;await click('[data-act="ate"][data-i="0"]');assert.equal(db.t.progress[0].data.points,before,'no points until all meals are eaten');assert(text().includes('1 / 2'));
+  await click('[data-act="ate"][data-i="1"]');assert.equal(db.t.progress[0].data.points,before+10,'all meals eaten: +10 once');await click('[data-act="ate"][data-i="1"]');await click('[data-act="ate"][data-i="1"]');assert.equal(db.t.progress[0].data.points,before+10,'not awarded twice');}
+ await click('[data-act="go"][data-v="home"]');assert(text().includes('бүх хоолоо идсэн'));
  {const before=db.t.progress[0].data.points;await click('[data-act="daily"][data-k="water"]');assert.equal(db.t.progress[0].data.points,before+10);
-  assert(doc.querySelector('[data-act="daily"][data-k="water"]').disabled,'water once a day');await click('[data-act="daily"][data-k="meal"]');assert.equal(db.t.progress[0].data.points,before+20);db.t.progress[0].data.points=before;}
- await act('refresh');const pts=db.t.progress[0].data.points;assert.equal(pts,136,'full week closed by the coach still earns the bonus');assert.equal(db.t.progress[0].data.streak,1,'streak counted');assert(text().includes('дараалан'),'streak shown');
+  assert(doc.querySelector('[data-act="daily"][data-k="water"]').disabled,'water once a day');db.t.progress[0].data.points=before;}
+ await act('refresh');const pts=db.t.progress[0].data.points;assert.equal(pts,146,'full week bonus (136) plus all meals eaten today (10)');assert.equal(db.t.progress[0].data.streak,1,'streak counted');assert(text().includes('дараалан'),'streak shown');
  // reopen app keeps the session
  await open();assert(text().includes('Саруул'),'session restored');
  // second signup with same email is refused
@@ -173,7 +184,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('mDel');assert.equal(db.t.members.length,2);await act('mDel');assert.equal(db.t.members.length,1);
  // ending the contest hides the board from members
  await act('cBack').catch(()=>{});await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
- await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,4,'no contest tab');assert(!text().includes('уралдаан'));
+ await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
  await act('logout');await login('coach@x.mn','coachpass');
  // english
  await act('lang');assert(text().includes('My members'));
