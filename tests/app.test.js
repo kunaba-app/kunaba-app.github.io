@@ -59,6 +59,15 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   assert.deepEqual(db.t.programs[0].data.schedule.acts[k],[{k:'abs',tm:'06:30'},{k:'cardio',tm:'07:45',ct:'stairs',after:true,min:20}],'after-session cardio takes the session time');assert(text().includes('Кардио · Шат · бэлтгэлийн дараа шууд · 20 мин'),'shown as right after the session');
   await click('[data-act="paDel"][data-i="1"]');assert.equal(db.t.programs[0].data.schedule.acts[k].length,1);
   await act('pLeave');assert.equal(db.t.leaves.length,1,'coach marks a leave by hand');assert.equal(db.t.leaves[0].session_day,k);assert(text().includes('Чөлөөг цуцлах'));await act('pLeave');assert.equal(db.t.leaves.length,0,'coach cancels it');
+  // several days at once
+  {const S0=()=>db.t.programs[0].data.schedule, n0=Object.keys(S0().dates).length, free2=$$('[data-act="pDay"]').filter(b=>!S0().dates[b.getAttribute('data-d')]&&!S0().acts[b.getAttribute('data-d')]).slice(-2).map(b=>b.getAttribute('data-d'));assert.equal(free2.length,2);
+   await act('pMulti');await click('[data-act="muClear"]');await act('pAdd');assert(toast().includes('сонгоогүй'),'nothing selected');
+   for(const d of free2)await click('[data-act="pDay"][data-d="'+d+'"]');assert(text().includes('2 өдөр сонгосон'));
+   await setv('p-time','09:30');await act('pAdd');assert.equal(S0().dates[free2[0]],'09:30');assert.equal(S0().dates[free2[1]],'09:30','coach session set on both days');assert(toast().includes('2 өдөрт'));
+   doc.getElementById('p-kind').value='cardio';doc.getElementById('p-ct').value='';doc.getElementById('p-min').value='15';await act('pAfter');await act('pAdd');assert.deepEqual(S0().acts[free2[1]],[{k:'cardio',tm:'09:30',after:true,min:15}],'after-session cardio on every selected day');await act('pAfter');
+   await click('[data-act="pDay"][data-d="'+free2[0]+'"]');assert(text().includes('1 өдөр сонгосон'),'tap again unselects');await click('[data-act="pDay"][data-d="'+free2[0]+'"]');
+   await act('pDel');assert.equal(Object.keys(S0().dates).length,n0,'coach sessions removed from the selected days');
+   await act('pMulti');for(const d of free2){await click('[data-act="pDay"][data-d="'+d+'"]');await click('[data-act="paDel"][data-i="0"]');}assert(!S0().acts[free2[0]]&&!S0().acts[free2[1]]);doc.getElementById('p-min').value='';await click('[data-act="pDay"][data-d="'+k+'"]');}
   await act('pDel');assert(!db.t.programs[0].data.schedule.dates[k],'manual day removed');assert.equal(Object.keys(db.t.programs[0].data.schedule.dates).length,n);}
  await act('pPrev');await act('mBackTo');await act('builder');
  assert.deepEqual(db.t.programs[0].data.schedule.days,[1,3,5]);
