@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=10;
+var VERSION=11;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -130,7 +130,7 @@ Object.assign(T.mn,{
  slogan:'Өдөр бүр нэг алхам урагш',
  chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
  nOn:'Сануулга асаах', nOff:'Сануулга унтраах', nOk:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээлээ.', nOkNoTest:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээгдсэнгүй, дараа дахин оролдоно уу.', nOffOk:'Сануулга унтарлаа.', nDenied:'Мэдэгдэл хаалттай байна. Утасны тохиргооноос Kunaba-д мэдэгдэл зөвшөөрнө үү.', nNoSupport:'Энэ хөтөч мэдэгдэл дэмжихгүй байна. iPhone дээр эхлээд Kunaba-г нүүр дэлгэцэд нэмээд, тэндээс нээнэ үү.', nNotReady:'Сануулгын сервер бэлэн болоогүй байна. Багшдаа мэдэгдэнэ үү.', nHint:'Ус, хоол, хичээлийн сануулга энэ утсанд ирнэ. Шөнө 22:00-оос өглөө 08:00 хүртэл ирэхгүй.', mealTimes:'Хоолны цагууд (сануулга 30 минутын өмнө очно)', mealTime:'Хоолны цаг',
- ver:'Хувилбар',
+ ver:'Хувилбар', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -155,7 +155,7 @@ Object.assign(T.en,{
  slogan:'One step forward, every day',
  chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
  nOn:'Turn on reminders', nOff:'Turn off reminders', nOk:'Reminders are on. A test notification was sent.', nOkNoTest:'Reminders are on. The test notification was not sent; try again later.', nOffOk:'Reminders are off.', nDenied:'Notifications are blocked. Allow notifications for Kunaba in your phone settings.', nNoSupport:'This browser does not support notifications. On iPhone, first add Kunaba to the Home Screen and open it from there.', nNotReady:'The reminder server is not ready yet. Tell your coach.', nHint:'Water, meal and session reminders arrive on this phone. None between 22:00 and 08:00.', mealTimes:'Meal times (the reminder arrives 30 minutes before)', mealTime:'Meal time',
- ver:'Version',
+ ver:'Version', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -461,7 +461,7 @@ function homeView(){
  var c=me, ts=tasks(c), doneN=ts.filter(function(k){return isDone(c,k);}).length, pct=pctOf(c);
  var up=upcoming(c).filter(function(d){return c.leaves.indexOf(ymd(d))<0;}), nx=up[0], left=leftOf(c), pts=points(c);
  var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
-  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn'+(pushOn?'':' gold')+'" data-act="'+(pushOn?'nOff':'nOn')+'">'+(pushOn?t('nOff'):t('nOn'))+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small">'+t('nHint')+'</div><div class="muted small num">'+t('ver')+' '+VERSION+'</div>';
+  '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn'+(pushOn?'':' gold')+'" data-act="'+(pushOn?'nOff':'nOn')+'">'+(pushOn?t('nOff'):t('nOn'))+'</button>'+(pushOn?'<button class="btn" data-act="nTest">'+t('nTest')+'</button>':'')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small">'+t('nHint')+'</div><div class="muted small num">'+t('ver')+' '+VERSION+'</div>';
  return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
   '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+(c.pr.streak>0?' · <span class="num">'+c.pr.streak+'</span> '+t('streak1'):'')+'</div></div></div>'+
@@ -712,6 +712,7 @@ async function click(b){
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='nOn'){await pushEnable();}
  else if(act==='nOff'){await pushDisable();}
+ else if(act==='nTest'){var tr=null;try{tr=await sb.functions.invoke('reminders',{body:{test:true}});}catch(e){}toast(tr&&!tr.error&&tr.data&&tr.data.sent>0?t('nTestOk'):t('nTestNo'));}
  else if(act==='pinSet'){pinStage='new';entry='';render(true);}
  else if(act==='pinCancel'){pinStage=null;entry='';render(true);}
  else if(act==='pinOff'){try{localStorage.removeItem('kunaba-pin');}catch(e){}toast(t('pinRemoved'));render(true);}

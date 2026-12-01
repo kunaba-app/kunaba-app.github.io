@@ -62,7 +62,7 @@ async function send(admin: DB, sub: Sub, payload: { title: string; body: string;
     await webpush.sendNotification(
       { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
       JSON.stringify(payload),
-      { TTL: 1800 },
+      { TTL: 3600, urgency: "high" }, // deliver promptly; keep trying for an hour if the phone is offline
     );
     return true;
   } catch (e) {
