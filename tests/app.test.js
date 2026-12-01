@@ -52,6 +52,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   const free=$$('[data-act="pDay"]').find(b=>!S.dates[b.getAttribute('data-d')]);await click(free);await setv('p-time','07:15');await act('pAdd');
   const k=free.getAttribute('data-d');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:15','manual day with its own time');
   await chg(doc.getElementById('p-time'),'07:45');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:45','time changed');
+  await act('pLeave');assert.equal(db.t.leaves.length,1,'coach marks a leave by hand');assert.equal(db.t.leaves[0].session_day,k);assert(text().includes('Чөлөөг цуцлах'));await act('pLeave');assert.equal(db.t.leaves.length,0,'coach cancels it');
   await act('pDel');assert(!db.t.programs[0].data.schedule.dates[k],'manual day removed');assert.equal(Object.keys(db.t.programs[0].data.schedule.dates).length,n);}
  await act('pPrev');await act('mBackTo');await act('builder');
  assert.deepEqual(db.t.programs[0].data.schedule.days,[1,3,5]);
@@ -67,8 +68,15 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('tAddW');await act('toggleHide');await act('tDone');
  let P=db.t.programs[0].data;assert.equal(P.tasks.length,3);assert.equal(P.tasks[0].ex[0].sets,2);assert.equal(P.tasks[0].note,'Гүн суу');assert.equal(P.tasks[2].hide,true);assert(P.rev>0);
  // months
- await act('mBackTo');await submit('addMonth');assert.equal(db.t.member_months.length,2);await act('togglePaid');assert.equal(db.t.member_months[0].paid,true);
- await act('delMonth');assert.equal(db.t.member_months.length,1);
+ await act('mBackTo');
+ // package months: add the previous month as paid, use it, then remove it again
+ {const nowYm=new Date().getFullYear()*12+new Date().getMonth();assert(text().includes('Одоо ашиглаж буй багц'));
+  doc.getElementById('mo-ym').value=String(nowYm-1);doc.getElementById('mo-pack').value='20';await submit('addMonth');assert.equal(db.t.member_months.length,2);
+  const prev=db.t.member_months.find(x=>x.ym===nowYm-1);assert(prev&&prev.pack===20&&prev.paid===true,'previous month added as paid');
+  await click('[data-act="togglePaid"][data-ym="'+nowYm+'"]');assert.equal(db.t.member_months.find(x=>x.ym===nowYm).paid,true);await click('[data-act="togglePaid"][data-ym="'+nowYm+'"]');
+  await click('[data-act="pkUse"][data-ym="'+(nowYm-1)+'"]');assert.equal(db.t.programs[0].data.activeYm,nowYm-1,'coach marks the earlier package as in use');assert($$('[data-act="pkUse"]').length===1&&!$('[data-act="pkUse"][data-ym="'+(nowYm-1)+'"]'),'the earlier month is now marked as in use');
+  await click('[data-act="pkDel"][data-ym="'+(nowYm-1)+'"]');assert.equal(db.t.member_months.length,2,'remove needs two taps');await click('[data-act="pkDel"][data-ym="'+(nowYm-1)+'"]');
+  assert.equal(db.t.member_months.length,1);assert.equal(db.t.programs[0].data.activeYm,0,'falls back to the calendar month');}
  await act('cBack');await act('logout');assert($('#li-email'));
  // signup with wrong code -> claim screen
  await act('signup');await setv('su-email','saruul@mail.mn');await setv('su-phone','9911 2233');await setv('su-code','K00000');await submit('signup');
@@ -125,7 +133,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
  assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));
  {await setv('lf-n','7');await submit('leftFix');assert(text().includes('7 үлдсэн'),'left corrected by hand');assert(text().includes('Гараар зассан'));const adj=Object.values(db.t.programs[0].data.adjust)[0];assert(adj<0,'stored as a difference: '+adj);
-  await setv('lf-n','99');await submit('leftFix');assert(toast().includes('60'),'out of range refused');await act('lfReset');assert.equal(Object.keys(db.t.programs[0].data.adjust).length,0);}{const now=new Date(),pre=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);const lm=db.t.leaves.filter(l=>l.session_day.slice(0,7)===pre).length;assert(text().includes((11-lm)+' үлдсэн'),'left count');}
+  await setv('lf-n','99');await submit('leftFix');assert(toast().includes('60'),'out of range refused');await act('lfReset');assert.equal(Object.keys(db.t.programs[0].data.adjust).length,0);}assert(text().includes('11 үлдсэн'),'12 minus 1 attended; leave does not use up a session');
  // body measurements + meal advice
  await act('measure');await submit('addMeasure');assert(toast().includes('нэг хэмжээ'),'empty measurement refused');
  await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');
