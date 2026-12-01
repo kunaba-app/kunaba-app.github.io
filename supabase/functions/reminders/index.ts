@@ -100,8 +100,14 @@ async function runSchedule(admin: DB) {
     const items: { key: string; body: string }[] = [];
     const water: { key: string; body: string }[] = [];
     if (!g.daily?.[now.day]?.water) {
+      // A different caring line for each of the three water reminders.
+      const waterText: Record<number, string> = {
+        10: ", усаа уугаарай. Өдрөө сэргэг эхлүүлээрэй.",
+        13: ", усаа уухаа мартаагүй биз дээ?",
+        16: ", усаа уугаарай. Бие тань танд баярлана.",
+      };
       for (const h of [10, 13, 16]) {
-        if (due(h * 60)) water.push({ key: "water-" + h, body: name + ", ус уух цаг боллоо. Нэг аяга ус уугаарай." });
+        if (due(h * 60)) water.push({ key: "water-" + h, body: name + waterText[h] });
       }
     }
     // Meals the coach set a time for: a caring nudge 30 minutes before, unless the member already ticked that meal.
