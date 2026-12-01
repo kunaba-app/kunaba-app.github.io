@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=39;
+var VERSION=40;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -111,7 +111,7 @@ en:{
  months:['January','February','March','April','May','June','July','August','September','October','November','December']
 }};
 Object.assign(T.mn,{
- bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц татах', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
+ bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц бэлдэх', bkSave:'Файл хадгалах', bkReady:'Нөөц бэлэн боллоо. Одоо “Файл хадгалах” дээр дарж төхөөрөмждөө хадгална уу.', bkFail:'Нөөц бэлдэж чадсангүй', bkSaveFail:'Файл хадгалж чадсангүй. Өөр хөтөч эсвэл компьютер дээр оролдоно уу.', bkCount:'гишүүн', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
  cfTitle:'Имэйлээ шалгана уу', cfNote:'хаяг руу баталгаажуулах холбоос илгээлээ. Имэйлээ нээгээд холбоос дээр дарсны дараа энд нууц үгээрээ нэвтэрнэ. Inbox-д байхгүй бол Spam хавтсыг шалгана уу.', cfOld:'Хэрэв та өмнө нь бүртгүүлсэн бол имэйл очихгүй. Шууд нэвтэрч орно уу.', cfResend:'Дахин илгээх', cfResent:'Дахин илгээлээ.', lNotConf:'Имэйлээ баталгаажуулаагүй байна. Имэйл рүү очсон холбоос дээр дарна уу.',
  fgNote:'Бүртгэлтэй имэйлээ бичээд илгээнэ үү. Нууц үг шинэчлэх холбоос имэйлээр очно.', fgBtn:'Холбоос илгээх', fgSent:'Хэрэв энэ имэйл бүртгэлтэй бол холбоос илгээлээ. Имэйлээ шалгана уу (Spam хавтсыг ч мөн). Холбоос 1 цаг хүчинтэй.', fgWait:'Түр хүлээгээд дахин оролдоно уу.', npTitle:'Шинэ нууц үг', npNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү.', npBtn:'Хадгалах', npOk:'Нууц үг шинэчлэгдлээ.', npBad:'Холбоос хүчингүй болсон байна. “Нууц үгээ мартсан уу?” дээр дарж дахин илгээнэ үү.', npCancel:'Болих',
  lForgot:'Нууц үгээ мартсан уу?', lPass:'Нууц үг', lBtn:'Нэвтрэх', lErr:'Имэйл эсвэл нууц үг буруу байна.', lTitle:'Имэйл, нууц үгээрээ нэвтэрнэ үү',
@@ -140,7 +140,7 @@ Object.assign(T.mn,{
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
- bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Download backup', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
+ bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Prepare backup', bkSave:'Save the file', bkReady:'The backup is ready. Now tap “Save the file” to keep it on your device.', bkFail:'Could not prepare the backup', bkSaveFail:'Could not save the file. Try another browser or a computer.', bkCount:'members', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
  cfTitle:'Check your email', cfNote:'— a confirmation link was sent to this address. Open the email and tap the link, then log in here with your password. If it is not in your inbox, check Spam.', cfOld:'If you signed up before, no email is sent. Just log in.', cfResend:'Send again', cfResent:'Sent again.', lNotConf:'Your email is not confirmed yet. Tap the link in the email we sent.',
  fgNote:'Enter your registered email. A link to set a new password will be sent to it.', fgBtn:'Send the link', fgSent:'If this email is registered, a link was sent. Check your inbox (and Spam). The link works for 1 hour.', fgWait:'Please wait a moment and try again.', npTitle:'New password', npNote:'Type your new password twice.', npBtn:'Save', npOk:'Password updated.', npBad:'This link is no longer valid. Tap “Forgot your password?” to send a new one.', npCancel:'Cancel',
  lForgot:'Forgot your password?', lPass:'Password', lBtn:'Log in', lErr:'Wrong email or password.', lTitle:'Log in with your email and password',
@@ -786,19 +786,28 @@ function calView(){
 var BK_TABLES=[['members','created_at'],['member_months','member_id'],['programs','member_id'],['progress','member_id'],['sessions','created_at'],['leaves','session_day'],['messages','created_at'],['coach_library','coach_id']];
 function bkLast(){try{var v=localStorage.getItem('kunaba-backup-at');return v&&!isNaN(Date.parse(v))?new Date(v):null;}catch(e){return null;}}
 async function bkAll(tn,col){var out=[], from=0, part;do{part=await q(sb.from(tn).select('*').order(col,{ascending:true}).range(from,from+999))||[];out=out.concat(part);from+=1000;}while(part.length===1000&&from<200000);return out;}
+// Two taps on purpose: phones only allow saving or sharing a file right after a tap, not after the data has been fetched.
+var bkData=null;
 async function backupDownload(){
- toast(t('bkWork'));var data={app:'Kunaba',kind:'backup',version:VERSION,made_at:new Date().toISOString(),coach_email:user&&user.email||'',tables:{}};
- for(var i=0;i<BK_TABLES.length;i++)data.tables[BK_TABLES[i][0]]=await bkAll(BK_TABLES[i][0],BK_TABLES[i][1]);
- var name='kunaba-backup-'+today()+'.json', text=JSON.stringify(data,null,1), done=false;
+ toast(t('bkWork'));var data={app:'Kunaba',kind:'backup',version:VERSION,made_at:new Date().toISOString(),coach_email:user&&user.email||'',tables:{}}, at='';
+ try{for(var i=0;i<BK_TABLES.length;i++){at=BK_TABLES[i][0];data.tables[at]=await bkAll(at,BK_TABLES[i][1]);}}
+ catch(e){if(window.console)console.error(e);toast(t('bkFail')+' ('+at+'): '+String(e&&e.message||e).slice(0,80));return;}
+ bkData={name:'kunaba-backup-'+today()+'.json',text:JSON.stringify(data,null,1),n:data.tables.members.length};
+ render(true);toast(t('bkReady'));
+}
+async function backupSave(){
+ if(!bkData)return;var done=false, name=bkData.name, text=bkData.text;
  try{var f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){await navigator.share({files:[f],title:name});done=true;}}catch(e){if(e&&e.name==='AbortError')return;}
- if(!done){var url=URL.createObjectURL(new Blob([text],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);}
+ if(!done){try{var url=URL.createObjectURL(new Blob([text],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);done=true;}catch(e){}}
+ if(!done){toast(t('bkSaveFail'));return;}
  try{localStorage.setItem('kunaba-backup-at',new Date().toISOString());}catch(e){}
- render(true);toast(t('bkOk'));
+ bkData=null;render(true);toast(t('bkOk'));
 }
 function backupCard(){var l=bkLast(), old=!l||Date.now()-l.getTime()>7*864e5;
  return '<div class="card"'+(old?' style="outline:1px solid var(--gold)"':'')+'><h2>'+t('bkT')+'</h2><div class="muted small" style="margin-top:8px">'+t('bkNote')+'</div>'+
   '<div class="num" style="margin-top:10px;font-weight:600;color:'+(old?'var(--gold)':'var(--green)')+'">'+(l?t('bkLast')+': '+ymd(l)+' '+hmOf(l)+(old?' · '+t('bkOld'):''):t('bkNever'))+'</div>'+
-  '<button class="btn primary wide" data-act="bkGet" style="margin-top:10px">'+t('bkBtn')+'</button><div class="muted small" style="margin-top:8px">'+t('bkPriv')+'</div></div>';
+  (bkData?'<div class="num" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--raise);border-left:4px solid var(--green);font-weight:600">'+esc(bkData.name)+' · '+bkData.n+' '+t('bkCount')+' · '+Math.max(1,Math.round(bkData.text.length/1024))+' KB</div><button class="btn primary wide" data-act="bkSave" style="margin-top:10px">'+t('bkSave')+'</button>':
+   '<button class="btn primary wide" data-act="bkGet" style="margin-top:10px">'+t('bkBtn')+'</button>')+'<div class="muted small" style="margin-top:8px">'+t('bkPriv')+'</div></div>';
 }
 function moreView(){return '<div class="scroll"><div class="row" style="align-items:flex-start"><h1 class="grow">'+t('moreTitle')+'</h1>'+menuBtn()+'</div>'+incomeCard()+contestCard()+backupCard()+'</div>'+coachTabs();}
 
@@ -1055,6 +1064,7 @@ async function click(b){
  else if(act==='unleave'){var dy=b.getAttribute('data-id');await q(sb.from('leaves').delete().eq('member_id',me.m.id).eq('session_day',dy));me.leaves=me.leaves.filter(function(x){return x!==dy;});render(true);toast(t('leaveOff'));}
  /* coach: navigation */
  else if(act==='bkGet'){await backupDownload();}
+ else if(act==='bkSave'){await backupSave();}
  else if(act==='lsTab'){listOff=b.getAttribute('data-v')==='off';render(true);}
  else if(act==='addToggle'){addOpen=!addOpen;addErr='';render(true);}
  else if(act==='mOpen'){var mid=b.getAttribute('data-id');cur=C.members.filter(function(x){return x.m.id===mid;})[0]||null;coachPage=cur?'member':'list';if(cur)lvMarkSeen(cur);confirmDel=false;confirmMonth=0;pkSel=0;render(false);}

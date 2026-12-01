@@ -248,7 +248,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   await act('logout');await login('coach@x.mn','coachpass');}
  // backup file: every table, full rows, date remembered
  {let blob=null;win.URL.createObjectURL=b=>{blob=b;return 'blob:x';};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){};
-  await click('[data-act="cTab"][data-v="more"]');assert(text().includes('нөөц татаагүй'),'never backed up yet');await act('bkGet');assert(blob,'file made');
+  await click('[data-act="cTab"][data-v="more"]');assert(text().includes('нөөц татаагүй'),'never backed up yet');await act('bkGet');assert(!blob&&text().includes('kunaba-backup-'),'prepared first, saved on a second tap');assert(!win.localStorage.getItem('kunaba-backup-at'));await act('bkSave');assert(blob,'file made');
   const txt=await new Promise(r=>{const fr=new win.FileReader();fr.onload=()=>r(fr.result);fr.readAsText(blob);});const bk=JSON.parse(txt);
   assert.equal(bk.app,'Kunaba');for(const tn of ['members','member_months','programs','progress','sessions','leaves','messages','coach_library'])assert.equal(bk.tables[tn].length,db.t[tn].length,'backup has all of '+tn);
   assert(bk.tables.members.some(m=>m.email==='bold@mail.mn')&&bk.tables.programs[0].data.tasks,'rows are complete');assert(win.localStorage.getItem('kunaba-backup-at'));assert(text().includes('Сүүлд татсан'));await click('[data-act="cTab"][data-v="list"]');}
