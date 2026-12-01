@@ -152,6 +152,8 @@ async function runSchedule(admin: DB) {
     const acts: DB[] = Array.isArray(p.schedule?.acts?.[now.day]) ? p.schedule.acts[now.day].slice(0, 4) : [];
     for (const a of acts) {
       const v = hm(a?.tm);
+      // "Right after the coach session" entries have no clock time of their own: the session reminder covers them.
+      if (a?.after === true) continue;
       if (v === null || !kinds[a?.k] || !due(v - 30)) continue;
       items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + (a.k === "cardio" ? ctOf(a.ct) + (a.fast === true ? " өлөн үедээ" : "") : "") + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
     }
