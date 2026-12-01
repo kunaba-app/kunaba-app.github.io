@@ -1,5 +1,6 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');const assert=require('assert');
 const {makeDb,makeClient}=require('./fake.js');
+const DUMP=global.DUMP||(()=>{});
 const code=fs.readFileSync(__dirname+'/../app.js','utf8');
 const db=makeDb();const store={session:null};const ls={};
 const COACH={id:'11111111-1111-1111-1111-111111111111',email:'coach@x.mn',password:'coachpass'};
@@ -232,6 +233,12 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // ending the contest hides the board from members
  await act('cBack').catch(()=>{});await click('[data-act="cTab"][data-v="more"]');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
  await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
+ // progress charts: body measurements and lifting weight, one series each, tap a point for its value
+ {await click('[data-act="go"][data-v="history"]');assert(text().includes('Ахиц'),'progress card');const svgs=$$('svg[role="img"]');assert(svgs.length>=1,'chart drawn: '+text().slice(0,200));
+  assert(svgs[0].querySelector('polyline'),'line');assert.equal(svgs[0].querySelectorAll('circle').length,2,'one marker per measurement');assert(text().includes('82.4')&&text().includes('(−4.4)'),'start, now and change: '+text().slice(0,260));
+  await click('[data-act="chMet"][data-f="waist"]');assert(text().includes('(−6)'),'switched to waist');
+  const pt=$('[data-act="chPt"][data-i="0"]');assert(pt.getAttribute('aria-label').includes('96'),'point is labelled');await click(pt);assert($('[role="status"]')&&$('[role="status"]').textContent.includes('96'),'tooltip with the exact value');
+  await click('[data-act="chPt"][data-i="0"]');assert(!$('[role="status"]'),'tap again hides it');DUMP('progress');await click('[data-act="go"][data-v="home"]');}
  // account page: edit own details, change password
  {const pg=()=>db.t.progress.find(x=>x.member_id===db.t.members[0].id).data.profile;await act('acOpen');assert.equal(doc.getElementById('ac-phone').value,pg().phone);assert(text().includes('saruul@mail.mn'));
   await setv('ac-phone','123');await submit('profile');assert(toast().includes('8 оронтой'));await setv('ac-name','Саруул Б');await setv('ac-phone','9900 1122');doc.getElementById('ac-goal').value='g2';await submit('profile');

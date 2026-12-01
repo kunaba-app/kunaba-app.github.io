@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=43;
+var VERSION=44;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -113,6 +113,7 @@ en:{
 Object.assign(T.mn,{
  acOpen:'Миний мэдээлэл, нууц үг', acOpenCoach:'Нууц үг солих', acT:'Миний мэдээлэл', acSave:'Хадгалах', acSaved:'Мэдээлэл хадгалагдлаа.', acPwT:'Нууц үг солих', acPwNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү. Дараагийн удаа нэвтрэхдээ шинэ нууц үгээ ашиглана.', acPwBtn:'Нууц үг солих', acEmail:'Нэвтрэх имэйл', acEmailNote:'Имэйлийг солих бол багштайгаа холбогдоно уу.',
  nfT:'Аль сануулгыг авах вэ', nf_train:'Хичээл, дасгал, кардио', nf_meal:'Хоолны цаг', nf_water:'Ус уух', nfOn:'асаалттай', nfOff:'унтраалттай',
+ pgT:'Ахиц', pgBody:'Биеийн хэмжээ', pgLift:'Дасгалын жин', pgLiftNote:'Хичээл бүрийн хамгийн их өргөсөн жин', pgEx:'Дасгал сонгох', pgNone:'График гарахын тулд дор хаяж хоёр хэмжилт эсвэл нэг дасгалыг хоёр удаа бүртгэсэн байх хэрэгтэй.', pgNeed2:'Энэ үзүүлэлтээр хоёр ба түүнээс дээш хэмжилт хэрэгтэй.', pgFirst:'Эхэнд', pgNow:'Одоо', pgTap:'Цэг дээр дарж тоог харна.', secChart:'Ахицын график',
  ovT:'Өнөөдрийн тойм', ovSess:'Өнөөдрийн хичээл', ovNoSess:'Өнөөдөр багштай хичээл алга.', ovNext:'Дараагийнх', ovDoneN:'орсон', ovLeaveN:'чөлөөтэй', ovPay:'Төлбөр хүлээгдэж буй', ovEnd:'Багц дуусаж байна', ovLeft:'үлдсэн', ovQuiet:'Идэвхгүй байгаа', ovDays:'хоног', ovNever:'нэг ч удаа ороогүй', ovAllGood:'Анхаарах зүйл алга. Бүх зүйл хэвийн.', ovSee:'Хуваарь харах',
  pcT:'Багцууд', pcNote:'Багцын хичээлийн тоо, үнэ, гишүүн сард өөрөө авч болох чөлөөний тоог эндээс тохируулна. Үнээ өөрчлөхөд өмнө бүртгэсэн саруудын үнэ хэвээр үлдэнэ.', pcN:'Хичээлийн тоо', pcPrice:'Үнэ (₮)', pcLeaves:'Сард авах чөлөө', pcAdd:'+ Багц нэмэх', pcDel:'Хасах', pcSave:'Багцуудыг хадгалах', pcSaved:'Багцууд хадгалагдлаа.', pcBadN:'Хичээлийн тоог 1-ээс 60 хооронд оруулна уу.', pcBadPrice:'Үнийг зөв оруулна уу (0-ээс 100,000,000).', pcBadLeaves:'Чөлөөний тоог 0-ээс 10 хооронд оруулна уу.', pcDup:'Ижил хичээлийн тоотой хоёр багц байж болохгүй.', pcMax:'6 хүртэл багц бүртгэнэ.', pcMin:'Дор хаяж нэг багц байх ёстой.',
  bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц бэлдэх', bkSave:'Файл хадгалах', bkReady:'Нөөц бэлэн боллоо. Одоо “Файл хадгалах” дээр дарж төхөөрөмждөө хадгална уу.', bkFail:'Нөөц бэлдэж чадсангүй', bkSaveFail:'Файл хадгалж чадсангүй. Өөр хөтөч эсвэл компьютер дээр оролдоно уу.', bkCount:'гишүүн', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
@@ -146,6 +147,7 @@ Object.assign(T.mn,{
 Object.assign(T.en,{
  acOpen:'My details and password', acOpenCoach:'Change password', acT:'My details', acSave:'Save', acSaved:'Details saved.', acPwT:'Change password', acPwNote:'Type the new password twice. Use it the next time you log in.', acPwBtn:'Change password', acEmail:'Login email', acEmailNote:'To change the email, contact your coach.',
  nfT:'Which reminders to get', nf_train:'Sessions, workouts, cardio', nf_meal:'Meal times', nf_water:'Drinking water', nfOn:'on', nfOff:'off',
+ pgT:'Progress', pgBody:'Body measurements', pgLift:'Lifting weight', pgLiftNote:'Heaviest weight lifted in each session', pgEx:'Choose an exercise', pgNone:'A chart appears once there are at least two measurements, or one exercise logged twice.', pgNeed2:'This measure needs two or more entries.', pgFirst:'Start', pgNow:'Now', pgTap:'Tap a point to see the number.', secChart:'Progress charts',
  ovT:'Today at a glance', ovSess:'Sessions today', ovNoSess:'No coach sessions today.', ovNext:'Next', ovDoneN:'done', ovLeaveN:'on leave', ovPay:'Payment pending', ovEnd:'Package running out', ovLeft:'left', ovQuiet:'Gone quiet', ovDays:'days', ovNever:'never opened', ovAllGood:'Nothing needs attention. All good.', ovSee:'See schedule',
  pcT:'Packages', pcNote:'Set the number of sessions, the price and how many leaves a member may take per month. Changing a price keeps the price of months already registered.', pcN:'Sessions', pcPrice:'Price (₮)', pcLeaves:'Leaves per month', pcAdd:'+ Add package', pcDel:'Remove', pcSave:'Save packages', pcSaved:'Packages saved.', pcBadN:'Sessions must be between 1 and 60.', pcBadPrice:'Enter a valid price (0 to 100,000,000).', pcBadLeaves:'Leaves must be between 0 and 10.', pcDup:'Two packages cannot have the same number of sessions.', pcMax:'Up to 6 packages.', pcMin:'At least one package is needed.',
  bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Prepare backup', bkSave:'Save the file', bkReady:'The backup is ready. Now tap “Save the file” to keep it on your device.', bkFail:'Could not prepare the backup', bkSaveFail:'Could not save the file. Try another browser or a computer.', bkCount:'members', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
@@ -185,7 +187,7 @@ var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl===
 var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
 var phase='loading', user=null, role=null, me=null, C=null, cur=null;
 var pkSel=0;
-var confirmMonth=0, secOpen={pay:true,left:false,body:false,leaves:false,hist:false};
+var confirmMonth=0, secOpen={pay:true,left:false,body:false,chart:false,leaves:false,hist:false};
 var view='home', taskId=null, openCardio=null, coachPage='list', libCat='legs', editKey=null, addOpen=false, addErr='', su=null, forgot=false, confirmDel=false, confirmWeek=false, authErr='', claimErr='';
 var msDelKey=null;
 var entry='', pinErr=false, pinStage=null, pinFirst='';
@@ -703,7 +705,45 @@ function historyList(c){
  });
  return out;
 }
-function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
+/* ---------- progress charts ---------- */
+// One series per chart, one axis. Line in the brand green, values and labels in text inks; tap a point for its exact value.
+var chMetric='weight', chEx='', chSel={};
+function fmtN(v){return String(Math.round(v*10)/10);}
+function lineChart(id,pts,unit){
+ var W=320,H=168,L=40,R=16,T=22,B=26, ys=pts.map(function(p){return p.y;}), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys);
+ if(hi-lo<1e-9){lo-=1;hi+=1;}var padY=(hi-lo)*0.12;lo-=padY;hi+=padY;
+ var t0=pts[0].t, t1=pts[pts.length-1].t, span=t1-t0;
+ var X=function(p,i){return L+(span>0?(p.t-t0)/span:(pts.length>1?i/(pts.length-1):0.5))*(W-L-R);}, Y=function(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B);};
+ var ticks=[lo+padY,(lo+hi)/2,hi-padY], grid=ticks.map(function(v){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--raise)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+fmtN(v)+'</text>';}).join('');
+ var xy=pts.map(function(p,i){return [X(p,i),Y(p.y)];}), sel=chSel[id], last=pts.length-1;
+ var line='<polyline fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+xy.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'"/>';
+ var dots=xy.map(function(q,i){return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(i===sel?6:4)+'" fill="var(--green)" stroke="var(--card)" stroke-width="2"/>';}).join('');
+ var guide=sel!=null&&xy[sel]?'<line x1="'+xy[sel][0].toFixed(1)+'" x2="'+xy[sel][0].toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>':'';
+ var lastLbl=sel==null?'<text x="'+Math.min(W-2,xy[last][0]+4).toFixed(1)+'" y="'+Math.max(12,xy[last][1]-9).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">'+fmtN(pts[last].y)+'</text>':'';
+ var xl='<text x="'+L+'" y="'+(H-8)+'" font-size="10" fill="var(--muted)">'+esc(pts[0].l)+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(pts[last].l)+'</text>';
+ var hits=xy.map(function(q,i){return '<button data-act="chPt" data-c="'+id+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+esc(pts[i].l)+': '+fmtN(pts[i].y)+' '+unit+'" style="position:absolute;left:'+(q[0]/W*100).toFixed(2)+'%;top:'+(q[1]/H*100).toFixed(2)+'%;width:34px;height:34px;transform:translate(-50%,-50%);background:transparent;border-radius:50%"></button>';}).join('');
+ var tip=sel!=null&&xy[sel]?'<div class="num" role="status" style="position:absolute;top:0;left:'+Math.min(78,Math.max(22,xy[sel][0]/W*100)).toFixed(1)+'%;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:var(--raise);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap">'+esc(pts[sel].l)+' · '+fmtN(pts[sel].y)+' '+unit+'</div>':'';
+ return '<div style="position:relative;margin-top:10px"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(pts[0].l)+' '+fmtN(pts[0].y)+' → '+esc(pts[last].l)+' '+fmtN(pts[last].y)+' '+unit+'" style="display:block;width:100%;height:auto;font-family:inherit">'+grid+guide+line+dots+lastLbl+xl+'</svg>'+hits+tip+'</div>';
+}
+function chgLine(pts,unit){var a=pts[0].y, b=pts[pts.length-1].y;return '<div class="small num" style="margin-top:8px;color:var(--soft)">'+t('pgFirst')+' <b style="color:var(--text)">'+fmtN(a)+' '+unit+'</b> → '+t('pgNow')+' <b style="color:var(--text)">'+fmtN(b)+' '+unit+'</b> <span class="muted">('+fmtDiff(b-a)+')</span></div>';}
+function shortDay(d){return (d.getMonth()+1)+'/'+d.getDate();}
+function bodySeries(c,f){return c.prog.measures.filter(function(m){return m[f]!=null&&/^\d{4}-\d\d-\d\d$/.test(m.d||'');}).map(function(m){var d=keyDate(m.d);return{t:d.getTime(),l:shortDay(d),y:Number(m[f])};}).filter(function(p){return isFinite(p.y);}).sort(function(a,b){return a.t-b.t;});}
+function liftSeries(c){var by={};c.sessions.forEach(function(h){var d=new Date(h.created_at);(Array.isArray(h.items)?h.items:[]).forEach(function(it){var mx=0;(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){var kg=Number(st.kg)||0;if((Number(st.reps)||0)>0&&kg>mx)mx=kg;});if(mx>0&&it.k)(by[it.k]=by[it.k]||[]).push({t:d.getTime(),l:shortDay(d),y:mx});});});
+ Object.keys(by).forEach(function(k){by[k].sort(function(a,b){return a.t-b.t;});if(by[k].length<2)delete by[k];});return by;}
+function progressCard(c,bare){var open=bare?'<div>':'<div class="card"><h2>'+t('pgT')+'</h2>';
+ var has=MF.filter(function(f){return bodySeries(c,f).length>0;}), lifts=liftSeries(c), lk=Object.keys(lifts).sort(function(a,b){return lifts[b].length-lifts[a].length;});
+ var anyBody=MF.some(function(f){return bodySeries(c,f).length>=2;});
+ if(!anyBody&&!lk.length)return open+'<div class="muted small" style="margin-top:8px">'+t('pgNone')+'</div></div>';
+ if(has.indexOf(chMetric)<0)chMetric=has[0]||'weight';if(lk.indexOf(chEx)<0)chEx=lk[0]||'';
+ var out=open+'<div class="muted small" style="margin-top:4px">'+t('pgTap')+'</div>';
+ if(has.length){var bs=bodySeries(c,chMetric), bu=chMetric==='weight'?t('kgU'):t('cmU');
+  out+='<div class="dr-h" style="margin:14px 0 8px">'+t('pgBody')+'</div><div class="row" style="flex-wrap:wrap;gap:6px">'+has.map(function(f){var on=f===chMetric;return '<button class="btn" data-act="chMet" data-f="'+f+'" aria-pressed="'+on+'" style="padding:0 12px;'+(on?'background:var(--text);color:var(--bg)':'')+'">'+t('m_'+f)+'</button>';}).join('')+'</div>'+
+   (bs.length>=2?chgLine(bs,bu)+lineChart('b-'+chMetric,bs,bu):'<div class="muted small" style="margin-top:10px">'+t('pgNeed2')+'</div>');}
+ if(lk.length){var ls=lifts[chEx], ku=t('kg');
+  out+='<div class="dr-h" style="margin:18px 0 4px">'+t('pgLift')+'</div><div class="muted small">'+t('pgLiftNote')+'</div><label class="field" for="ch-ex" style="margin-top:8px">'+t('pgEx')+'<select id="ch-ex">'+lk.map(function(k){return '<option value="'+esc(k)+'"'+(k===chEx?' selected':'')+'>'+exName(k)+' ('+lifts[k].length+')</option>';}).join('')+'</select></label>'+chgLine(ls,ku)+lineChart('l-'+chEx,ls,ku);}
+ return out+'</div>';
+}
+function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+progressCard(me)+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
 
 /* ---------- reminders (push notifications) ---------- */
 var pushOn=false;
@@ -1010,6 +1050,7 @@ function memberPage(){
   sec('pay',t('secPay'),c.months.length?(cm?monthLabel(cm.ym)+' · ':'')+(unpaid?unpaid+' '+t('cUnpaid').toLowerCase():t('cPaid')):t('mNoMonth'),payBody)+
   (lf?sec('left',t('secLeft'),leftOf(c)+' '+t('cLeft'),lf):'')+
   (bc?sec('body',t('secBody'),ms0.length+' · '+esc(ms0[ms0.length-1].d),bc):'')+
+  (joined?sec('chart',t('secChart'),'',progressCard(c,true)):'')+
   sec('leaves',t('secLeaves'),String(c.leaves.length),c.leaves.length?'<div class="muted small num">'+c.leaves.slice().sort().map(esc).join(' · ')+'</div>':'<div class="muted small">'+t('secNone')+'</div>')+
   sec('hist',t('secHist'),c.sessions.length+' '+t('hCount'),c.sessions.length?'<div style="display:flex;flex-direction:column;gap:12px">'+historyList(c)+'</div>':'<div class="muted small">'+t('secNone')+'</div>')+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+(joined?'<button class="btn" data-act="mActive">'+(c.m.active?t('mOff'):t('mOn'))+'</button>':'<button class="btn'+(confirmDel?' gold':'')+'" data-act="mDel">'+(confirmDel?t('mDel2'):t('mDel'))+'</button>')+'</div></div>';
@@ -1133,6 +1174,8 @@ async function click(b){
  else if(act==='nfTog'){if(!me)return;var nk=b.getAttribute('data-k');if(['train','meal','water'].indexOf(nk)<0)return;var pfn=me.pr.profile=me.pr.profile||{}, nn=pfn.notif=Object.assign({},pfn.notif);if(nn[nk]===false)delete nn[nk];else nn[nk]=false;menuOpen=true;render(true);await saveProgress(me);}
  else if(act==='pcAdd'){var pd=packsRead();if(pd.length>=6){toast(t('pcMax'));return;}pd.push({n:'',price:'',leaves:2});packDraft=pd;render(true);}
  else if(act==='pcDel'){var pe=packsRead();if(pe.length<=1){toast(t('pcMin'));return;}pe.splice(+b.getAttribute('data-i'),1);packDraft=pe;render(true);}
+ else if(act==='chPt'){var cc=b.getAttribute('data-c'), ci2=+b.getAttribute('data-i');if(chSel[cc]===ci2)delete chSel[cc];else chSel[cc]=ci2;render(true);}
+ else if(act==='chMet'){var cf=b.getAttribute('data-f');if(MF.indexOf(cf)>=0){chMetric=cf;render(true);}}
  else if(act==='bkGet'){await backupDownload();}
  else if(act==='bkSave'){await backupSave();}
  else if(act==='lsTab'){listOff=b.getAttribute('data-v')==='off';render(true);}
@@ -1293,6 +1336,7 @@ async function submit(f){
 }
 async function change(el){
  var f=el.getAttribute('data-f'), d=el.getAttribute('data-d'), c=cur, k, v;
+ if(el.id==='ch-ex'){chEx=el.value;render(true);return;}
  if(el.id==='b-focus'){k=taskById(c,taskId);k.focus=FOCUS.indexOf(el.value)>=0?el.value:'full';await saveProg(c);}
  else if(el.id==='b-note'){k=taskById(c,taskId);k.note=el.value.trim();await saveProg(c);}
  else if(el.getAttribute('data-mlt')!=null){var tm2=c.prog.meal.plan[+el.getAttribute('data-mlt')];if(!tm2)return;tm2.t=/^\d\d:\d\d$/.test(el.value)?el.value:'';syncMealTimes(c);await saveProg(c);}
