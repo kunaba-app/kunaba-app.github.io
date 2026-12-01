@@ -28,6 +28,9 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await open();
  assert($('#li-email'),'login screen first');assert(text().includes('Өдөр бүр нэг алхам урагш'),'slogan on login');
  await login('coach@x.mn','wrong');assert(text().includes('буруу'),'wrong password message');
+ // forgot password: sends a reset link and never says whether the email exists
+ await setv('li-email','coach@x.mn');await act('forgot');assert.equal(doc.getElementById('fg-email').value,'coach@x.mn','email carried over');await setv('fg-email','bad');await act('fgSend');assert(toast().includes('зөв'),'bad email refused');
+ await setv('fg-email','Coach@x.mn');await act('fgSend');assert.deepEqual(db.resets,['coach@x.mn']);assert(text().includes('холбоос илгээлээ'),'sent message');await act('forgot');assert(!doc.getElementById('fg-email'),'closed');
  await login('coach@x.mn','coachpass');assert(text().includes('Миний гишүүд · 0'),'coach list: '+text().slice(0,80));
  assert(!$('.drawer'),'menu closed at first');assert(!$$('button').some(b=>b.getAttribute('data-act')==='logout'),'logout is not on the page itself');
  await click('[data-act="menu"]');assert($('.drawer[aria-modal="true"]'),'side menu opens');assert($('.drawer [data-act="logout"]')&&$('.drawer [data-act="lang"]'));

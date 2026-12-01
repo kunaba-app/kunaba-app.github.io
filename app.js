@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=36;
+var VERSION=37;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -111,6 +111,7 @@ en:{
  months:['January','February','March','April','May','June','July','August','September','October','November','December']
 }};
 Object.assign(T.mn,{
+ fgNote:'Бүртгэлтэй имэйлээ бичээд илгээнэ үү. Нууц үг шинэчлэх холбоос имэйлээр очно.', fgBtn:'Холбоос илгээх', fgSent:'Хэрэв энэ имэйл бүртгэлтэй бол холбоос илгээлээ. Имэйлээ шалгана уу (Spam хавтсыг ч мөн). Холбоос 1 цаг хүчинтэй.', fgWait:'Түр хүлээгээд дахин оролдоно уу.', npTitle:'Шинэ нууц үг', npNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү.', npBtn:'Хадгалах', npOk:'Нууц үг шинэчлэгдлээ.', npBad:'Холбоос хүчингүй болсон байна. “Нууц үгээ мартсан уу?” дээр дарж дахин илгээнэ үү.', npCancel:'Болих',
  lForgot:'Нууц үгээ мартсан уу?', lPass:'Нууц үг', lBtn:'Нэвтрэх', lErr:'Имэйл эсвэл нууц үг буруу байна.', lTitle:'Имэйл, нууц үгээрээ нэвтэрнэ үү',
  fPass:'Нууц үг (дор хаяж 6 тэмдэгт)', fPass2:'Нууц үгээ давтах', errPass:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', errPass2:'Хоёр нууц үг таарахгүй байна.',
  errTaken:'Энэ имэйл бүртгэлтэй байна. Нэвтэрч орно уу.', errConfirm:'Бүртгэл үүссэн ч имэйл баталгаажуулалт шаардаж байна. Багштайгаа холбогдоно уу.',
@@ -137,6 +138,7 @@ Object.assign(T.mn,{
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
+ fgNote:'Enter your registered email. A link to set a new password will be sent to it.', fgBtn:'Send the link', fgSent:'If this email is registered, a link was sent. Check your inbox (and Spam). The link works for 1 hour.', fgWait:'Please wait a moment and try again.', npTitle:'New password', npNote:'Type your new password twice.', npBtn:'Save', npOk:'Password updated.', npBad:'This link is no longer valid. Tap “Forgot your password?” to send a new one.', npCancel:'Cancel',
  lForgot:'Forgot your password?', lPass:'Password', lBtn:'Log in', lErr:'Wrong email or password.', lTitle:'Log in with your email and password',
  fPass:'Password (at least 6 characters)', fPass2:'Repeat the password', errPass:'The password must have at least 6 characters.', errPass2:'The two passwords do not match.',
  errTaken:'This email is already registered. Please log in.', errConfirm:'The account was created but email confirmation is required. Contact your coach.',
@@ -164,6 +166,8 @@ Object.assign(T.en,{
 });
 
 if(!window.supabase||!window.supabase.createClient){document.getElementById('app').innerHTML='<div class="scroll" style="align-items:center;justify-content:center;gap:16px;text-align:center"><b style="font-size:22px">Kunaba</b><div class="muted">Ачаалж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.<br>Could not load. Check your connection and try again.</div><button class="btn primary" onclick="location.reload()">Дахин ачаалах · Reload</button></div>';return;}
+var urlHash='';try{urlHash=String(location.hash||'')+String(location.search||'');}catch(e){}
+var recovering=/type=recovery/.test(urlHash), linkBad=/error_code=|error_description=/.test(urlHash), fgSent=false;
 var sb=window.supabase.createClient(CFG.url,CFG.key);
 var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl==='mn')lang=sl;}catch(e){}
 var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
@@ -291,7 +295,10 @@ async function enter(fromBoot){
  render(false);
 }
 async function boot(){
- try{var r=await sb.auth.getSession();if(r.data&&r.data.session){user=r.data.session.user;await enter(true);return;}}catch(e){}
+ try{var r=await sb.auth.getSession();if(r.data&&r.data.session){user=r.data.session.user;
+   if(recovering){try{history.replaceState(null,'',location.pathname);}catch(e){}authErr='';phase='newpass';render(false);return;}
+   await enter(true);return;}}catch(e){}
+ if(recovering||linkBad){try{history.replaceState(null,'',location.pathname);}catch(e){}authErr=t('npBad');recovering=false;}
  phase='auth';render(false);
 }
 
@@ -496,8 +503,13 @@ function loginView(){
   field('li-email',t('email'),'<input id="li-email" type="email" inputmode="email" autocomplete="username">')+
   field('li-pass',t('lPass'),'<input id="li-pass" type="password" autocomplete="current-password">')+
   errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('lBtn')+'</button>'+
-  '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card muted">'+t('forgotReal')+'</div>':'')+
+  '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card" style="display:flex;flex-direction:column;gap:10px">'+(fgSent?'<div style="font-weight:600" role="status">'+t('fgSent')+'</div>':'<div class="muted">'+t('fgNote')+'</div>'+field('fg-email',t('email'),'<input id="fg-email" type="email" inputmode="email" autocomplete="username">')+'<button class="btn primary" type="button" data-act="fgSend">'+t('fgBtn')+'</button>')+'</div>':'')+
   '<button class="link" type="button" data-act="signup">'+t('newUser')+'</button><div class="muted small num" style="text-align:center">'+t('ver')+' '+VERSION+'</div></form>';
+}
+function newPassView(){
+ return '<form class="scroll" data-form="newpass" novalidate style="gap:14px;padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'</div><h1>'+t('npTitle')+'</h1><div class="muted">'+t('npNote')+'</div>'+
+  field('np-1',t('fPass'),'<input id="np-1" type="password" autocomplete="new-password">')+field('np-2',t('fPass2'),'<input id="np-2" type="password" autocomplete="new-password">')+
+  errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('npBtn')+'</button><button class="link" type="button" data-act="npCancel">'+t('npCancel')+'</button></form>';
 }
 function signupView(){
  var s=su.step, body='';
@@ -956,6 +968,7 @@ function render(keepScroll){
  document.documentElement.lang=lang;
  if(phase==='loading')h=centered(logo()+'<div class="muted">'+t('loading')+'</div>');
  else if(phase==='error')h=centered(logo()+'<div class="muted" style="text-align:center">'+t('errNet')+'</div><button class="btn primary" data-act="retry">'+t('retry')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button>');
+ else if(phase==='newpass')h=newPassView();
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
@@ -975,7 +988,12 @@ async function click(b){
  if(act==='theme'){var tv=b.getAttribute('data-v');theme=tv==='light'||tv==='auto'?tv:'dark';try{localStorage.setItem('kunaba-theme',theme);}catch(e){}applyTheme();render(true);return;}
  if(menuOpen&&b.closest('.drawer'))menuOpen=false;
  if(act==='lang'){lang=lang==='mn'?'en':'mn';try{localStorage.setItem('kunaba-lang',lang);}catch(e){}render(true);}
- else if(act==='forgot'){forgot=!forgot;render(true);}
+ else if(act==='forgot'){var le=document.getElementById('li-email'), lv=le?le.value:'';forgot=!forgot;fgSent=false;render(true);le=document.getElementById('li-email');if(le)le.value=lv;var fe=document.getElementById('fg-email');if(fe&&okEmail(lv.trim()))fe.value=lv.trim();}
+ else if(act==='fgSend'){var fg=document.getElementById('fg-email'), fv=fg?fg.value.trim().toLowerCase():'';if(!okEmail(fv)){toast(t('errEmail'));return;}
+  var fr=null;try{fr=await sb.auth.resetPasswordForEmail(fv);}catch(e){fr={error:e};}
+  if(fr&&fr.error&&/rate|limit|seconds|fetch|network|Failed/i.test(String(fr.error.message||''))){toast(/fetch|network|Failed/i.test(String(fr.error.message||''))?t('errNet'):t('fgWait'));return;}
+  fgSent=true;authErr='';render(true);}
+ else if(act==='npCancel'){recovering=false;try{await sb.auth.signOut();}catch(e){}user=null;authErr='';phase='auth';render(false);}
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
@@ -1100,6 +1118,10 @@ async function click(b){
 async function submit(f){
  var id=f.getAttribute('data-form'), c=cur, g=function(x){return document.getElementById(x);};
  if(id==='login'){await doLogin();}
+ else if(id==='newpass'){var n1=g('np-1').value, n2=g('np-2').value;if(n1.length<6){authErr=t('errPass');render(true);return;}if(n1!==n2){authErr=t('errPass2');render(true);return;}
+  var ur=null;try{ur=await sb.auth.updateUser({password:n1});}catch(e){ur={error:e};}
+  if(ur&&ur.error){authErr=/fetch|network|Failed/i.test(String(ur.error.message||''))?t('errNet'):/different|same/i.test(String(ur.error.message||''))?t('errPass'):t('npBad');render(true);return;}
+  recovering=false;authErr='';await enter(false);toast(t('npOk'));}
  else if(id==='signup'){await signupSubmit();}
  else if(id==='claim'){claimErr='';var mid=null;try{mid=await claim(g('cl-code').value.trim());}catch(e){}if(mid){await enter(false);if(phase==='app')toast(t('welcome'));}else{claimErr=t('claimErr');render(true);}}
  else if(id==='cardio'){var tid=f.getAttribute('data-id'), k=taskById(me,tid), v=Math.round(Number(g('min-'+tid).value));
