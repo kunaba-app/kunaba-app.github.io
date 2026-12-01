@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=37;
+var VERSION=38;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -111,6 +111,7 @@ en:{
  months:['January','February','March','April','May','June','July','August','September','October','November','December']
 }};
 Object.assign(T.mn,{
+ cfTitle:'Имэйлээ шалгана уу', cfNote:'хаяг руу баталгаажуулах холбоос илгээлээ. Имэйлээ нээгээд холбоос дээр дарсны дараа энд нууц үгээрээ нэвтэрнэ. Inbox-д байхгүй бол Spam хавтсыг шалгана уу.', cfOld:'Хэрэв та өмнө нь бүртгүүлсэн бол имэйл очихгүй. Шууд нэвтэрч орно уу.', cfResend:'Дахин илгээх', cfResent:'Дахин илгээлээ.', lNotConf:'Имэйлээ баталгаажуулаагүй байна. Имэйл рүү очсон холбоос дээр дарна уу.',
  fgNote:'Бүртгэлтэй имэйлээ бичээд илгээнэ үү. Нууц үг шинэчлэх холбоос имэйлээр очно.', fgBtn:'Холбоос илгээх', fgSent:'Хэрэв энэ имэйл бүртгэлтэй бол холбоос илгээлээ. Имэйлээ шалгана уу (Spam хавтсыг ч мөн). Холбоос 1 цаг хүчинтэй.', fgWait:'Түр хүлээгээд дахин оролдоно уу.', npTitle:'Шинэ нууц үг', npNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү.', npBtn:'Хадгалах', npOk:'Нууц үг шинэчлэгдлээ.', npBad:'Холбоос хүчингүй болсон байна. “Нууц үгээ мартсан уу?” дээр дарж дахин илгээнэ үү.', npCancel:'Болих',
  lForgot:'Нууц үгээ мартсан уу?', lPass:'Нууц үг', lBtn:'Нэвтрэх', lErr:'Имэйл эсвэл нууц үг буруу байна.', lTitle:'Имэйл, нууц үгээрээ нэвтэрнэ үү',
  fPass:'Нууц үг (дор хаяж 6 тэмдэгт)', fPass2:'Нууц үгээ давтах', errPass:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', errPass2:'Хоёр нууц үг таарахгүй байна.',
@@ -138,6 +139,7 @@ Object.assign(T.mn,{
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
+ cfTitle:'Check your email', cfNote:'— a confirmation link was sent to this address. Open the email and tap the link, then log in here with your password. If it is not in your inbox, check Spam.', cfOld:'If you signed up before, no email is sent. Just log in.', cfResend:'Send again', cfResent:'Sent again.', lNotConf:'Your email is not confirmed yet. Tap the link in the email we sent.',
  fgNote:'Enter your registered email. A link to set a new password will be sent to it.', fgBtn:'Send the link', fgSent:'If this email is registered, a link was sent. Check your inbox (and Spam). The link works for 1 hour.', fgWait:'Please wait a moment and try again.', npTitle:'New password', npNote:'Type your new password twice.', npBtn:'Save', npOk:'Password updated.', npBad:'This link is no longer valid. Tap “Forgot your password?” to send a new one.', npCancel:'Cancel',
  lForgot:'Forgot your password?', lPass:'Password', lBtn:'Log in', lErr:'Wrong email or password.', lTitle:'Log in with your email and password',
  fPass:'Password (at least 6 characters)', fPass2:'Repeat the password', errPass:'The password must have at least 6 characters.', errPass2:'The two passwords do not match.',
@@ -167,7 +169,7 @@ Object.assign(T.en,{
 
 if(!window.supabase||!window.supabase.createClient){document.getElementById('app').innerHTML='<div class="scroll" style="align-items:center;justify-content:center;gap:16px;text-align:center"><b style="font-size:22px">Kunaba</b><div class="muted">Ачаалж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.<br>Could not load. Check your connection and try again.</div><button class="btn primary" onclick="location.reload()">Дахин ачаалах · Reload</button></div>';return;}
 var urlHash='';try{urlHash=String(location.hash||'')+String(location.search||'');}catch(e){}
-var recovering=/type=recovery/.test(urlHash), linkBad=/error_code=|error_description=/.test(urlHash), fgSent=false;
+var recovering=/type=recovery/.test(urlHash), linkBad=/error_code=|error_description=/.test(urlHash), fgSent=false, confirmSent='';
 var sb=window.supabase.createClient(CFG.url,CFG.key);
 var lang='mn';try{var sl=localStorage.getItem('kunaba-lang');if(sl==='en'||sl==='mn')lang=sl;}catch(e){}
 var app=document.getElementById('app'), toastEl=document.getElementById('toast'), toastTimer=null;
@@ -289,7 +291,10 @@ async function enter(fromBoot){
  try{
   var c=await q(sb.from('coaches').select('user_id').eq('user_id',user.id).maybeSingle());
   if(c){role='coach';cur=null;coachPage='list';await loadCoach();phase='app';await pushState();}
-  else{me=await loadMember();if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);await pushState();}else{role=null;phase='claim';}}
+  else{me=await loadMember();
+   // signed up with email confirmation: the invite code was kept on this device, link the membership now
+   if(!me){var pp=pendingRec();if(pp&&pp.code){var pm=null;try{pm=await claim(pp.code);}catch(e2){}if(pm)me=await loadMember();}}
+   if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);await pushState();}else{role=null;phase='claim';}}
  }catch(e){if(window.console)console.error(e);phase='error';}
  if(phase==='app'&&fromBoot&&pinRec())phase='lock';
  render(false);
@@ -359,8 +364,9 @@ function wNum(c,k){return tasks(c).filter(function(x){return x.type==='w';}).ind
 function saveProgress(c){checkBonus(c);return q(sb.from('progress').upsert({member_id:c.m.id,data:c.pr,updated_at:new Date().toISOString()}));}
 function saveProg(c){return q(sb.from('programs').upsert({member_id:c.m.id,data:c.prog,updated_at:new Date().toISOString()}));}
 function saveLib(){return q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));}
+function pendingRec(){try{var p=JSON.parse(localStorage.getItem('kunaba-pending')||'null');return p&&user&&(p.uid===user.id||(p.email&&user.email&&p.email===String(user.email).toLowerCase()))?p:null;}catch(e){return null;}}
 async function savePending(){var raw=null;try{raw=localStorage.getItem('kunaba-pending');}catch(e){}if(!raw||!me)return;
- try{var p=JSON.parse(raw);if(p&&p.uid===user.id){me.pr.profile=Object.assign({},me.pr.profile,p.profile);await saveProgress(me);}localStorage.removeItem('kunaba-pending');}catch(e){}}
+ try{var p=pendingRec();if(p){me.pr.profile=Object.assign({},me.pr.profile,p.profile);await saveProgress(me);}localStorage.removeItem('kunaba-pending');}catch(e){}}
 
 async function settleWeek(c){if(!c.prog.rev)return;var a=syncRev(c), b=checkBonus(c);if(a||b){try{await saveProgress(c);}catch(e){}}}
 
@@ -500,7 +506,8 @@ function errLine(m){return m?'<div style="color:var(--gold);font-weight:600" rol
 function loginView(){
  return '<form class="scroll" data-form="login" novalidate style="gap:14px;padding-top:28px"><div class="row" style="justify-content:flex-end">'+langBtn()+'</div>'+
   '<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'<div style="color:var(--soft);font-size:15px;font-weight:600;text-align:center">'+t('slogan')+'</div></div>'+
-  field('li-email',t('email'),'<input id="li-email" type="email" inputmode="email" autocomplete="username">')+
+  (confirmSent?'<div class="card" style="outline:1px solid var(--green);display:flex;flex-direction:column;gap:8px" role="status"><b>'+t('cfTitle')+'</b><div><b class="num">'+esc(confirmSent)+'</b> '+t('cfNote')+'</div><div class="muted small">'+t('cfOld')+'</div><button class="btn" type="button" data-act="cfResend">'+t('cfResend')+'</button></div>':'')+
+  field('li-email',t('email'),'<input id="li-email" type="email" inputmode="email" autocomplete="username" value="'+esc(confirmSent)+'">')+
   field('li-pass',t('lPass'),'<input id="li-pass" type="password" autocomplete="current-password">')+
   errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('lBtn')+'</button>'+
   '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card" style="display:flex;flex-direction:column;gap:10px">'+(fgSent?'<div style="font-weight:600" role="status">'+t('fgSent')+'</div>':'<div class="muted">'+t('fgNote')+'</div>'+field('fg-email',t('email'),'<input id="fg-email" type="email" inputmode="email" autocomplete="username">')+'<button class="btn primary" type="button" data-act="fgSend">'+t('fgBtn')+'</button>')+'</div>':'')+
@@ -538,7 +545,8 @@ async function doLogin(){
  var e=document.getElementById('li-email').value.trim(), p=document.getElementById('li-pass').value;authErr='';
  if(!okEmail(e)||!p){authErr=t('lErr');render(true);return;}
  var r;try{r=await sb.auth.signInWithPassword({email:e,password:p});}catch(x){r={error:x};}
- if(r.error||!r.data||!r.data.user){authErr=/fetch|network/i.test(String(r.error&&r.error.message))?t('errNet'):t('lErr');render(true);return;}
+ if(r.error||!r.data||!r.data.user){var lm=String(r.error&&r.error.message||'');if(/not confirmed/i.test(lm)){confirmSent=e;authErr=t('lNotConf');}else authErr=/fetch|network/i.test(lm)?t('errNet'):t('lErr');render(true);return;}
+ confirmSent='';
  user=r.data.user;await enter(false);
 }
 async function claim(code){var mid=await q(sb.rpc('claim_member',{code:code}));return mid;}
@@ -552,7 +560,9 @@ async function signupSubmit(){
   if(p.length<6)su.err=t('errPass');else if(p!==pb)su.err=t('errPass2');
   else{var r;try{r=await sb.auth.signUp({email:su.email,password:p});}catch(x){r={error:x};}
    if(r.error){su.err=/already|registered|exists/i.test(String(r.error.message))?t('errTaken'):/fetch|network/i.test(String(r.error.message))?t('errNet'):esc(r.error.message);}
-   else if(!r.data||!r.data.session){su.err=t('errConfirm');}
+   else if(!r.data||!r.data.session){
+    try{localStorage.setItem('kunaba-pending',JSON.stringify({uid:r.data&&r.data.user&&r.data.user.id||'',email:su.email.toLowerCase(),code:su.code,profile:{name:su.name,gender:su.gender,goal:su.goal,phone:su.phone,agreedAt:new Date().toISOString()}}));}catch(x){}
+    confirmSent=su.email;su=null;authErr='';forgot=false;render(false);return;}
    else{user=r.data.session.user;
     try{localStorage.setItem('kunaba-pending',JSON.stringify({uid:user.id,profile:{name:su.name,gender:su.gender,goal:su.goal,phone:su.phone,agreedAt:new Date().toISOString()}}));}catch(x){}
     var code=su.code;su=null;var mid=null;try{mid=await claim(code);}catch(x){}
@@ -993,6 +1003,7 @@ async function click(b){
   var fr=null;try{fr=await sb.auth.resetPasswordForEmail(fv);}catch(e){fr={error:e};}
   if(fr&&fr.error&&/rate|limit|seconds|fetch|network|Failed/i.test(String(fr.error.message||''))){toast(/fetch|network|Failed/i.test(String(fr.error.message||''))?t('errNet'):t('fgWait'));return;}
   fgSent=true;authErr='';render(true);}
+ else if(act==='cfResend'){var cr=null;try{cr=await sb.auth.resend({type:'signup',email:confirmSent});}catch(e){cr={error:e};}toast(cr&&cr.error?(/fetch|network|Failed/i.test(String(cr.error.message||''))?t('errNet'):t('fgWait')):t('cfResent'));}
  else if(act==='npCancel'){recovering=false;try{await sb.auth.signOut();}catch(e){}user=null;authErr='';phase='auth';render(false);}
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}

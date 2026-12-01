@@ -233,6 +233,19 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('cBack').catch(()=>{});await click('[data-act="cTab"][data-v="more"]');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
  await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
  await act('logout');await login('coach@x.mn','coachpass');
+ // sign-up with email confirmation: check-your-email card, then the membership links itself on first login
+ await act('addToggle');await setv('am-name','Болд');await setv('am-email','bold@mail.mn');await submit('addMember');
+ {const nm=db.t.members.find(x=>x.email==='bold@mail.mn');assert(nm&&!nm.user_id);await act('cBack');await act('logout');db.confirm=true;
+  await act('signup');await setv('su-email','bold@mail.mn');await setv('su-phone','88112233');await setv('su-code',nm.invite_code);await submit('signup');
+  doc.getElementById('su-a1').checked=true;doc.getElementById('su-a2').checked=true;await submit('signup');await setv('su-name','Болд');await submit('signup');
+  await setv('su-pass','secret9');await setv('su-pass2','secret9');await submit('signup');
+  assert(text().includes('Имэйлээ шалгана уу'),'check-your-email card');assert.equal(doc.getElementById('li-email').value,'bold@mail.mn','email prefilled');assert(!nm.user_id,'not linked before confirming');
+  await act('cfResend');assert.deepEqual(db.resends,['signup:bold@mail.mn']);
+  await setv('li-pass','secret9');await submit('login');assert(text().includes('баталгаажуулаагүй'),'login blocked until confirmed');
+  db.users.find(u=>u.email==='bold@mail.mn').unconfirmed=false;db.confirm=false;
+  await setv('li-pass','secret9');await submit('login');assert(nm.user_id,'membership linked from the remembered invite code');assert(!doc.getElementById('cl-code'),'no second code prompt');
+  assert.equal(db.t.progress.find(x=>x.member_id===nm.id).data.profile.phone,'88112233','profile saved after confirming');assert.equal(win.localStorage.getItem('kunaba-pending'),null);
+  await act('logout');await login('coach@x.mn','coachpass');}
  // english
  await act('lang');assert(text().includes('My members'));
  console.log('REAL APP TEST OK · points',pts,'· ops',db.log.length);process.exit(0);

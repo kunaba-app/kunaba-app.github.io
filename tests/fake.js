@@ -48,10 +48,11 @@ function makeClient(db,store){
    if(m){m.user_id=session.user.id;m.joined_at=new Date().toISOString();}res({data:m?m.id:null,error:null});},1));},
   auth:{
    async getSession(){return{data:{session},error:null};},
-   async signInWithPassword({email,password}){if(db.fail)return{data:{},error:{message:'Failed to fetch'}};const u=db.users.find(x=>x.email===email.toLowerCase()&&x.password===password);if(!u)return{data:{user:null,session:null},error:{message:'Invalid login credentials'}};setS(u);return{data:{user:session.user,session},error:null};},
+   async signInWithPassword({email,password}){if(db.fail)return{data:{},error:{message:'Failed to fetch'}};const u=db.users.find(x=>x.email===email.toLowerCase()&&x.password===password);if(!u)return{data:{user:null,session:null},error:{message:'Invalid login credentials'}};if(u.unconfirmed)return{data:{user:null,session:null},error:{message:'Email not confirmed'}};setS(u);return{data:{user:session.user,session},error:null};},
+   async resend({type,email}){db.resends=(db.resends||[]);db.resends.push(type+':'+email);return{data:{},error:null};},
    async resetPasswordForEmail(email){db.resets=(db.resets||[]);db.resets.push(String(email).toLowerCase());return{data:{},error:null};},
    async updateUser({password}){if(!session)return{data:{},error:{message:'Auth session missing'}};const u=db.users.find(x=>x.id===session.user.id);u.password=password;return{data:{user:session.user},error:null};},
-   async signUp({email,password}){if(db.users.some(x=>x.email===email.toLowerCase()))return{data:{},error:{message:'User already registered'}};const u={id:crypto.randomUUID(),email:email.toLowerCase(),password};db.users.push(u);if(db.confirm)return{data:{user:{id:u.id},session:null},error:null};setS(u);return{data:{user:session.user,session},error:null};},
+   async signUp({email,password}){if(db.users.some(x=>x.email===email.toLowerCase()))return{data:{},error:{message:'User already registered'}};const u={id:crypto.randomUUID(),email:email.toLowerCase(),password};db.users.push(u);if(db.confirm){u.unconfirmed=true;return{data:{user:{id:u.id},session:null},error:null};}setS(u);return{data:{user:session.user,session},error:null};},
    async signOut(){setS(null);return{error:null};}}};
 }
 module.exports={makeDb,makeClient};
