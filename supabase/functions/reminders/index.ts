@@ -98,18 +98,36 @@ async function runSchedule(admin: DB) {
     const g = (pr.data ?? []).find((x: DB) => x.member_id === m.id)?.data ?? {};
     const name = String(g.profile?.name || m.name).slice(0, 30);
     const items: { key: string; body: string }[] = [];
+    const water: { key: string; body: string }[] = [];
     if (!g.daily?.[now.day]?.water) {
       for (const h of [10, 13, 16]) {
-        if (due(h * 60)) items.push({ key: "water-" + h, body: name + ", ус уух цаг боллоо. Нэг аяга ус уугаарай." });
+        if (due(h * 60)) water.push({ key: "water-" + h, body: name + ", ус уух цаг боллоо. Нэг аяга ус уугаарай." });
       }
     }
-    const times: unknown[] = Array.isArray(p.meal?.times) ? p.meal.times.slice(0, 3) : [];
-    times.forEach((t, i) => {
-      const v = hm(t);
-      if (v !== null && due(v - 30)) {
-        items.push({ key: "meal-" + i, body: name + ", 30 минутын дараа хоолны цаг. Багшийн зөвлөгөөгөө санаарай." });
-      }
-    });
+    // Meals the coach set a time for: a caring nudge 30 minutes before, unless the member already ticked that meal.
+    const plan: DB[] = Array.isArray(p.meal?.plan) ? p.meal.plan.slice(0, 8) : [];
+    const eaten: unknown[] = Array.isArray(g.daily?.[now.day]?.eaten) ? g.daily[now.day].eaten : [];
+    if (plan.length) {
+      plan.forEach((ml, i) => {
+        const v = hm(ml?.t);
+        if (v === null || !due(v - 30) || eaten[i]) return;
+        const foods = (Array.isArray(ml.items) ? ml.items : []).map((x: DB) => String(x?.n || "").trim()).filter(Boolean).slice(0, 3).join(", ");
+        items.push({
+          key: "meal-" + i,
+          body: name + ", 30 минутын дараа " + (i + 1) + "-р хоолны цаг (" + ml.t + ")." + (foods ? " Өнөөдрийн цэс: " + foods + "." : "") +
+            " Хоолоо цагтаа идээрэй, биедээ анхаарал тавиарай.",
+        });
+      });
+    } else {
+      // older data: only meal times, no structured plan
+      const times: unknown[] = Array.isArray(p.meal?.times) ? p.meal.times.slice(0, 3) : [];
+      times.forEach((t, i) => {
+        const v = hm(t);
+        if (v !== null && due(v - 30)) {
+          items.push({ key: "meal-" + i, body: name + ", 30 минутын дараа хоолны цаг. Хоолоо цагтаа идээрэй, биедээ анхаарал тавиарай." });
+        }
+      });
+    }
     // Once the coach uses the monthly calendar (manual), only the dates set there count.
     const manual = p.schedule?.manual === true;
     const st = manual ? hm(p.schedule?.dates?.[now.day]) : hm(p.schedule?.time);
@@ -128,6 +146,7 @@ async function runSchedule(admin: DB) {
       const what = k.type === "c" ? "кардио " + (Number(k.min) || 0) + " минут" : "дасгал";
       items.push({ key: "task-" + String(k.id).slice(0, 40), body: name + ", 30 минутын дараа " + what + " хийх цаг. Амжилт хүсье!" });
     }
+    items.push(...water); // water last, so the daily cap never drops a meal or session reminder for it
     if (!items.length) continue;
     const { data: logged } = await admin.from("push_log").select("key").eq("member_id", m.id).eq("day", now.day);
     let count = (logged ?? []).length;
