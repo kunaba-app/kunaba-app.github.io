@@ -98,7 +98,12 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));assert(text().includes('Товлосон даалгавар'),'scheduled task list');assert(doc.querySelector('.cal .p'),'task day marked');
  const lv=$$('[data-act="leave"]');assert(lv.length>=3,'upcoming sessions listed');
  await click(lv[lv.length-1]);assert.equal(db.t.leaves.length,1,'leave saved: '+toast());
+ {const day=db.t.leaves[0].session_day,same=$$('[data-act="leave"]').filter(b=>b.getAttribute('data-id').slice(0,7)===day.slice(0,7)&&+b.getAttribute('data-ts')-Date.now()>864e5);
+  if(same.length>=2){await click(same[same.length-1]);assert.equal(db.t.leaves.length,2,'second leave ok');const third=$$('[data-act="leave"]').filter(b=>b.getAttribute('data-id').slice(0,7)===day.slice(0,7)&&+b.getAttribute('data-ts')-Date.now()>864e5).pop();
+   if(third){await click(third);assert.equal(db.t.leaves.length,2,'third leave in a 12-session month refused');assert(toast().includes('чөлөөний эрх'));}
+   await click($$('[data-act="unleave"]').pop());assert.equal(db.t.leaves.length,1);}}
  await click('[data-act="go"][data-v="history"]');assert(text().includes('Бие даасан'));
+ assert.equal($$('.hx table').length,2,'one table per exercise');assert.equal($$('.hx table')[0].querySelectorAll('tbody tr').length,2,'one row per set');assert(text().includes('нийт өргөсөн'),'session summary');
  await click('[data-act="go"][data-v="chat"]');assert(text().includes('зурвас алга'));await setv('ch-in','  Багшаа, <b>маргааш</b> хоцорно  ');await submit('chat');
  assert.equal(db.t.messages.length,1);assert.equal(db.t.messages[0].from_coach,false);assert.equal(db.t.messages[0].body,'Багшаа, <b>маргааш</b> хоцорно');assert(text().includes('<b>маргааш</b>'),'message shown as text');
  await setv('ch-in','   ');await submit('chat');assert.equal(db.t.messages.length,1,'blank not sent');

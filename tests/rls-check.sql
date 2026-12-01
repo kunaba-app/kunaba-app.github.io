@@ -64,11 +64,12 @@ begin
     insert into public.sessions (member_id, kind, items) values (m1, 'coach', '[]');
     r := r || ' | 15 member cannot fake a coach session: FAIL';
   exception when others then r := r || ' | 15 member cannot fake a coach session: OK'; end;
-  insert into public.leaves (member_id, session_day) values (m1, d), (m1, d + 1), (m1, d + 2);
+  -- no package registered for that month: the limit is 2
+  insert into public.leaves (member_id, session_day) values (m1, d), (m1, d + 1);
   begin
-    insert into public.leaves (member_id, session_day) values (m1, d + 3);
-    r := r || ' | 16 fourth leave in a month blocked: FAIL';
-  exception when others then r := r || ' | 16 fourth leave in a month blocked: OK'; end;
+    insert into public.leaves (member_id, session_day) values (m1, d + 2);
+    r := r || ' | 16 third leave in a month blocked (12-session rule): FAIL';
+  exception when others then r := r || ' | 16 third leave in a month blocked (12-session rule): OK'; end;
   delete from public.leaves where member_id = m1 and session_day = d; get diagnostics n = row_count;
   r := r || ' | 17 member cancels own leave: ' || case when n = 1 then 'OK' else 'FAIL' end;
   update public.members set name = 'hack', active = false where id = m1; get diagnostics n = row_count;
@@ -88,7 +89,7 @@ begin
   r := r || ' | 21 coach 2 sees nothing of member 1 (' || n || '): ' || case when n = 0 then 'OK' else 'FAIL' end;
   perform set_config('request.jwt.claims', json_build_object('sub', c1, 'email', 'rls-c1@test.invalid', 'role', 'authenticated')::text, true);
   select (select count(*) from public.progress) + (select count(*) from public.sessions) + (select count(*) from public.leaves) into n;
-  r := r || ' | 22 coach 1 sees member 1 progress, session, leaves (' || n || '): ' || case when n = 4 then 'OK' else 'FAIL' end;
+  r := r || ' | 22 coach 1 sees member 1 progress, session, leaves (' || n || '): ' || case when n = 3 then 'OK' else 'FAIL' end;
   insert into public.sessions (member_id, kind, items) values (m1, 'coach', '[]');
   update public.member_months set paid = true where member_id = m1; get diagnostics n = row_count;
   r := r || ' | 23 coach 1 logs session and marks paid: ' || case when n = 1 then 'OK' else 'FAIL' end;

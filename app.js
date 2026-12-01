@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=14;
+var VERSION=15;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -49,8 +49,8 @@ mn:{
  pack:'сарын багц', sessions:'хичээл', attended:'орсон', leave:'чөлөө', carried:'хичээл дараа сар руу шилжинэ',
  pay:'Төлбөр төлөх өдөр', payNote:'Төлбөр одоогоор app-аас гадуур хийгдэнэ.',
  upcoming:'Ирэх хичээлүүд', askLeave:'Чөлөө хүсэх', cancel:'Цуцлах', onLeave:'Чөлөө хүссэн',
- rule:'Чөлөөг хичээлээс 24 цагийн өмнө хүснэ, сард дээд тал нь 3 удаа. Чөлөө авсан хичээл дараа сар руу шилжинэ.',
- late:'Хичээл эхлэхэд 24 цаг хүрэхгүй үлдсэн тул чөлөө авах боломжгүй.', noLeave:'Энэ сарын 3 чөлөөгөө ашигласан байна.', leaveOk:'Чөлөөний хүсэлт багшид илгээгдлээ.', leaveOff:'Чөлөөний хүсэлт цуцлагдлаа.',
+ rule:'Чөлөөг хичээлээс 24 цагийн өмнө хүснэ, сард дээд тал нь 12 хичээлийн багцад 2 удаа, 20 хичээлийн багцад 3 удаа. Чөлөө авсан хичээл дараа сар руу шилжинэ.',
+ late:'Хичээл эхлэхэд 24 цаг хүрэхгүй үлдсэн тул чөлөө авах боломжгүй.', noLeave:'Тэр сарын чөлөөний эрхээ бүрэн ашигласан байна.', leaveOk:'Чөлөөний хүсэлт багшид илгээгдлээ.', leaveOff:'Чөлөөний хүсэлт цуцлагдлаа.',
  lgS:'Багштай хичээл', lgL:'Чөлөө', lgP:'Төлбөр', lgT:'Өнөөдөр',
  lang:'English', reset:'Туршилтыг шинээр эхлүүлэх', logout:'Гарах', resetOk:'Туршилтын өгөгдөл шинэчлэгдлээ.',
  wd:['Ня','Да','Мя','Лх','Пү','Ба','Бя'], wdf:['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'], demo:'Туршилтын хувилбар · жишээ өгөгдөл'
@@ -101,8 +101,8 @@ en:{
  pack:'package', sessions:'sessions', attended:'attended', leave:'leave', carried:'session(s) move to next month',
  pay:'Payment due', payNote:'Payment is handled outside the app for now.',
  upcoming:'Upcoming sessions', askLeave:'Request leave', cancel:'Cancel', onLeave:'Leave requested',
- rule:'Request leave at least 24 hours before a session, up to 3 times a month. A session on leave moves to next month.',
- late:'Less than 24 hours until the session, so leave is not available.', noLeave:'You have used all 3 leaves this month.', leaveOk:'Leave request sent to your coach.', leaveOff:'Leave request cancelled.',
+ rule:'Request leave at least 24 hours before a session, up to 2 times a month on the 12-session package and 3 times on the 20-session package. A session on leave moves to next month.',
+ late:'Less than 24 hours until the session, so leave is not available.', noLeave:'You have used all your leaves for that month.', leaveOk:'Leave request sent to your coach.', leaveOff:'Leave request cancelled.',
  lgS:'Coach session', lgL:'Leave', lgP:'Payment', lgT:'Today',
  lang:'Монгол', reset:'Restart the demo', logout:'Log out', resetOk:'Demo data was reset.',
  wd:['Su','Mo','Tu','We','Th','Fr','Sa'], wdf:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], demo:'Demo version · sample data',
@@ -130,7 +130,7 @@ Object.assign(T.mn,{
  slogan:'Өдөр бүр нэг алхам урагш',
  chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
  nOn:'Сануулга асаах', nOff:'Сануулга унтраах', nOk:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээлээ.', nOkNoTest:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээгдсэнгүй, дараа дахин оролдоно уу.', nOffOk:'Сануулга унтарлаа.', nDenied:'Мэдэгдэл хаалттай байна. Утасны тохиргооноос Kunaba-д мэдэгдэл зөвшөөрнө үү.', nNoSupport:'Энэ хөтөч мэдэгдэл дэмжихгүй байна. iPhone дээр эхлээд Kunaba-г нүүр дэлгэцэд нэмээд, тэндээс нээнэ үү.', nNotReady:'Сануулгын сервер бэлэн болоогүй байна. Багшдаа мэдэгдэнэ үү.', nHint:'Ус, хоол, хичээлийн сануулга энэ утсанд ирнэ. Шөнө 22:00-оос өглөө 08:00 хүртэл ирэхгүй.', mealTimes:'Хоолны цагууд (сануулга 30 минутын өмнө очно)', mealTime:'Хоолны цаг',
- ver:'Хувилбар', menu:'Цэс', menuT:'Тохиргоо', menuClose:'Цэсийг хаах', langNow:'Хэл: Монгол', langTo:'English болгох', mAcct:'Бүртгэл', mApp:'App', mNotif:'Сануулга', mLock:'Түгжээ', tkDate:'Хийх өдөр', tkTime:'Цаг', tkWhen:'Хийх өдөр, цаг (заавал биш)', tkList:'Товлосон даалгавар', lgK:'Даалгавар', tkClear:'Өдрийг арилгах', lfT:'Үлдсэн хичээлийг гараар засах', lfLabel:'Энэ сард үлдсэн хичээл', lfSave:'Хадгалах', lfSaved:'Үлдэгдэл шинэчлэгдлээ.', lfNote:'Гараар зассан', lfReset:'Засварыг арилгах', lfResetOk:'Гар засвар арилгагдлаа.', lfBad:'0-ээс 60 хүртэлх тоо оруулна уу.', lfHint:'Тооцооллоор гарсан үлдэгдэл буруу бол энд зөв тоог бичнэ. Дараа нь хичээл тэмдэглэх бүрд энэ тооноос хасагдана.', plOpen:'Сарын хуваарь', plTitle:'Хичээлийн сарын хуваарь', plHint:'Өдөр дээр дарж сонгоод, доор нь хичээл нэмэх, цагийг нь өөрчлөх, хасах боломжтой.', plPlanned:'Төлөвлөсөн', plOf:'багцаас', plNoPack:'энэ сард багц бүртгэгдээгүй', plAdd:'Энэ өдөр хичээл нэмэх', plDel:'Хичээлийг хасах', plTime:'Цаг', plNone:'Энэ өдөр хичээлгүй.', plHas:'Хичээлтэй', plPick:'Календараас өдөр сонгоно уу.', plFillT:'Давтагдах өдрүүдээр бөглөх', plFillHint:'Долоо хоногийн өдрүүд, цагаа сонгоод товчийг дарахад энэ сарын үлдсэн хоосон өдрүүдэд хичээл нэмэгдэнэ. Гараар тавьсан хичээл хөндөгдөхгүй.', plFill:'Энэ сарыг бөглөх', plFilled:'хичээл нэмэгдлээ.', plFillNone:'Нэмэх өдөр олдсонгүй. Долоо хоногийн өдрүүдээ сонгоно уу.', plClear:'Энэ сарын хуваарийг арилгах', plClear2:'Баталгаажуулах: арилгах', plCleared:'Энэ сарын үлдсэн хичээлүүд арилгагдлаа.', plPrev:'Өмнөх сар', plNext:'Дараа сар', plLeave:'Гишүүн энэ өдөр чөлөө авсан.', plSummary:'Энэ сард төлөвлөсөн хичээл', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
+ ver:'Хувилбар', hSetsN:'сет', hVol:'нийт өргөсөн', hSetCol:'Сет', hKgCol:'Жин, кг', hRepCol:'Давталт', hCount:'хичээл', menu:'Цэс', menuT:'Тохиргоо', menuClose:'Цэсийг хаах', langNow:'Хэл: Монгол', langTo:'English болгох', mAcct:'Бүртгэл', mApp:'App', mNotif:'Сануулга', mLock:'Түгжээ', tkDate:'Хийх өдөр', tkTime:'Цаг', tkWhen:'Хийх өдөр, цаг (заавал биш)', tkList:'Товлосон даалгавар', lgK:'Даалгавар', tkClear:'Өдрийг арилгах', lfT:'Үлдсэн хичээлийг гараар засах', lfLabel:'Энэ сард үлдсэн хичээл', lfSave:'Хадгалах', lfSaved:'Үлдэгдэл шинэчлэгдлээ.', lfNote:'Гараар зассан', lfReset:'Засварыг арилгах', lfResetOk:'Гар засвар арилгагдлаа.', lfBad:'0-ээс 60 хүртэлх тоо оруулна уу.', lfHint:'Тооцооллоор гарсан үлдэгдэл буруу бол энд зөв тоог бичнэ. Дараа нь хичээл тэмдэглэх бүрд энэ тооноос хасагдана.', plOpen:'Сарын хуваарь', plTitle:'Хичээлийн сарын хуваарь', plHint:'Өдөр дээр дарж сонгоод, доор нь хичээл нэмэх, цагийг нь өөрчлөх, хасах боломжтой.', plPlanned:'Төлөвлөсөн', plOf:'багцаас', plNoPack:'энэ сард багц бүртгэгдээгүй', plAdd:'Энэ өдөр хичээл нэмэх', plDel:'Хичээлийг хасах', plTime:'Цаг', plNone:'Энэ өдөр хичээлгүй.', plHas:'Хичээлтэй', plPick:'Календараас өдөр сонгоно уу.', plFillT:'Давтагдах өдрүүдээр бөглөх', plFillHint:'Долоо хоногийн өдрүүд, цагаа сонгоод товчийг дарахад энэ сарын үлдсэн хоосон өдрүүдэд хичээл нэмэгдэнэ. Гараар тавьсан хичээл хөндөгдөхгүй.', plFill:'Энэ сарыг бөглөх', plFilled:'хичээл нэмэгдлээ.', plFillNone:'Нэмэх өдөр олдсонгүй. Долоо хоногийн өдрүүдээ сонгоно уу.', plClear:'Энэ сарын хуваарийг арилгах', plClear2:'Баталгаажуулах: арилгах', plCleared:'Энэ сарын үлдсэн хичээлүүд арилгагдлаа.', plPrev:'Өмнөх сар', plNext:'Дараа сар', plLeave:'Гишүүн энэ өдөр чөлөө авсан.', plSummary:'Энэ сард төлөвлөсөн хичээл', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -155,7 +155,7 @@ Object.assign(T.en,{
  slogan:'One step forward, every day',
  chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
  nOn:'Turn on reminders', nOff:'Turn off reminders', nOk:'Reminders are on. A test notification was sent.', nOkNoTest:'Reminders are on. The test notification was not sent; try again later.', nOffOk:'Reminders are off.', nDenied:'Notifications are blocked. Allow notifications for Kunaba in your phone settings.', nNoSupport:'This browser does not support notifications. On iPhone, first add Kunaba to the Home Screen and open it from there.', nNotReady:'The reminder server is not ready yet. Tell your coach.', nHint:'Water, meal and session reminders arrive on this phone. None between 22:00 and 08:00.', mealTimes:'Meal times (the reminder arrives 30 minutes before)', mealTime:'Meal time',
- ver:'Version', menu:'Menu', menuT:'Settings', menuClose:'Close the menu', langNow:'Language: English', langTo:'Монгол болгох', mAcct:'Account', mApp:'App', mNotif:'Reminders', mLock:'Lock', tkDate:'Day', tkTime:'Time', tkWhen:'Day and time (optional)', tkList:'Scheduled tasks', lgK:'Task', tkClear:'Clear the day', lfT:'Correct remaining sessions by hand', lfLabel:'Sessions left this month', lfSave:'Save', lfSaved:'Remaining sessions updated.', lfNote:'Corrected by hand', lfReset:'Remove the correction', lfResetOk:'Hand correction removed.', lfBad:'Enter a number from 0 to 60.', lfHint:'If the calculated number is wrong, write the right one here. Each session you log afterwards is subtracted from it.', plOpen:'Monthly schedule', plTitle:'Monthly session schedule', plHint:'Tap a day to select it, then add a session, change its time or remove it below.', plPlanned:'Planned', plOf:'of package', plNoPack:'no package registered for this month', plAdd:'Add a session on this day', plDel:'Remove the session', plTime:'Time', plNone:'No session on this day.', plHas:'Session', plPick:'Pick a day on the calendar.', plFillT:'Fill with repeating days', plFillHint:'Pick weekdays and a time, then press the button: sessions are added to the remaining empty days of this month. Sessions you set by hand are not touched.', plFill:'Fill this month', plFilled:'sessions added.', plFillNone:'No days to add. Pick the weekdays first.', plClear:"Clear this month's schedule", plClear2:'Confirm: clear', plCleared:"This month's remaining sessions were cleared.", plPrev:'Previous month', plNext:'Next month', plLeave:'The member is on leave this day.', plSummary:'Sessions planned this month', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
+ ver:'Version', hSetsN:'sets', hVol:'total lifted', hSetCol:'Set', hKgCol:'Weight, kg', hRepCol:'Reps', hCount:'sessions', menu:'Menu', menuT:'Settings', menuClose:'Close the menu', langNow:'Language: English', langTo:'Монгол болгох', mAcct:'Account', mApp:'App', mNotif:'Reminders', mLock:'Lock', tkDate:'Day', tkTime:'Time', tkWhen:'Day and time (optional)', tkList:'Scheduled tasks', lgK:'Task', tkClear:'Clear the day', lfT:'Correct remaining sessions by hand', lfLabel:'Sessions left this month', lfSave:'Save', lfSaved:'Remaining sessions updated.', lfNote:'Corrected by hand', lfReset:'Remove the correction', lfResetOk:'Hand correction removed.', lfBad:'Enter a number from 0 to 60.', lfHint:'If the calculated number is wrong, write the right one here. Each session you log afterwards is subtracted from it.', plOpen:'Monthly schedule', plTitle:'Monthly session schedule', plHint:'Tap a day to select it, then add a session, change its time or remove it below.', plPlanned:'Planned', plOf:'of package', plNoPack:'no package registered for this month', plAdd:'Add a session on this day', plDel:'Remove the session', plTime:'Time', plNone:'No session on this day.', plHas:'Session', plPick:'Pick a day on the calendar.', plFillT:'Fill with repeating days', plFillHint:'Pick weekdays and a time, then press the button: sessions are added to the remaining empty days of this month. Sessions you set by hand are not touched.', plFill:'Fill this month', plFilled:'sessions added.', plFillNone:'No days to add. Pick the weekdays first.', plClear:"Clear this month's schedule", plClear2:'Confirm: clear', plCleared:"This month's remaining sessions were cleared.", plPrev:'Previous month', plNext:'Next month', plLeave:'The member is on leave this day.', plSummary:'Sessions planned this month', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -279,6 +279,9 @@ function points(c){return c.pr.points+50*coachSess(c).length;}
 function inMonth(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();}
 function attended(c){return coachSess(c).filter(function(s){return inMonth(s.created_at);}).length;}
 function leavesUsed(c){var p=ymd(new Date()).slice(0,7);return c.leaves.filter(function(d){return d.slice(0,7)===p;}).length;}
+// Leave allowance follows the package of the month the session is in: 20 sessions -> 3, otherwise 2.
+function leaveMax(c,ym){var mo=c.months.filter(function(x){return x.ym===ym;})[0];return mo&&mo.pack===20?3:2;}
+function leavesIn(c,pre){return c.leaves.filter(function(d){return d.slice(0,7)===pre;}).length;}
 function curMonth(c){return c.months.filter(function(x){return x.ym===nowYm();})[0];}
 function leftBase(c){var p=curMonth(c);return p?p.pack-attended(c)-leavesUsed(c):null;}
 function leftOf(c){var b=leftBase(c);return b==null?null:b+(c.prog.adjust[nowYm()]||0);}
@@ -523,17 +526,30 @@ function scheduleView(){
  var pack=cm?'<div class="card"><h2>'+monthName(m)+(lang==='mn'?'ын багц':' '+t('pack'))+' · '+cm.pack+' '+t('sessions')+'</h2>'+
    '<div class="num" style="font-size:22px;font-weight:800;color:var(--gold);margin-top:6px">'+leftOf(c)+' '+t('left')+'</div>'+
    '<div class="bar" style="margin-top:10px"><i style="width:'+Math.min(100,Math.round(att/cm.pack*100))+'%"></i></div>'+
-   '<div class="muted small num" style="margin-top:8px">'+att+' '+t('attended')+' · '+t('leave')+' '+used+' / 3 · '+used+' '+t('carried')+'</div></div>':'';
+   '<div class="muted small num" style="margin-top:8px">'+att+' '+t('attended')+' · '+t('leave')+' '+used+' / '+leaveMax(c,nowYm())+' · '+used+' '+t('carried')+'</div></div>':'';
  return '<div class="scroll"><h1>'+t('sched')+'</h1>'+pack+payCard(c)+
   '<div class="card"><h2>'+y+' · '+monthName(m)+'</h2><div class="cal num" style="margin-top:10px">'+cells+'</div>'+
    '<div class="legend"><span><i style="background:var(--green)"></i>'+t('lgS')+'</span><span><i style="background:var(--blue)"></i>'+t('lgL')+'</span><span><i style="border:1px solid var(--gold)"></i>'+t('lgK')+'</span><span><i style="border:1px solid var(--text)"></i>'+t('lgT')+'</span></div></div>'+
   '<h2>'+t('upcoming')+'</h2>'+(rows||'<div class="card muted">'+t('noNext')+'</div>')+(trows?'<h2>'+t('tkList')+'</h2>'+trows:'')+'<div class="muted small">'+t('rule')+'</div></div>'+tabs();
 }
-function itemLine(it){var sets=Array.isArray(it.sets)?it.sets:[];return '<div style="margin-top:10px"><div style="font-weight:600">'+exName(it.k)+'</div><div class="muted small num" style="margin-top:2px">'+sets.map(function(st,j){return (j+1)+') '+esc(st.kg)+' '+t('kg')+' × '+esc(st.reps);}).join(' · ')+'</div></div>';}
+function itemTable(it,col){
+ var sets=Array.isArray(it.sets)?it.sets:[];
+ return '<div class="hx"><div class="hx-h"><span style="color:'+col+'">'+exName(it.k)+'</span><span class="muted small num">'+sets.length+' '+t('hSetsN')+'</span></div>'+
+  '<table><thead><tr><th scope="col">'+t('hSetCol')+'</th><th scope="col">'+t('hKgCol')+'</th><th scope="col">'+t('hRepCol')+'</th></tr></thead><tbody>'+
+  sets.map(function(st,j){return '<tr><th scope="row">'+(j+1)+'</th><td>'+esc(st.kg)+'</td><td>'+esc(st.reps)+'</td></tr>';}).join('')+'</tbody></table></div>';
+}
 function historyList(c){
- return c.sessions.map(function(h){var d=new Date(h.created_at);
-  return '<div class="card"><div class="row"><div class="grow"><b>'+dayLabel(d)+'</b><div class="muted small num">'+p2(d.getHours())+':'+p2(d.getMinutes())+'</div></div><span class="pill'+(h.kind==='coach'?'':' gold')+'">'+(h.kind==='coach'?t('hCoach'):t('hSolo'))+'</span></div>'+
-   (Array.isArray(h.items)?h.items:[]).map(itemLine).join('')+(h.note?'<div class="muted small" style="margin-top:10px">'+t('noteLbl')+': '+esc(h.note)+'</div>':'')+'</div>';}).join('');
+ var out='', lastM='';
+ c.sessions.forEach(function(h){
+  var d=new Date(h.created_at), items=Array.isArray(h.items)?h.items:[], coach=h.kind==='coach', col=coach?'var(--green)':'var(--gold)', mk=d.getFullYear()*12+d.getMonth();
+  if(mk!==lastM){lastM=mk;var n=c.sessions.filter(function(x){var xd=new Date(x.created_at);return xd.getFullYear()*12+xd.getMonth()===mk;}).length;
+   out+='<div class="row" style="margin-top:6px"><h2 class="grow">'+monthLabel(mk)+'</h2><span class="muted small num">'+n+' '+t('hCount')+'</span></div>';}
+  var nsets=0, vol=0;items.forEach(function(it){(Array.isArray(it.sets)?it.sets:[]).forEach(function(st){nsets++;vol+=(Number(st.kg)||0)*(Number(st.reps)||0);});});
+  out+='<div class="card" style="border-left:4px solid '+col+'"><div class="row"><div class="grow"><b>'+dayLabel(d)+'</b><div class="muted small num">'+p2(d.getHours())+':'+p2(d.getMinutes())+'</div></div><span class="pill'+(coach?'':' gold')+'">'+(coach?t('hCoach'):t('hSolo'))+'</span></div>'+
+   '<div class="small num" style="margin-top:8px;color:var(--soft)">'+items.length+' '+t('exercises')+' · '+nsets+' '+t('hSetsN')+' · '+t('hVol')+' <b style="color:'+col+'">'+Math.round(vol).toLocaleString('en-US')+' '+t('kg')+'</b></div>'+
+   items.map(function(it){return itemTable(it,col);}).join('')+(h.note?'<div class="small" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--raise);color:var(--soft)"><b>'+t('noteLbl')+':</b> '+esc(h.note)+'</div>':'')+'</div>';
+ });
+ return out;
 }
 function historyView(){return '<div class="scroll"><h1>'+t('hist')+'</h1>'+(historyList(me)||'<div class="card muted">'+t('hEmpty')+'</div>')+'</div>'+tabs();}
 
@@ -683,7 +699,7 @@ function leftFixCard(c){
 function memberPage(){
  var c=cur, joined=!!c.m.user_id, cm=curMonth(c), last=c.months[c.months.length-1], nextYm=last?last.ym+1:nowYm();
  var ms=c.months.map(function(x){return '<div class="row" style="margin-top:10px"><div class="grow"><b>'+monthLabel(x.ym)+'</b><div class="muted small num">'+x.pack+' '+t('sessions')+' · '+price(x.pack)+'</div></div><span class="pill'+(x.paid?'':' gold')+'">'+(x.paid?t('cPaid'):t('cUnpaid'))+'</span><button class="btn" data-act="togglePaid" data-ym="'+x.ym+'">'+(x.paid?t('cMarkUnpaid'):t('cMarkPaid'))+'</button></div>';}).join('');
- var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / 3 · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
+ var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / '+leaveMax(c,nowYm())+' · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
   '<div class="card" style="background:var(--gold-bg)"><span class="muted small">'+t('code')+'</span><div class="num" style="font-size:24px;font-weight:800;letter-spacing:.08em">'+esc(c.m.invite_code)+'</div><div class="muted small" style="margin-top:8px">'+t('mCodeNote')+'</div></div>';
  return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+leftFixCard(c)+
   '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="plan">'+t('plOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button>'+(joined?'<button class="btn'+(unread(c)?' gold':'')+'" data-act="cChat">'+t('chat')+(unread(c)?' · '+unread(c):'')+'</button>':'')+'</div>'+bodyCard(c)+
@@ -795,8 +811,9 @@ async function click(b){
   me.sessions.unshift(row);var s=wstate(me,k.id);s.done=true;me.pr.points+=50;await saveProgress(me);view='home';render(false);toast(t('finished'));}
  else if(act==='leave'){
   if(+b.getAttribute('data-ts')-Date.now()<24*3600*1000){toast(t('late'));return;}
-  if(leavesUsed(me)>=3){toast(t('noLeave'));return;}
-  var day=b.getAttribute('data-id');await q(sb.from('leaves').insert({member_id:me.m.id,session_day:day}));me.leaves.push(day);render(true);toast(t('leaveOk'));}
+  var day=b.getAttribute('data-id'), dparts=day.split('-');
+  if(leavesIn(me,day.slice(0,7))>=leaveMax(me,(+dparts[0])*12+(+dparts[1])-1)){toast(t('noLeave'));return;}
+ await q(sb.from('leaves').insert({member_id:me.m.id,session_day:day}));me.leaves.push(day);render(true);toast(t('leaveOk'));}
  else if(act==='unleave'){var dy=b.getAttribute('data-id');await q(sb.from('leaves').delete().eq('member_id',me.m.id).eq('session_day',dy));me.leaves=me.leaves.filter(function(x){return x!==dy;});render(true);toast(t('leaveOff'));}
  /* coach: navigation */
  else if(act==='addToggle'){addOpen=!addOpen;addErr='';render(true);}

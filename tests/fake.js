@@ -20,7 +20,7 @@ function makeClient(db,store){
      if(st.tn==='members'){if(rows.some(r=>r.coach_id===p.coach_id&&r.email===p.email))return res({data:null,error:{message:'duplicate key',code:'23505'}});Object.assign(p,{id:crypto.randomUUID(),user_id:null,active:true,attended:0,joined_at:null,created_at:new Date().toISOString(),...p});}
      if(st.tn==='sessions'){p.id=crypto.randomUUID();p.created_at=new Date(Date.now()+db.t.sessions.length).toISOString();if(!['coach','solo'].includes(p.kind))return res({data:null,error:{message:'check',code:'23514'}});}
      if(st.tn==='messages'){if(!p.body||p.body.length>1000)return res({data:null,error:{message:'check',code:'23514'}});p.id=crypto.randomUUID();p.read=false;p.created_at=new Date(Date.now()+db.t.messages.length).toISOString();}
-     if(st.tn==='leaves'){if(rows.filter(r=>r.member_id===p.member_id&&r.session_day.slice(0,7)===p.session_day.slice(0,7)).length>=3)return res({data:null,error:{message:'leave_limit_reached'}});}
+     if(st.tn==='leaves'){if(rows.filter(r=>r.member_id===p.member_id&&r.session_day.slice(0,7)===p.session_day.slice(0,7)).length>=((db.t.member_months.find(m=>m.member_id===p.member_id&&m.ym===(+p.session_day.slice(0,4))*12+(+p.session_day.slice(5,7))-1)||{}).pack===20?3:2))return res({data:null,error:{message:'leave_limit_reached'}});}
      if(st.tn==='member_months'&&![12,20].includes(p.pack))return res({data:null,error:{message:'check',code:'23514'}});
      rows.push(p);out=[p];}}
    else if(st.op==='update'){out=rows.filter(match);out.forEach(r=>Object.assign(r,clone(st.payload)));}
