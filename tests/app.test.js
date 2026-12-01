@@ -128,8 +128,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // failure: save error -> toast, state reloaded from server
  await act('logout');
  // coach again
- await login('coach@x.mn','coachpass');assert(text().includes('67%'),'coach sees completion');assert(text().includes('Чат 1'),'unread badge on list');
- await act('mOpen');await act('cChat');assert(text().includes('хоцорно'));assert.equal(db.t.messages[0].read,true,'coach read it');await setv('ch-in','За, ойлголоо');await submit('chat');assert.equal(db.t.messages[1].from_coach,true);await act('mBackTo');assert(text().includes('86'),'coach sees points');
+ await login('coach@x.mn','coachpass');assert(text().includes('67%'),'coach sees completion');assert(text().includes('Чат 1'),'unread badge on list');assert(text().includes('Чөлөө хүссэн:'),'leave request on the list');assert($('.card .pill.gold')&&text().includes('Шинэ'),'marked new');assert(text().includes('Гишүүд 2'),'tab counts chat + leave');
+ await act('mOpen');assert(win.localStorage.getItem('kunaba-lvseen').includes(db.t.leaves[0].session_day),'opening the member marks it seen');await act('cChat');assert(text().includes('хоцорно'));assert.equal(db.t.messages[0].read,true,'coach read it');await setv('ch-in','За, ойлголоо');await submit('chat');assert.equal(db.t.messages[1].from_coach,true);await act('mBackTo');assert(text().includes('86'),'coach sees points');
  await act('session');await act('dCopy');assert(text().includes('Хийсэн хөдөлгөөн · 2'));
  await chg(doc.getElementById('ds-0-0-kg'),'70');await chg(doc.getElementById('s-note'),'Сайн байлаа');
  db.fail=true;await act('dFinish');assert(toast().includes('Холболт')||toast().includes('Хадгалагдсангүй'),'failure toast: '+toast());assert.equal(db.t.sessions.length,1);
