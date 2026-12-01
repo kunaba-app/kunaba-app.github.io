@@ -148,9 +148,18 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await chg(doc.getElementById('b-meal'),'Өглөө: өндөг\n<b>Орой</b>: ногоо');assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');
  assert(db.t.programs[0].data.meal.text.includes('өндөг'));assert.equal(db.t.programs[0].data.tasks.length,3,'tasks kept');await act('mBackTo');
  // contest: announce from the coach list
- await act('cBack');assert(text().includes('Орлого'),'income card');assert(text().includes('Ирэх 7 хоногийн хичээл'),'schedule card');{const L=db.t.leaves[0].session_day;const inWeek=(new Date(L+'T23:59:59')-Date.now())<7*864e5;assert(!inWeek||doc.querySelector('.pill.blue'),'leave marked in coach schedule');}assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
+ await act('cBack');assert.equal($$('.tabs button').length,3,'coach tabs');
+ // coach schedule tab: week strip and the day's agenda
+ await click('[data-act="cTab"][data-v="cal"]');assert(text().includes('Хичээлийн хуваарь'));assert.equal($$('[data-act="calDay"]').length,7,'seven day chips');
+ {const S=db.t.programs[0].data.schedule,keys=Object.keys(S.dates).sort(),td=new Date(),tdk=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);const fut=keys.find(k=>k>tdk);
+  let guard=0;while(!$('[data-act="calDay"][data-d="'+fut+'"]')&&guard++<8)await act('calNext');await click('[data-act="calDay"][data-d="'+fut+'"]');
+  assert(text().includes(S.dates[fut]),'session time in the agenda');assert(text().includes('Саруул'));assert(!$('[data-act="calLog"]'),'future sessions cannot be logged yet');
+  if(db.t.leaves.some(l=>l.session_day===fut))assert($('.pill.blue'),'leave marked');
+  await act('calToday');assert(text().includes('Кардио'),'dated task shows in today agenda');
+  await click('.task[data-act="mOpen"]');assert(text().includes('Сарын хуваарь'),'tapping an agenda row opens the member');await act('cBack');assert(text().includes('Хичээлийн хуваарь'),'back returns to the schedule tab');}
+ await click('[data-act="cTab"][data-v="more"]');assert(text().includes('Орлого'),'income card');assert(text().includes('1,500,000 ₮'),'income sum');assert(text().includes('зарлагдаагүй'));assert(!db.t.coach_library[0].contest||!db.t.coach_library[0].contest.on);
  await setv('lb-title','12-р сарын уралдаан');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,true);assert.equal(db.t.coach_library[0].custom.length,1,'library kept');
- await act('lbSee');assert(text().includes('С.'),'coach sees board');
+ await act('lbSee');assert(text().includes('С.'),'coach sees board');await click('[data-act="cTab"][data-v="list"]');
  await act('mOpen');
  // new week
  await act('builder');await act('week');await act('week');
@@ -184,7 +193,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert.equal(db.t.member_months.find(x=>x.member_id===db.t.members[1].id).pack,20);
  await act('mDel');assert.equal(db.t.members.length,2);await act('mDel');assert.equal(db.t.members.length,1);
  // ending the contest hides the board from members
- await act('cBack').catch(()=>{});await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
+ await act('cBack').catch(()=>{});await click('[data-act="cTab"][data-v="more"]');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
  await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
  await act('logout');await login('coach@x.mn','coachpass');
  // english
