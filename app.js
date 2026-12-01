@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=48;
+var VERSION=49;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -425,7 +425,9 @@ function keypad(title,sub){
  return logo()+'<div style="text-align:center"><div>'+title+'</div><div class="muted">'+sub+'</div></div><div class="pins" role="img" aria-label="'+entry.length+' / 4">'+pins+'</div>'+
   (pinErr?'<div style="color:var(--gold);font-weight:600">'+t('wrongPin')+'</div>':'')+'<div class="keys">'+keys+'</div>';
 }
-function logo(){return '<div style="position:relative;width:64px;height:64px;border-radius:18px;background:var(--card);border:1px solid var(--raise);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800">K<i style="position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:4px;background:var(--gold)"></i></div><div style="font-size:22px;font-weight:800;letter-spacing:.04em;margin-top:-8px">Kunaba</div>';}
+// Logo mark "I": a solid K whose upper arm cuts upward.
+var LOGO_MARK='<path d="M22 18h18v64H22z"/><path d="M44 50L64 18h20L58 56z"/><path d="M50 60l12-12 24 34H66z"/>';
+function logo(){return '<div role="img" aria-label="Kunaba" style="width:76px;height:76px;border-radius:20px;background:var(--green);padding:14px;box-sizing:border-box"><svg viewBox="18 14 72 72" aria-hidden="true" style="display:block;width:100%;height:100%" fill="var(--on)">'+LOGO_MARK+'</svg></div><div style="font-size:24px;font-weight:800;letter-spacing:-.01em;margin-top:-6px">Kunaba</div>';}
 
 /* ---------- library names ---------- */
 function custom(k){return LIBX.custom.filter(function(c){return c.k===k;})[0];}
