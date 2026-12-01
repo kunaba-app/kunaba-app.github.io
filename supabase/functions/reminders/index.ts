@@ -142,13 +142,18 @@ async function runSchedule(admin: DB) {
     if (planned && !onLeave && st !== null && due(st - 60)) {
       items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
     }
+    const ctNames: Record<string, string> = {
+      tread: "гүйлтийн зам", stairs: "шат", ski: "цана", ellip: "эллипс", bike: "дугуй", row: "сэлүүрт тренажёр",
+      rope: "дээс", walk: "гадаа алхалт", run: "гадаа гүйлт", swim: "усанд сэлэлт",
+    };
+    const ctOf = (v: unknown) => (typeof v === "string" && ctNames[v] ? " (" + ctNames[v] + ")" : "");
     // Solo workout, cardio or abs the coach put on today's calendar: remind 30 minutes before.
     const kinds: Record<string, string> = { solo: "бие даасан дасгал", cardio: "кардио", abs: "хэвлийн дасгал" };
     const acts: DB[] = Array.isArray(p.schedule?.acts?.[now.day]) ? p.schedule.acts[now.day].slice(0, 4) : [];
     for (const a of acts) {
       const v = hm(a?.tm);
       if (v === null || !kinds[a?.k] || !due(v - 30)) continue;
-      items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
+      items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + (a.k === "cardio" ? ctOf(a.ct) : "") + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
     }
     // Tasks the coach put on a day and time: remind 30 minutes before, unless already done.
     const tk: DB[] = Array.isArray(p.tasks) ? p.tasks : [];
@@ -157,7 +162,7 @@ async function runSchedule(admin: DB) {
       const v = hm(k?.tm);
       if (k?.d !== now.day || v === null || !due(v - 30)) continue;
       if (sameWeek && g.tasks?.[k.id]?.done) continue;
-      const what = k.type === "c" ? "кардио " + (Number(k.min) || 0) + " минут" : "дасгал";
+      const what = k.type === "c" ? "кардио" + ctOf(k.ct) + " " + (Number(k.min) || 0) + " минут" : "дасгал";
       items.push({ key: "task-" + String(k.id).slice(0, 40), body: name + ", 30 минутын дараа " + what + " хийх цаг. Амжилт хүсье!" });
     }
     items.push(...water); // water last, so the daily cap never drops a meal or session reminder for it

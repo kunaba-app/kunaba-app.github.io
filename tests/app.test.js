@@ -52,8 +52,8 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   const free=$$('[data-act="pDay"]').find(b=>!S.dates[b.getAttribute('data-d')]);await click(free);await setv('p-time','07:15');await act('pAdd');
   const k=free.getAttribute('data-d');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:15','manual day with its own time');
   await setv('p-time','07:45');await act('pAdd');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:45','adding again changes the time');
-  doc.getElementById('p-kind').value='cardio';await setv('p-time','18:00');await act('pAdd');doc.getElementById('p-kind').value='abs';await setv('p-time','06:30');await act('pAdd');
-  assert.deepEqual(db.t.programs[0].data.schedule.acts[k],[{k:'abs',tm:'06:30'},{k:'cardio',tm:'18:00'}],'other kinds saved in time order');assert(text().includes('Хэвлийн дасгал'));
+  doc.getElementById('p-kind').value='cardio';doc.getElementById('p-ct').value='ski';await setv('p-time','18:00');await act('pAdd');doc.getElementById('p-kind').value='abs';await setv('p-time','06:30');await act('pAdd');
+  assert.deepEqual(db.t.programs[0].data.schedule.acts[k],[{k:'abs',tm:'06:30'},{k:'cardio',tm:'18:00',ct:'ski'}],'other kinds saved in time order');assert(text().includes('Кардио · Цана'));assert(text().includes('Хэвлийн дасгал'));
   await click('[data-act="paDel"][data-i="1"]');assert.equal(db.t.programs[0].data.schedule.acts[k].length,1);
   await act('pLeave');assert.equal(db.t.leaves.length,1,'coach marks a leave by hand');assert.equal(db.t.leaves[0].session_day,k);assert(text().includes('Чөлөөг цуцлах'));await act('pLeave');assert.equal(db.t.leaves.length,0,'coach cancels it');
   await act('pDel');assert(!db.t.programs[0].data.schedule.dates[k],'manual day removed');assert.equal(Object.keys(db.t.programs[0].data.schedule.dates).length,n);}
@@ -67,7 +67,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await setv('x-mn','Гүүр');await submit('addEx');assert.equal(db.t.coach_library[0].custom.length,1);
  await click('[data-act="rEdit"][data-k="squat"]');await setv('r-mn','Суулт');await setv('r-en','Squat');await submit('rename');assert.equal(db.t.coach_library[0].rename.squat.mn,'Суулт');
  await act('tDone');await act('tAddC');
- {const tdy=new Date();const iso=tdy.getFullYear()+'-'+('0'+(tdy.getMonth()+1)).slice(-2)+'-'+('0'+tdy.getDate()).slice(-2);await chg(doc.getElementById('td-1'),iso);await chg(doc.getElementById('tt-1'),'18:30');assert.equal(db.t.programs[0].data.tasks[1].d,iso);assert.equal(db.t.programs[0].data.tasks[1].tm,'18:30');}
+ {const tdy=new Date();const iso=tdy.getFullYear()+'-'+('0'+(tdy.getMonth()+1)).slice(-2)+'-'+('0'+tdy.getDate()).slice(-2);await chg(doc.getElementById('td-1'),iso);await chg(doc.getElementById('tt-1'),'18:30');assert.equal(db.t.programs[0].data.tasks[1].d,iso);assert.equal(db.t.programs[0].data.tasks[1].tm,'18:30');await chg(doc.getElementById('tc-1'),'stairs');assert.equal(db.t.programs[0].data.tasks[1].ct,'stairs','cardio kind saved');assert(text().includes('Кардио · Шат · 30'));}
  await act('tAddW');await act('toggleHide');await act('tDone');
  let P=db.t.programs[0].data;assert.equal(P.tasks.length,3);assert.equal(P.tasks[0].ex[0].sets,2);assert.equal(P.tasks[0].note,'Гүн суу');assert.equal(P.tasks[2].hide,true);assert(P.rev>0);
  // months
@@ -92,7 +92,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await setv('cl-code',M.invite_code.toLowerCase());await submit('claim');
  assert(text().includes('Саруул'),'home shows name');assert(db.t.members[0].user_id,'claimed');
  assert.equal(db.t.progress[0].data.profile.phone,'99112233');assert(db.t.progress[0].data.profile.agreedAt);
- assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('· 18:30'),'member sees the task day and time');assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
+ assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('Кардио · Шат · 30 мин'),'member sees the cardio kind');assert(text().includes('· 18:30'),'member sees the task day and time');assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
  // cardio 45 on 30 -> 36 pts
  await act('cardio');await setv('min-'+P.tasks[1].id,'45');await submit('cardio');
  assert.equal(db.t.progress[0].data.points,36);assert(text().includes('1 / 3'));
@@ -106,7 +106,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('finish');
  assert.equal(db.t.sessions.length,1);assert.equal(db.t.sessions[0].kind,'solo');assert.equal(db.t.sessions[0].items[0].sets[0].kg,62.5);
  assert.equal(db.t.progress[0].data.points,86);assert(text().includes('2 / 3'));
- assert(text().includes('Өнөөдөр шатаасан'),'calorie card on home');assert(text().includes('≈ 410 ккал'),'estimate = cardio 370 + workout 40: '+(text().match(/≈ [\d,]+ ккал/)||[''])[0]);
+ assert(text().includes('Өнөөдөр шатаасан'),'calorie card on home');assert(text().includes('≈ 500 ккал'),'estimate = stairs cardio 460 (8.8 x 70 kg x 0.75 h = 462) + workout 40: '+(text().match(/≈ [\d,]+ ккал/)||[''])[0]);
  await act('open');assert($$('[data-act="set"]').every(b=>b.disabled),'finished workout is read-only');await click('[data-act="go"][data-v="home"]');
  // schedule + leave
  await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));assert(text().includes('Товлосон даалгавар'),'scheduled task list');assert(text().includes('Хэвлийн дасгал'),'member sees the abs workout the coach planned');assert(doc.querySelector('.cal .p'),'task day marked');
