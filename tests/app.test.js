@@ -135,6 +135,13 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert(text().includes('Хийсэн хөдөлгөөн · 2'),'draft survived the failure');
  await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
  assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));
+ // the coach sets the package in use by hand: last month's, not yet registered, 12 sessions, paid
+ {const nowYm=new Date().getFullYear()*12+new Date().getMonth();await click('[data-act="sec"][data-k="left"]');await setv('lf-n','2');await submit('leftFix');assert(text().includes('2 үлдсэн'));
+  await chg(doc.getElementById('pk-ym'),String(nowYm-1));doc.getElementById('pk-pack').value='12';doc.getElementById('pk-paid').checked=true;await submit('pkSet');
+  assert.equal(db.t.programs[0].data.activeYm,nowYm-1,'package in use set by hand');const r=db.t.member_months.find(x=>x.ym===nowYm-1);assert(r&&r.paid===true&&r.pack===12,'month created as paid');
+  assert(text().includes('12 хичээл · 2 үлдсэн'),'hand-corrected sessions left carried over: '+(text().match(/\d+ хичээл · -?\d+ үлдсэн/)||[''])[0]);
+  await chg(doc.getElementById('pk-ym'),String(nowYm));assert.equal(doc.getElementById('pk-paid').checked,false,'form shows the chosen month\'s own payment status');await submit('pkSet');assert.equal(db.t.programs[0].data.activeYm,nowYm);
+  await click('[data-act="pkDel"][data-ym="'+(nowYm-1)+'"]');await click('[data-act="pkDel"][data-ym="'+(nowYm-1)+'"]');assert.equal(db.t.member_months.length,1);await act('lfReset');await click('[data-act="sec"][data-k="left"]');}
  assert(!doc.getElementById('lf-n'),'correction form is tucked away until opened');await click('[data-act="sec"][data-k="left"]');
  {await setv('lf-n','7');await submit('leftFix');assert(text().includes('7 үлдсэн'),'left corrected by hand');assert(text().includes('Гараар зассан'));const adj=Object.values(db.t.programs[0].data.adjust)[0];assert(adj<0,'stored as a difference: '+adj);
   await setv('lf-n','99');await submit('leftFix');assert(toast().includes('60'),'out of range refused');await act('lfReset');assert.equal(Object.keys(db.t.programs[0].data.adjust).length,0);}assert(text().includes('11 үлдсэн'),'12 minus 1 attended; leave does not use up a session');
