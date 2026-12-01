@@ -95,6 +95,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('finish');
  assert.equal(db.t.sessions.length,1);assert.equal(db.t.sessions[0].kind,'solo');assert.equal(db.t.sessions[0].items[0].sets[0].kg,62.5);
  assert.equal(db.t.progress[0].data.points,86);assert(text().includes('2 / 3'));
+ assert(text().includes('Өнөөдөр шатаасан'),'calorie card on home');assert(text().includes('≈ 410 ккал'),'estimate = cardio 370 + workout 40: '+(text().match(/≈ [\d,]+ ккал/)||[''])[0]);
  await act('open');assert($$('[data-act="set"]').every(b=>b.disabled),'finished workout is read-only');await click('[data-act="go"][data-v="home"]');
  // schedule + leave
  await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));assert(text().includes('Товлосон даалгавар'),'scheduled task list');assert(doc.querySelector('.cal .p'),'task day marked');
@@ -105,7 +106,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
    if(third){await click(third);assert.equal(db.t.leaves.length,2,'third leave in a 12-session month refused');assert(toast().includes('чөлөөний эрх'));}
    await click($$('[data-act="unleave"]').pop());assert.equal(db.t.leaves.length,1);}}
  await click('[data-act="go"][data-v="history"]');assert(text().includes('Бие даасан'));
- assert.equal($$('.hx table').length,2,'one table per exercise');assert.equal($$('.hx table')[0].querySelectorAll('tbody tr').length,2,'one row per set');assert(text().includes('нийт өргөсөн'),'session summary');
+ assert.equal($$('.hx table').length,2,'one table per exercise');assert.equal($$('.hx table')[0].querySelectorAll('tbody tr').length,2,'one row per set');assert(text().includes('нийт өргөсөн'),'session summary');assert(text().includes('≈ 40 ккал'),'per-session estimate in history');
  await click('[data-act="go"][data-v="chat"]');assert(text().includes('зурвас алга'));await setv('ch-in','  Багшаа, <b>маргааш</b> хоцорно  ');await submit('chat');
  assert.equal(db.t.messages.length,1);assert.equal(db.t.messages[0].from_coach,false);assert.equal(db.t.messages[0].body,'Багшаа, <b>маргааш</b> хоцорно');assert(text().includes('<b>маргааш</b>'),'message shown as text');
  await setv('ch-in','   ');await submit('chat');assert.equal(db.t.messages.length,1,'blank not sent');
