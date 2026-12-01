@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=28;
+var VERSION=29;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -21,7 +21,7 @@ mn:{
  cPending:'Урилга хүлээгдэж буй', cJoined:'Бүртгүүлсэн', cCancel:'Урилга цуцлах', cLeft:'үлдсэн', cReset:'Нэвтрэх кодыг шинэчлэх', cNewPin:'Шинэ нэвтрэх код', cTell:'Гишүүндээ хэлж өгнө үү.',
  cLive:'Туршилтын гишүүн · гишүүний талд хийсэн зүйл энд шууд харагдана', cSample:'Жишээ гишүүд', cInvites:'Урилгууд', cActive:'идэвхтэй', cWaiting:'урилга хүлээгдэж буй',
  cMonths:'Багцын сарууд', cAddMonth:'Сар нэмэх', cPaid:'Төлсөн', cUnpaid:'Төлөөгүй', cMarkPaid:'Төлсөн болгох', cMarkUnpaid:'Төлөөгүй болгох', cRemove:'Сүүлийн сарыг хасах', cPaidNow:'Төлбөрөө төлсөн', cMonthAdded:'Сар нэмэгдлээ. Гишүүний Хуваарь дээр харагдана.',
- paidUntil:'хүртэл төлбөр төлөгдсөн', payFor:'Төлбөр хүлээгдэж буй', nextPay:'Дараагийн төлбөр',
+ paidUntil:'төлөгдсөн', payFor:'Төлбөр хүлээгдэж буй', nextPay:'Дараагийн төлбөр',
  bOpen:'Хөтөлбөр зохиох', bTitle:'Хөтөлбөр зохиох', bFocus:'Чиглэл', bShow:'Гишүүний апп дээр харуулах', bShowHint:'Унтраавал гишүүнд “Багштай хамт” гэж л харагдана.', bOn:'Асаалттай', bOff:'Унтраалттай',
  bSel:'Сонгосон хөдөлгөөн', bEmpty:'Доорх сангаас хөдөлгөөн сонгож нэмнэ.', bLib:'Хөдөлгөөний сан', bSets:'Сет', bReps:'Давталт', bKg:'Жин, кг', bRemove:'Хасах', bAdded:'Нэмсэн',
  bNote:'Гишүүнд үлдээх тэмдэглэл', bSave:'Хадгалаад буцах', bSaved:'Хөтөлбөр хадгалагдлаа. Гишүүний талд шинэчлэгдсэн.', noteLbl:'Багшийн тэмдэглэл', noProg:'Багш хөтөлбөр оруулаагүй байна.',
@@ -73,7 +73,7 @@ en:{
  cPending:'Invite pending', cJoined:'Signed up', cCancel:'Cancel invite', cLeft:'left', cReset:'Reset login code', cNewPin:'New login code', cTell:'Tell your member.',
  cLive:'Demo member · what you do on the member side shows here', cSample:'Sample members', cInvites:'Invites', cActive:'active', cWaiting:'invites pending',
  cMonths:'Package months', cAddMonth:'Add month', cPaid:'Paid', cUnpaid:'Unpaid', cMarkPaid:'Mark as paid', cMarkUnpaid:'Mark as unpaid', cRemove:'Remove last month', cPaidNow:'Already paid', cMonthAdded:'Month added. It shows on the member\'s Schedule.',
- paidUntil:'Paid through', payFor:'Payment pending', nextPay:'Next payment',
+ paidUntil:'Paid:', payFor:'Payment pending', nextPay:'Next payment',
  bOpen:'Build program', bTitle:'Build program', bFocus:'Focus', bShow:"Show in the member's app", bShowHint:'When off, the member only sees “With coach”.', bOn:'On', bOff:'Off',
  bSel:'Selected exercises', bEmpty:'Pick exercises from the library below.', bLib:'Exercise library', bSets:'Sets', bReps:'Reps', bKg:'Weight, kg', bRemove:'Remove', bAdded:'Added',
  bNote:'Note for the member', bSave:'Save and go back', bSaved:"Program saved. The member's side is updated.", noteLbl:"Coach's note", noProg:'Your coach has not added a program yet.',
