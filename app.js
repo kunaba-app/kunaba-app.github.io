@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=24;
+var VERSION=25;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -746,8 +746,8 @@ function planView(){
  var panel;
  if(!planDay||planDay.slice(0,7)!==ymd(new Date(y,m,1)).slice(0,7))panel='<div class="card muted">'+t('plPick')+'</div>';
  else{var pd=planDay.split('-'), pdt=new Date(+pd[0],+pd[1]-1,+pd[2]), ptm=sessTime(c,pdt), onLv=c.leaves.indexOf(planDay)>=0, pacts=actsOn(c,planDay);
-  var prow=function(col,tm,label,btns){return '<div class="row" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--raise);border-left:4px solid '+col+';flex-wrap:wrap"><b class="num" style="width:52px;color:'+col+'">'+tm+'</b><span class="grow" style="font-weight:600">'+label+'</span>'+btns+'</div>';};
-  var list=(ptm?prow(onLv?'var(--blue)':'var(--green)',ptm,t('k_coach')+(onLv?' · '+t('lgL'):''),'<button class="btn'+(onLv?'':' gold')+'" data-act="pLeave">'+(onLv?t('plLvDel'):t('plLvAdd'))+'</button><button class="btn" data-act="pDel" aria-label="'+t('plDel')+'">−</button>'):'')+
+  var prow=function(col,tm,label,btns,below){return '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--raise);border-left:4px solid '+col+'"><div class="row"><b class="num" style="width:52px;color:'+col+'">'+tm+'</b><span class="grow" style="font-weight:600">'+label+'</span>'+(below?'':btns)+'</div>'+(below?'<div class="row" style="margin-top:8px;flex-wrap:wrap">'+btns+'</div>':'')+'</div>';};
+  var list=(ptm?prow(onLv?'var(--blue)':'var(--green)',ptm,t('k_coach')+(onLv?' · '+t('lgL'):''),'<button class="btn'+(onLv?'':' gold')+'" data-act="pLeave">'+(onLv?t('plLvDel'):t('plLvAdd'))+'</button><button class="btn" data-act="pDel">'+t('plDel')+'</button>',true):'')+
    pacts.map(function(a,ai){return prow('var(--gold)',a.tm,t('k_'+a.k),'<button class="btn" data-act="paDel" data-i="'+ai+'" aria-label="'+t('plActDel')+': '+t('k_'+a.k)+'">−</button>');}).join('');
   panel='<div class="card"><b>'+dayLabel(pdt)+'</b><div class="muted small" style="margin-top:4px">'+t('plDayPlan')+'</div>'+(list||'<div class="muted small" style="margin-top:10px">'+t('plNone')+'</div>')+
    (ptm?'<div class="muted small" style="margin-top:8px">'+t('plLvNote')+'</div>':'')+
