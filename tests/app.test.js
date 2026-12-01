@@ -187,8 +187,11 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await act('builder');await act('week');await act('week');
  assert(db.t.programs[0].data.rev>P.rev);
  await act('mBackTo');assert(text().includes('0%'),'reset after new week');
- await act('mActive');assert.equal(db.t.members[0].active,false);await act('mActive');
- await act('cBack');await act('logout');
+ await act('mActive');assert.equal(db.t.members[0].active,false);
+ await act('cBack');{const nm=db.t.members[0].name;assert(text().includes('Идэвхгүй · 1'),'inactive counted on its own tab');assert(!$('[data-act="mOpen"][data-id="'+db.t.members[0].id+'"]'),'inactive member not in the active list');
+  await click('[data-act="lsTab"][data-v="off"]');assert($('[data-act="mOpen"][data-id="'+db.t.members[0].id+'"]'),'shown under Inactive');await click('[data-act="mOpen"][data-id="'+db.t.members[0].id+'"]');await act('mActive');assert.equal(db.t.members[0].active,true);
+  await act('cBack');assert(text().includes('Идэвхгүй гишүүн алга'));await click('[data-act="lsTab"][data-v="on"]');assert($('[data-act="mOpen"][data-id="'+db.t.members[0].id+'"]'),'back in the active list');}
+ await act('logout');
  // member after new week: points stay (86 + 50 bonus? no bonus since rev changed before all done... bonus was earned on previous rev)
  await login('saruul@mail.mn','secret1');
  assert(text().includes('0 / 3'),'member tasks reset');
