@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=42;
+var VERSION=43;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -113,6 +113,7 @@ en:{
 Object.assign(T.mn,{
  acOpen:'Миний мэдээлэл, нууц үг', acOpenCoach:'Нууц үг солих', acT:'Миний мэдээлэл', acSave:'Хадгалах', acSaved:'Мэдээлэл хадгалагдлаа.', acPwT:'Нууц үг солих', acPwNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү. Дараагийн удаа нэвтрэхдээ шинэ нууц үгээ ашиглана.', acPwBtn:'Нууц үг солих', acEmail:'Нэвтрэх имэйл', acEmailNote:'Имэйлийг солих бол багштайгаа холбогдоно уу.',
  nfT:'Аль сануулгыг авах вэ', nf_train:'Хичээл, дасгал, кардио', nf_meal:'Хоолны цаг', nf_water:'Ус уух', nfOn:'асаалттай', nfOff:'унтраалттай',
+ ovT:'Өнөөдрийн тойм', ovSess:'Өнөөдрийн хичээл', ovNoSess:'Өнөөдөр багштай хичээл алга.', ovNext:'Дараагийнх', ovDoneN:'орсон', ovLeaveN:'чөлөөтэй', ovPay:'Төлбөр хүлээгдэж буй', ovEnd:'Багц дуусаж байна', ovLeft:'үлдсэн', ovQuiet:'Идэвхгүй байгаа', ovDays:'хоног', ovNever:'нэг ч удаа ороогүй', ovAllGood:'Анхаарах зүйл алга. Бүх зүйл хэвийн.', ovSee:'Хуваарь харах',
  pcT:'Багцууд', pcNote:'Багцын хичээлийн тоо, үнэ, гишүүн сард өөрөө авч болох чөлөөний тоог эндээс тохируулна. Үнээ өөрчлөхөд өмнө бүртгэсэн саруудын үнэ хэвээр үлдэнэ.', pcN:'Хичээлийн тоо', pcPrice:'Үнэ (₮)', pcLeaves:'Сард авах чөлөө', pcAdd:'+ Багц нэмэх', pcDel:'Хасах', pcSave:'Багцуудыг хадгалах', pcSaved:'Багцууд хадгалагдлаа.', pcBadN:'Хичээлийн тоог 1-ээс 60 хооронд оруулна уу.', pcBadPrice:'Үнийг зөв оруулна уу (0-ээс 100,000,000).', pcBadLeaves:'Чөлөөний тоог 0-ээс 10 хооронд оруулна уу.', pcDup:'Ижил хичээлийн тоотой хоёр багц байж болохгүй.', pcMax:'6 хүртэл багц бүртгэнэ.', pcMin:'Дор хаяж нэг багц байх ёстой.',
  bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц бэлдэх', bkSave:'Файл хадгалах', bkReady:'Нөөц бэлэн боллоо. Одоо “Файл хадгалах” дээр дарж төхөөрөмждөө хадгална уу.', bkFail:'Нөөц бэлдэж чадсангүй', bkSaveFail:'Файл хадгалж чадсангүй. Өөр хөтөч эсвэл компьютер дээр оролдоно уу.', bkCount:'гишүүн', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
  cfTitle:'Имэйлээ шалгана уу', cfNote:'хаяг руу баталгаажуулах холбоос илгээлээ. Имэйлээ нээгээд холбоос дээр дарсны дараа энд нууц үгээрээ нэвтэрнэ. Inbox-д байхгүй бол Spam хавтсыг шалгана уу.', cfOld:'Хэрэв та өмнө нь бүртгүүлсэн бол имэйл очихгүй. Шууд нэвтэрч орно уу.', cfResend:'Дахин илгээх', cfResent:'Дахин илгээлээ.', lNotConf:'Имэйлээ баталгаажуулаагүй байна. Имэйл рүү очсон холбоос дээр дарна уу.',
@@ -145,6 +146,7 @@ Object.assign(T.mn,{
 Object.assign(T.en,{
  acOpen:'My details and password', acOpenCoach:'Change password', acT:'My details', acSave:'Save', acSaved:'Details saved.', acPwT:'Change password', acPwNote:'Type the new password twice. Use it the next time you log in.', acPwBtn:'Change password', acEmail:'Login email', acEmailNote:'To change the email, contact your coach.',
  nfT:'Which reminders to get', nf_train:'Sessions, workouts, cardio', nf_meal:'Meal times', nf_water:'Drinking water', nfOn:'on', nfOff:'off',
+ ovT:'Today at a glance', ovSess:'Sessions today', ovNoSess:'No coach sessions today.', ovNext:'Next', ovDoneN:'done', ovLeaveN:'on leave', ovPay:'Payment pending', ovEnd:'Package running out', ovLeft:'left', ovQuiet:'Gone quiet', ovDays:'days', ovNever:'never opened', ovAllGood:'Nothing needs attention. All good.', ovSee:'See schedule',
  pcT:'Packages', pcNote:'Set the number of sessions, the price and how many leaves a member may take per month. Changing a price keeps the price of months already registered.', pcN:'Sessions', pcPrice:'Price (₮)', pcLeaves:'Leaves per month', pcAdd:'+ Add package', pcDel:'Remove', pcSave:'Save packages', pcSaved:'Packages saved.', pcBadN:'Sessions must be between 1 and 60.', pcBadPrice:'Enter a valid price (0 to 100,000,000).', pcBadLeaves:'Leaves must be between 0 and 10.', pcDup:'Two packages cannot have the same number of sessions.', pcMax:'Up to 6 packages.', pcMin:'At least one package is needed.',
  bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Prepare backup', bkSave:'Save the file', bkReady:'The backup is ready. Now tap “Save the file” to keep it on your device.', bkFail:'Could not prepare the backup', bkSaveFail:'Could not save the file. Try another browser or a computer.', bkCount:'members', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
  cfTitle:'Check your email', cfNote:'— a confirmation link was sent to this address. Open the email and tap the link, then log in here with your password. If it is not in your inbox, check Spam.', cfOld:'If you signed up before, no email is sent. Just log in.', cfResend:'Send again', cfResent:'Sent again.', lNotConf:'Your email is not confirmed yet. Tap the link in the email we sent.',
@@ -288,7 +290,7 @@ async function loadCoach(){
   q(sb.from('members').select('*').order('created_at',{ascending:true})),
   q(sb.from('member_months').select('*')),
   q(sb.from('programs').select('member_id,data')),
-  q(sb.from('progress').select('member_id,data')),
+  q(sb.from('progress').select('member_id,data,updated_at')),
   q(sb.from('sessions').select('*').order('created_at',{ascending:false}).limit(1000)),
   q(sb.from('leaves').select('member_id,session_day')),
   q(sb.from('coach_library').select('*').eq('coach_id',user.id).maybeSingle()),
@@ -296,7 +298,7 @@ async function loadCoach(){
  var by={}, list=(r[0]||[]).filter(function(m){return m.coach_id===user.id;}).map(function(m){var c=mk(m);by[m.id]=c;return c;});
  (r[1]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].months.push(x);});
  (r[2]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].prog=normProg(x.data);});
- (r[3]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].pr=normPr(x.data);});
+ (r[3]||[]).forEach(function(x){if(by[x.member_id]){by[x.member_id].pr=normPr(x.data);by[x.member_id].prAt=x.updated_at||null;}});
  (r[4]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].sessions.push(x);});
  (r[5]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].leaves.push(x.session_day);});
  (r[7]||[]).slice().reverse().forEach(function(x){if(by[x.member_id])by[x.member_id].msgs.push(x);});
@@ -934,6 +936,25 @@ function memberCard(c){
   (lvU.length?'<div class="row" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--raise);border-left:4px solid var(--blue)"><span class="grow small num"><b style="color:var(--blue)">'+t('lvReq')+':</b> '+lvU.map(function(d){return dayLabel(keyDate(d));}).join(' · ')+'</span>'+(lvN?'<span class="pill gold">'+t('lvNew')+'</span>':'')+'</div>':'')+'</div>';
 }
 var listOff=false;
+// What the coach should look at today: sessions, unpaid packages, packages about to run out, members gone quiet.
+function quietDays(c){var last=0;if(c.prAt){var a=Date.parse(c.prAt);if(a>last)last=a;}c.sessions.forEach(function(h){var b=Date.parse(h.created_at);if(b>last)last=b;});c.msgs.forEach(function(x){if(!x.from_coach){var d=Date.parse(x.created_at);if(d>last)last=d;}});
+ return last?Math.floor((Date.now()-last)/864e5):-1;}
+function overviewCard(){
+ var act=C.members.filter(function(c){return c.m.active&&c.m.user_id;});if(!act.length)return '';
+ var td=today(), its=dayItems(td).filter(function(x){return !x.task&&!x.act;}).sort(function(a,b){return a.tm<b.tm?-1:1;}), nowHm=hmOf(new Date());
+ var live=its.filter(function(x){return !x.leave;}), nx=live.filter(function(x){return !x.done&&x.tm>=nowHm;})[0];
+ var who=function(c,extra){return '<button class="btn" data-act="mOpen" data-id="'+c.m.id+'" style="height:auto;min-height:40px;padding:6px 12px;text-align:left"><span style="font-weight:600">'+esc(nameOf(c))+'</span>'+(extra?'<span class="muted small num" style="margin-left:6px">'+extra+'</span>':'')+'</button>';};
+ var block=function(col,title,inner){return '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--raise)"><div class="small" style="font-weight:700;color:'+col+'">'+title+'</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">'+inner+'</div></div>';};
+ var pay=act.filter(function(c){var m=curMonth(c);return m&&!m.paid;}), end=act.filter(function(c){var l=leftOf(c);return l!=null&&l<=2;}), quiet=act.map(function(c){return{c:c,d:quietDays(c)};}).filter(function(x){return x.d<0||x.d>=5;}).sort(function(a,b){return (b.d<0?9999:b.d)-(a.d<0?9999:a.d);});
+ var head='<div class="row"><div class="grow"><div class="muted small">'+t('ovSess')+'</div><b class="num" style="font-size:22px;color:var(--green)">'+live.length+'</b>'+
+   (its.length?'<span class="muted small num" style="margin-left:8px">'+live.filter(function(x){return x.done;}).length+' '+t('ovDoneN')+(its.length>live.length?' · '+(its.length-live.length)+' '+t('ovLeaveN'):'')+'</span>':'')+
+   '<div class="small" style="margin-top:4px">'+(nx?t('ovNext')+': <b class="num">'+nx.tm+'</b> · '+esc(nameOf(nx.c)):live.length?'':'<span class="muted">'+t('ovNoSess')+'</span>')+'</div></div>'+
+   '<button class="btn" data-act="cTab" data-v="cal">'+t('ovSee')+'</button></div>';
+ var body=(pay.length?block('var(--gold)',t('ovPay')+' · '+pay.length,pay.map(function(c){var m=curMonth(c);return who(c,money(rowPrice(m)));}).join('')):'')+
+  (end.length?block('var(--blue)',t('ovEnd')+' · '+end.length,end.map(function(c){return who(c,leftOf(c)+' '+t('ovLeft'));}).join('')):'')+
+  (quiet.length?block('var(--muted)',t('ovQuiet')+' · '+quiet.length,quiet.map(function(x){return who(x.c,x.d<0?t('ovNever'):x.d+' '+t('ovDays'));}).join('')):'');
+ return '<div class="card"><h2>'+t('ovT')+'</h2><div style="margin-top:10px">'+head+'</div>'+(body||'<div class="muted small" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--raise)">'+t('ovAllGood')+'</div>')+'</div>';
+}
 function coachList(){
  var act=C.members.filter(function(c){return c.m.active;}), off=C.members.filter(function(c){return !c.m.active;});
  var pending=act.filter(function(c){return !c.m.user_id;}).length;
@@ -944,7 +965,7 @@ function coachList(){
   field('am-pack',t('cPack'),'<select id="am-pack">'+packOpts(0)+'</select>')+
   errLine(addErr)+'<button class="btn primary" type="submit">'+t('cSend')+'</button></form>':'';
  return '<div class="scroll"><div class="row" style="align-items:flex-start"><div class="grow"><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+menuBtn()+'</div>'+
-  '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
+  (addOpen||listOff?'':overviewCard())+'<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
   '<div class="row" role="tablist" style="gap:8px"><button class="btn grow'+(listOff?'':' primary')+'" data-act="lsTab" data-v="on" role="tab" aria-selected="'+!listOff+'">'+t('lsOn')+' · '+act.length+'</button><button class="btn grow'+(listOff?' primary':'')+'" data-act="lsTab" data-v="off" role="tab" aria-selected="'+listOff+'">'+t('lsOff')+' · '+off.length+'</button></div>'+
   (listOff?(off.length?'<div class="muted small">'+t('lsOffNote')+'</div>'+off.map(memberCard).join(''):'<div class="card muted">'+t('lsOffNone')+'</div>'):
    (act.length?act.map(memberCard).join(''):'<div class="card muted">'+t('mNone')+'</div>'))+
