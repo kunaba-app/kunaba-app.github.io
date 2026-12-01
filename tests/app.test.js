@@ -55,7 +55,9 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // custom exercise + rename
  await setv('x-mn','Гүүр');await submit('addEx');assert.equal(db.t.coach_library[0].custom.length,1);
  await click('[data-act="rEdit"][data-k="squat"]');await setv('r-mn','Суулт');await setv('r-en','Squat');await submit('rename');assert.equal(db.t.coach_library[0].rename.squat.mn,'Суулт');
- await act('tDone');await act('tAddC');await act('tAddW');await act('toggleHide');await act('tDone');
+ await act('tDone');await act('tAddC');
+ {const tdy=new Date();const iso=tdy.getFullYear()+'-'+('0'+(tdy.getMonth()+1)).slice(-2)+'-'+('0'+tdy.getDate()).slice(-2);await chg(doc.getElementById('td-1'),iso);await chg(doc.getElementById('tt-1'),'18:30');assert.equal(db.t.programs[0].data.tasks[1].d,iso);assert.equal(db.t.programs[0].data.tasks[1].tm,'18:30');}
+ await act('tAddW');await act('toggleHide');await act('tDone');
  let P=db.t.programs[0].data;assert.equal(P.tasks.length,3);assert.equal(P.tasks[0].ex[0].sets,2);assert.equal(P.tasks[0].note,'Гүн суу');assert.equal(P.tasks[2].hide,true);assert(P.rev>0);
  // months
  await act('mBackTo');await submit('addMonth');assert.equal(db.t.member_months.length,2);await act('togglePaid');assert.equal(db.t.member_months[0].paid,true);
@@ -72,7 +74,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await setv('cl-code',M.invite_code.toLowerCase());await submit('claim');
  assert(text().includes('Саруул'),'home shows name');assert(db.t.members[0].user_id,'claimed');
  assert.equal(db.t.progress[0].data.profile.phone,'99112233');assert(db.t.progress[0].data.profile.agreedAt);
- assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
+ assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('· 18:30'),'member sees the task day and time');assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
  // cardio 45 on 30 -> 36 pts
  await act('cardio');await setv('min-'+P.tasks[1].id,'45');await submit('cardio');
  assert.equal(db.t.progress[0].data.points,36);assert(text().includes('1 / 3'));
@@ -88,7 +90,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  assert.equal(db.t.progress[0].data.points,86);assert(text().includes('2 / 3'));
  await act('open');assert($$('[data-act="set"]').every(b=>b.disabled),'finished workout is read-only');await click('[data-act="go"][data-v="home"]');
  // schedule + leave
- await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));
+ await click('[data-act="go"][data-v="schedule"]');assert(text().includes('12 хичээл'));assert(text().includes('Товлосон даалгавар'),'scheduled task list');assert(doc.querySelector('.cal .p'),'task day marked');
  const lv=$$('[data-act="leave"]');assert(lv.length>=3,'upcoming sessions listed');
  await click(lv[lv.length-1]);assert.equal(db.t.leaves.length,1,'leave saved: '+toast());
  await click('[data-act="go"][data-v="history"]');assert(text().includes('Бие даасан'));

@@ -118,6 +118,16 @@ async function runSchedule(admin: DB) {
     if (planned && !onLeave && st !== null && due(st - 60)) {
       items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
     }
+    // Tasks the coach put on a day and time: remind 30 minutes before, unless already done.
+    const tk: DB[] = Array.isArray(p.tasks) ? p.tasks : [];
+    const sameWeek = g.rev === p.rev;
+    for (const k of tk) {
+      const v = hm(k?.tm);
+      if (k?.d !== now.day || v === null || !due(v - 30)) continue;
+      if (sameWeek && g.tasks?.[k.id]?.done) continue;
+      const what = k.type === "c" ? "кардио " + (Number(k.min) || 0) + " минут" : "дасгал";
+      items.push({ key: "task-" + String(k.id).slice(0, 40), body: name + ", 30 минутын дараа " + what + " хийх цаг. Амжилт хүсье!" });
+    }
     if (!items.length) continue;
     const { data: logged } = await admin.from("push_log").select("key").eq("member_id", m.id).eq("day", now.day);
     let count = (logged ?? []).length;
