@@ -136,6 +136,14 @@ async function runSchedule(admin: DB) {
     if (planned && !onLeave && st !== null && due(st - 60)) {
       items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
     }
+    // Solo workout, cardio or abs the coach put on today's calendar: remind 30 minutes before.
+    const kinds: Record<string, string> = { solo: "бие даасан дасгал", cardio: "кардио", abs: "хэвлийн дасгал" };
+    const acts: DB[] = Array.isArray(p.schedule?.acts?.[now.day]) ? p.schedule.acts[now.day].slice(0, 4) : [];
+    for (const a of acts) {
+      const v = hm(a?.tm);
+      if (v === null || !kinds[a?.k] || !due(v - 30)) continue;
+      items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
+    }
     // Tasks the coach put on a day and time: remind 30 minutes before, unless already done.
     const tk: DB[] = Array.isArray(p.tasks) ? p.tasks : [];
     const sameWeek = g.rev === p.rev;
