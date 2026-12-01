@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=49;
+var VERSION=50;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -26,7 +26,7 @@ mn:{
  bSel:'Сонгосон хөдөлгөөн', bEmpty:'Доорх сангаас хөдөлгөөн сонгож нэмнэ.', bLib:'Хөдөлгөөний сан', bSets:'Сет', bReps:'Давталт', bKg:'Жин, кг', bRemove:'Хасах', bAdded:'Нэмсэн',
  bNote:'Гишүүнд үлдээх тэмдэглэл', bSave:'Хадгалаад буцах', bSaved:'Хөтөлбөр хадгалагдлаа. Гишүүний талд шинэчлэгдсэн.', noteLbl:'Багшийн тэмдэглэл', noProg:'Багш хөтөлбөр оруулаагүй байна.',
  cat_legs:'Хөл', cat_glutes:'Өгзөг', cat_chest:'Цээж', cat_back:'Нуруу', cat_shoulders:'Мөр', cat_arms:'Гар', cat_abs:'Хэвлий', cat_whole:'Бүх бие',
- eq_bb:'Штанг', eq_sm:'Смит машин', eq_db:'Гантель', eq_kb:'Гир', eq_mc:'Тренажёр', eq_cb:'Кабель', eq_bw:'Өөрийн жин', eq_ot:'Бусад хэрэгсэл', eq_mine:'Миний нэмсэн', lgIcons:'Багштай · Бие даасан · Кардио · Хэвлий', shoulders:'Мөр', full:'Бүх бие',
+ eq_bb:'Штанг', eq_sm:'Смит машин', eq_db:'Гантель', eq_kb:'Гир', eq_mc:'Тренажёр', eq_cb:'Кабель', eq_bw:'Өөрийн жин', eq_ot:'Бусад хэрэгсэл', eq_mine:'Миний нэмсэн', lg_coach:'Багштай', lg_solo:'Бие даасан', lg_cardio:'Кардио', lg_abs:'Хэвлий', shoulders:'Мөр', full:'Бүх бие',
  sOpen:'Хичээл тэмдэглэх', sTitle:'Багштай хичээл', sHint:'Хичээлийн үеэр хийсэн хөдөлгөөн, жин, давталт, сетээ бөглөнө. Дуусгахад гишүүний тухайн өдрийн түүхэнд хадгалагдана.', sCopy:'Хөтөлбөрөөс хуулах',
  sDone:'Хийсэн хөдөлгөөн', sNote:'Хичээлийн тэмдэглэл', sFinish:'Хичээл дуусгах', sEmpty:'Дор хаяж нэг хөдөлгөөн нэмнэ үү.', sSaved:'Хичээл хадгалагдлаа. Багцаас 1 хичээл хасагдаж, гишүүний түүхэнд орлоо.',
  hist:'Түүх', hEmpty:'Одоогоор түүх алга. Дасгалаа дуусгах эсвэл багштай хичээл орсны дараа энд харагдана.', hCoach:'Багштай хичээл', hSolo:'Бие даасан дасгал',
@@ -79,7 +79,7 @@ en:{
  bSel:'Selected exercises', bEmpty:'Pick exercises from the library below.', bLib:'Exercise library', bSets:'Sets', bReps:'Reps', bKg:'Weight, kg', bRemove:'Remove', bAdded:'Added',
  bNote:'Note for the member', bSave:'Save and go back', bSaved:"Program saved. The member's side is updated.", noteLbl:"Coach's note", noProg:'Your coach has not added a program yet.',
  cat_legs:'Legs', cat_glutes:'Glutes', cat_chest:'Chest', cat_back:'Back', cat_shoulders:'Shoulders', cat_arms:'Arms', cat_abs:'Abs', cat_whole:'Full body',
- eq_bb:'Barbell', eq_sm:'Smith machine', eq_db:'Dumbbell', eq_kb:'Kettlebell', eq_mc:'Machine', eq_cb:'Cable', eq_bw:'Bodyweight', eq_ot:'Other equipment', eq_mine:'My own', lgIcons:'Coach · Solo · Cardio · Abs', shoulders:'Shoulders', full:'Full body',
+ eq_bb:'Barbell', eq_sm:'Smith machine', eq_db:'Dumbbell', eq_kb:'Kettlebell', eq_mc:'Machine', eq_cb:'Cable', eq_bw:'Bodyweight', eq_ot:'Other equipment', eq_mine:'My own', lg_coach:'Coach', lg_solo:'Solo', lg_cardio:'Cardio', lg_abs:'Abs', shoulders:'Shoulders', full:'Full body',
  sOpen:'Log a session', sTitle:'Coach session', sHint:'Fill in the exercises, weight, reps and sets done in the session. When you finish, it is saved to the member\'s history for that day.', sCopy:'Copy from program',
  sDone:'Exercises done', sNote:'Session note', sFinish:'Finish session', sEmpty:'Add at least one exercise.', sSaved:"Session saved. One session was taken from the package and added to the member's history.",
  hist:'History', hEmpty:'No history yet. It appears here after you finish a workout or a coach session.', hCoach:'Coach session', hSolo:'Solo workout',
@@ -220,7 +220,18 @@ var LIB={legs:[['squat','Штангтай суулт','Barbell squat','bb'],['fs
  whole:[['clean','Штанг цээжинд авах','Power clean','bb'],['thruster','Трастер','Thruster','db'],['farmer','Фермерийн алхалт','Farmer walk','db'],['kbswing','Гирийн савлалт','Kettlebell swing','kb'],['tgu','Турк босолт','Turkish get-up','kb'],['burpee','Бөрпи','Burpee','bw'],['boxjump','Хайрцаг дээр үсрэх','Box jump','bw'],['jjack','Үсрэлт (жампинг жак)','Jumping jacks','bw'],['bropes','Олс савлах','Battle ropes','ot'],['slam','Бөмбөг газар цохих','Ball slam','ot'],['sled','Чарга түлхэх','Sled push','ot']]};
 var EQS=['bb','sm','db','kb','mc','cb','bw','ot'], EQOF={};
 var NAME={};Object.keys(LIB).forEach(function(c){LIB[c].forEach(function(x){NAME[x[0]]={mn:x[1],en:x[2]};EQOF[x[0]]=x[3];});});
-var ICON={coach:'🏋️',solo:'💪',cardio:'🏃',abs:'🤸'};
+function ink(paths){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none">'+paths+'</svg>';}
+var ICON={
+ coach:ink('<path d="M6.500 7.500v9M3.500 10v4M17.500 7.500v9M20.500 10v4M6.500 12h11"/>'),
+ solo:ink('<circle cx="12" cy="5" r="2.200"/><path d="M12 8.500V15M12 15l-3.500 6M12 15l3.500 6M6.500 11l5.500-1.500 5.500 1.500"/>'),
+ cardio:ink('<path d="M2.500 12.500h4l2.200-5 3.300 10 2.500-6.500 1.500 1.500h5.500"/>'),
+ abs:ink('<path d="M8.500 4h7a2 2 0 0 1 2 2v9.500a4.500 4.500 0 0 1-4.500 4.500h-2a4.500 4.500 0 0 1-4.500-4.500V6a2 2 0 0 1 2-2zM12 4v16M6.500 9.500h11M6.500 14.500h11"/>'),
+ trophy:ink('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7M10 17h4"/>')};
+function iconLegend(){return ['coach','solo','cardio','abs'].map(function(k){return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap">'+ICON[k]+t('lg_'+k)+'</span>';}).join('');}
+// A round badge with the first letter of a name; the tint is picked from the name so each person keeps the same one.
+function avatar(name,size){var n=String(name||'?').trim(), ch=(n.charAt(0)||'?').toUpperCase(), h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%997;
+ var tones=[['var(--green-bg)','var(--green)'],['var(--blue-bg)','var(--blue)'],['var(--gold-bg)','var(--gold)']], tn=tones[h%3], z=size||40;
+ return '<span aria-hidden="true" style="flex:none;width:'+z+'px;height:'+z+'px;border-radius:50%;background:'+tn[0]+';color:'+tn[1]+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:'+Math.round(z*0.42)+'px">'+esc(ch)+'</span>';}
 var FOCUS=['legs','chestArms','back','shoulders','full'];
 
 function t(k){return T[lang][k];}
@@ -755,7 +766,7 @@ function scheduleView(){
  var cells='';[1,2,3,4,5,6,0].forEach(function(w){cells+='<span class="hd">'+t('wd')[w]+'</span>';});
  var off=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate();
  for(var i=0;i<off;i++)cells+='<span></span>';
- for(var d=1;d<=dim;d++){var cl=marks[d]||'';if(tdays[d])cl+=' p';else if(d===now.getDate()&&!marks[d])cl+=' t';cells+='<span class="'+cl+'" style="height:44px;flex-direction:column;gap:1px">'+d+'<i aria-hidden="true" style="font-style:normal;font-size:10px;line-height:1;letter-spacing:-1px;min-height:10px">'+(dic[d]||'')+'</i></span>';}
+ for(var d=1;d<=dim;d++){var cl=marks[d]||'';if(tdays[d])cl+=' p';else if(d===now.getDate()&&!marks[d])cl+=' t';cells+='<span class="'+cl+'" style="height:44px;flex-direction:column;gap:1px">'+d+'<i aria-hidden="true" style="font-style:normal;font-size:9px;line-height:1;display:flex;gap:1px;min-height:11px">'+(dic[d]||'')+'</i></span>';}
  var rows=upcomingAll(c).map(function(u){var d=u.at, id=ymd(d), on=c.leaves.indexOf(id)>=0;
   if(u.k!=='coach')return '<div class="task" style="border-left:4px solid var(--gold)"><b class="num" style="width:52px;font-size:17px;color:var(--gold)">'+(u.after?'↳':hmOf(d))+'</b><div class="grow"><div style="font-weight:600">'+dayLabel(d)+'</div><div class="small" style="color:var(--gold);font-weight:700">'+ICON[u.k]+' '+t('k_'+u.k)+actTail(u)+'</div></div></div>';
   return '<div class="task"><b class="num" style="width:52px;font-size:17px;color:'+(on?'var(--blue)':'var(--green)')+'">'+hmOf(d)+'</b><div class="grow"><div style="font-weight:600">'+dayLabel(d)+'</div><div class="muted small">'+(on?t('onLeave'):ICON.coach+' '+t('withCoach'))+'</div></div>'+
@@ -766,12 +777,12 @@ function scheduleView(){
    '<div class="muted small num" style="margin-top:8px">'+att+' '+t('attended')+' · '+t('leave')+' '+used+' / '+leaveMax(c,nowYm())+' · '+used+' '+t('carried')+'</div></div>':'';
  return '<div class="scroll"><h1>'+t('sched')+'</h1>'+pack+payCard(c)+
   '<div class="card"><h2>'+y+' · '+monthName(m)+'</h2><div class="cal num" style="margin-top:10px">'+cells+'</div>'+
-   '<div class="legend"><span><i style="background:var(--green)"></i>'+t('lgS')+'</span><span><i style="background:var(--blue)"></i>'+t('lgL')+'</span><span><i style="border:1px solid var(--gold)"></i>'+t('lgK')+'</span><span><i style="border:1px solid var(--text)"></i>'+t('lgT')+'</span></div><div class="muted small" style="margin-top:6px">'+ICON.coach+ICON.solo+ICON.cardio+ICON.abs+' '+t('lgIcons')+'</div></div>'+
+   '<div class="legend"><span><i style="background:var(--green)"></i>'+t('lgS')+'</span><span><i style="background:var(--blue)"></i>'+t('lgL')+'</span><span><i style="border:1px solid var(--gold)"></i>'+t('lgK')+'</span><span><i style="border:1px solid var(--text)"></i>'+t('lgT')+'</span></div><div class="muted small" style="margin-top:6px">'+iconLegend()+'</div></div>'+
   '<h2>'+t('upcoming')+'</h2>'+(rows||'<div class="card muted">'+t('noNext')+'</div>')+(trows?'<h2>'+t('tkList')+'</h2>'+trows:'')+'<div class="muted small">'+t('rule')+'</div></div>'+tabs();
 }
 function itemTable(it,col,rec){
  var sets=Array.isArray(it.sets)?it.sets:[];
- return '<div class="hx"><div class="hx-h"><span style="color:'+col+'">'+exName(it.k)+(rec?' <span class="pill gold" style="padding:2px 8px;margin-left:4px">🏆 '+t('rcBadge')+'</span>':'')+'</span><span class="muted small num">'+sets.length+' '+t('hSetsN')+'</span></div>'+
+ return '<div class="hx"><div class="hx-h"><span style="color:'+col+'">'+exName(it.k)+(rec?' <span class="pill gold" style="padding:2px 8px;margin-left:4px">'+ICON.trophy+' '+t('rcBadge')+'</span>':'')+'</span><span class="muted small num">'+sets.length+' '+t('hSetsN')+'</span></div>'+
   '<table><thead><tr><th scope="col">'+t('hSetCol')+'</th><th scope="col">'+t('hKgCol')+'</th><th scope="col">'+t('hRepCol')+'</th></tr></thead><tbody>'+
   sets.map(function(st,j){return '<tr><th scope="row">'+(j+1)+'</th><td>'+esc(st.kg)+'</td><td>'+esc(st.reps)+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
@@ -802,7 +813,7 @@ function summaryView(){
  var tile=function(v,l,col){return '<div style="flex:1 1 40%;min-width:120px;padding:12px;border-radius:14px;background:var(--raise)"><b class="num" style="display:block;font-size:22px;color:'+(col||'var(--text)')+'">'+v+'</b><span class="muted small">'+l+'</span></div>';};
  return '<div class="scroll" style="padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div class="pop" aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--green);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800">✓</div><h1>'+t('smT')+'</h1><div class="muted">'+t('smSub')+', '+esc(nameOf(c))+'</div></div>'+
   '<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">'+tile(Math.round(vol).toLocaleString('en-US')+' '+t('kg'),t('smVol'),'var(--green)')+tile('+50',t('smPts'),'var(--gold)')+tile(nsets,t('smSets')+' · '+items.length+' '+t('smEx'))+(kc?tile('≈ '+kc,t('smKcal')):'')+'</div></div>'+
-  (rk.length?'<div class="card" style="outline:1px solid var(--gold);background:var(--gold-bg)"><h2 style="color:var(--gold)">🏆 '+t('smRec')+(rk.length>1?' · '+rk.length:'')+'</h2>'+rk.map(function(k){return '<div class="row" style="margin-top:10px"><span class="grow" style="font-weight:600">'+exName(k)+'</span><b class="num" style="font-size:18px">'+fmtN(rec[k].kg)+' '+t('kg')+'</b><span class="muted small num">'+t('smWas')+' '+fmtN(rec[k].prev)+'</span></div>';}).join('')+'</div>':'')+
+  (rk.length?'<div class="card" style="outline:1px solid var(--gold);background:var(--gold-bg)"><h2 style="color:var(--gold)">'+ICON.trophy+' '+t('smRec')+(rk.length>1?' · '+rk.length:'')+'</h2>'+rk.map(function(k){return '<div class="row" style="margin-top:10px"><span class="grow" style="font-weight:600">'+exName(k)+'</span><b class="num" style="font-size:18px">'+fmtN(rec[k].kg)+' '+t('kg')+'</b><span class="muted small num">'+t('smWas')+' '+fmtN(rec[k].prev)+'</span></div>';}).join('')+'</div>':'')+
   '<div style="flex:1 1 0"></div><button class="btn primary wide" data-act="go" data-v="home">'+t('smHome')+'</button><button class="btn wide" data-act="go" data-v="history">'+t('smHist')+'</button></div>';
 }
 /* ---------- progress charts ---------- */
@@ -884,7 +895,7 @@ function chatList(c){
 }
 function chatForm(){return '<form data-form="chat" novalidate class="row" style="padding:8px 12px;border-top:1px solid var(--raise)"><label class="grow" for="ch-in" style="display:block"><span style="position:absolute;left:-9999px">'+t('chatPh')+'</span><input id="ch-in" type="text" maxlength="1000" autocomplete="off" placeholder="'+t('chatPh')+'" value="'+esc(chatDraft)+'" style="width:100%;height:48px;border-radius:12px;border:0;background:var(--raise);padding:0 12px;font-size:16px"></label><button class="btn primary" type="submit">'+t('chatSend')+'</button></form>';}
 function chatView(){return '<div class="scroll" data-chat="1"><h1>'+t('chat')+'</h1><div class="muted small">'+t('chatNoteM')+'</div>'+chatList(me)+'</div>'+chatForm()+tabs();}
-function coachChatView(){var c=cur;return '<div class="scroll" data-chat="1"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+t('chat')+'</div><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1></div></div><div class="muted small">'+t('chatNoteC')+'</div>'+chatList(c)+'</div>'+chatForm();}
+function coachChatView(){var c=cur;return '<div class="scroll" data-chat="1"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button>'+avatar(nameOf(c),40)+'<div class="grow"><div class="muted">'+t('chat')+'</div><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1></div></div><div class="muted small">'+t('chatNoteC')+'</div>'+chatList(c)+'</div>'+chatForm();}
 function chatOpen(){return phase==='app'&&(role==='member'?view==='chat':coachPage==='chat'&&!!cur);}
 async function pollChat(){if(!chatOpen()||pending)return;var c=role==='member'?me:cur, n=c.msgs.length, last=n?c.msgs[n-1].id:'';
  var ms=await fetchMsgs(c);if(!chatOpen()||(role==='member'?me:cur)!==c)return;
@@ -1006,7 +1017,7 @@ function planView(){
  for(var i=0;i<off;i++)cells+='<span></span>';
  for(var d=1;d<=dim;d++){var dt=new Date(y,m,d), key=ymd(dt), tm=sessTime(c,dt), lv=c.leaves.indexOf(key)>=0, sel=pMulti?pSel.indexOf(key)>=0:planDay===key;
   var bg=tm?(lv?'var(--blue)':'var(--green)'):'var(--raise)', fg=tm?'var(--on)':(key<today?'var(--muted)':'var(--text)');
-  cells+='<button data-act="pDay" data-d="'+key+'" aria-pressed="'+sel+'" aria-label="'+(m+1)+'/'+d+(tm?', '+t('plHas')+' '+tm:'')+(actsOn(c,key).length?', '+actsOn(c,key).length+' '+t('plOther'):'')+'" style="min-height:48px;border-radius:10px;background:'+bg+';color:'+fg+';font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;outline:'+(sel?'3px solid var(--gold)':key===today?'1px solid var(--text)':'none')+'">'+d+(tm?'<span class="num" style="font-size:10px;font-weight:600">'+tm+'</span>':'')+(tm||actsOn(c,key).length?'<span aria-hidden="true" style="font-size:11px;line-height:1.1;letter-spacing:-1px">'+(tm?ICON.coach:'')+actsOn(c,key).map(function(a){return ICON[a.k];}).join('')+'</span>':'')+'</button>';}
+  cells+='<button data-act="pDay" data-d="'+key+'" aria-pressed="'+sel+'" aria-label="'+(m+1)+'/'+d+(tm?', '+t('plHas')+' '+tm:'')+(actsOn(c,key).length?', '+actsOn(c,key).length+' '+t('plOther'):'')+'" style="min-height:48px;border-radius:10px;background:'+bg+';color:'+fg+';font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;outline:'+(sel?'3px solid var(--gold)':key===today?'1px solid var(--text)':'none')+'">'+d+(tm?'<span class="num" style="font-size:10px;font-weight:600">'+tm+'</span>':'')+(tm||actsOn(c,key).length?'<span aria-hidden="true" style="font-size:10px;line-height:1.1;display:flex;gap:1px">'+(tm?ICON.coach:'')+actsOn(c,key).map(function(a){return ICON[a.k];}).join('')+'</span>':'')+'</button>';}
  var mo=c.months.filter(function(x){return x.ym===planYm;})[0], cnt=monthCount(c,planYm);
  var pform=function(ptm0){return ''+
   '<div class="row" style="margin-top:14px;align-items:flex-end;flex-wrap:wrap"><label class="field grow" for="p-kind" style="min-width:150px">'+t('plType')+'<select id="p-kind">'+['coach'].concat(AKINDS).map(function(k){return '<option value="'+k+'">'+t('k_'+k)+'</option>';}).join('')+'</select></label>'+
@@ -1030,7 +1041,7 @@ function planView(){
  return '<div class="scroll"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+esc(nameOf(c))+'</div><h1 style="font-size:20px">'+t('plTitle')+'</h1></div></div>'+
   '<div class="card"><div class="row"><button class="btn" data-act="pPrev" aria-label="'+t('plPrev')+'">‹</button><h2 class="grow" style="text-align:center">'+monthLabel(planYm)+'</h2><button class="btn" data-act="pNext" aria-label="'+t('plNext')+'">›</button></div>'+
   '<div class="num" style="margin-top:8px;text-align:center;font-weight:700;color:'+(mo&&cnt>mo.pack?'var(--gold)':'var(--green)')+'">'+t('plPlanned')+': '+cnt+(mo?' / '+mo.pack+' ('+t('plOf')+')':' · '+t('plNoPack'))+'</div>'+
-  '<div class="cal num" style="margin-top:10px;gap:5px">'+cells+'</div><div class="muted small" style="margin-top:8px">'+ICON.coach+ICON.solo+ICON.cardio+ICON.abs+' '+t('lgIcons')+'</div><button class="btn wide'+(pMulti?' gold':'')+'" data-act="pMulti" role="switch" aria-checked="'+pMulti+'" style="margin-top:10px">'+(pMulti?'✓ ':'')+t('muBtn')+'</button><div class="muted small" style="margin-top:10px">'+(pMulti?t('muHint'):t('plHint'))+'</div></div>'+panel+
+  '<div class="cal num" style="margin-top:10px;gap:5px">'+cells+'</div><div class="muted small" style="margin-top:8px">'+iconLegend()+'</div><button class="btn wide'+(pMulti?' gold':'')+'" data-act="pMulti" role="switch" aria-checked="'+pMulti+'" style="margin-top:10px">'+(pMulti?'✓ ':'')+t('muBtn')+'</button><div class="muted small" style="margin-top:10px">'+(pMulti?t('muHint'):t('plHint'))+'</div></div>'+panel+
   '<div class="card"><h2>'+t('plFillT')+'</h2><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">'+days+'</div><div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+sc.time+'">')+'</div>'+
   '<div class="muted small" style="margin-top:8px">'+t('plFillHint')+'</div><button class="btn primary" data-act="pFill" style="margin-top:10px">'+t('plFill')+'</button></div>'+
   '<button class="btn'+(confirmClear?' gold':'')+'" data-act="pClear">'+(confirmClear?t('plClear2'):t('plClear'))+'</button></div>';
@@ -1072,7 +1083,7 @@ function incomeCard(){
 /* ---------- coach views ---------- */
 function memberCard(c){
  var cm=curMonth(c), left=leftOf(c), pct=pctOf(c), col=pct>=50?'var(--green)':'var(--gold)', joined=!!c.m.user_id, lvU=lvUpcoming(c), lvN=lvNew(c).length;
- return '<div class="card"><div class="row"><div class="grow"><b>'+esc(nameOf(c))+'</b><div class="muted small num">'+(joined?(cm?cm.pack+' '+t('sessions')+' · '+left+' '+t('cLeft'):t('mNoMonth')):t('cPending')+' · '+esc(c.m.invite_code))+'</div></div>'+
+ return '<div class="card"><div class="row">'+avatar(nameOf(c),40)+'<div class="grow" style="min-width:0"><b>'+esc(nameOf(c))+'</b><div class="muted small num">'+(joined?(cm?cm.pack+' '+t('sessions')+' · '+left+' '+t('cLeft'):t('mNoMonth')):t('cPending')+' · '+esc(c.m.invite_code))+'</div></div>'+
   (unread(c)?'<span class="pill gold num">'+t('chat')+' '+unread(c)+'</span>':'')+(joined?'<b class="num" style="color:'+col+'">'+pct+'%</b>':'')+'<button class="btn" data-act="mOpen" data-id="'+c.m.id+'">'+t('mOpen')+'</button></div>'+
   (joined?'<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%;background:'+col+'"></i></div>':'')+
   (lvU.length?'<div class="row" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--raise);border-left:4px solid var(--blue)"><span class="grow small num"><b style="color:var(--blue)">'+t('lvReq')+':</b> '+lvU.map(function(d){return dayLabel(keyDate(d));}).join(' · ')+'</span>'+(lvN?'<span class="pill gold">'+t('lvNew')+'</span>':'')+'</div>':'')+'</div>';
@@ -1147,7 +1158,7 @@ function memberPage(){
   field('mo-ym',t('pkPick'),'<select id="mo-ym">'+opts+'</select>')+field('mo-pack',t('cPack'),'<select id="mo-pack">'+packOpts(0)+'</select>')+
   '<label class="check" for="mo-paid"><input id="mo-paid" type="checkbox" checked>'+t('cPaidNow')+'</label><button class="btn primary" type="submit">'+t('cAddMonth')+'</button></form>')+'<div class="muted small" style="margin-top:10px">'+t('pkNote')+'</div>';
  var unpaid=c.months.filter(function(x){return !x.paid;}).length, lf=leftFixCard(c), bc=bodyCard(c);
- return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow" style="min-width:0"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button>'+avatar(nameOf(c),44)+'<div class="grow" style="min-width:0"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
   (joined?'<button class="btn primary wide" data-act="session">'+t('nvLog')+'</button>':'')+navCard+
   sec('pay',t('secPay'),c.months.length?(cm?monthLabel(cm.ym)+' · ':'')+(unpaid?unpaid+' '+t('cUnpaid').toLowerCase():t('cPaid')):t('mNoMonth'),payBody)+
   (lf?sec('left',t('secLeft'),leftOf(c)+' '+t('cLeft'),lf):'')+
