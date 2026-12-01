@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=40;
+var VERSION=41;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -111,6 +111,8 @@ en:{
  months:['January','February','March','April','May','June','July','August','September','October','November','December']
 }};
 Object.assign(T.mn,{
+ acOpen:'Миний мэдээлэл, нууц үг', acOpenCoach:'Нууц үг солих', acT:'Миний мэдээлэл', acSave:'Хадгалах', acSaved:'Мэдээлэл хадгалагдлаа.', acPwT:'Нууц үг солих', acPwNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү. Дараагийн удаа нэвтрэхдээ шинэ нууц үгээ ашиглана.', acPwBtn:'Нууц үг солих', acEmail:'Нэвтрэх имэйл', acEmailNote:'Имэйлийг солих бол багштайгаа холбогдоно уу.',
+ nfT:'Аль сануулгыг авах вэ', nf_train:'Хичээл, дасгал, кардио', nf_meal:'Хоолны цаг', nf_water:'Ус уух', nfOn:'асаалттай', nfOff:'унтраалттай',
  bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц бэлдэх', bkSave:'Файл хадгалах', bkReady:'Нөөц бэлэн боллоо. Одоо “Файл хадгалах” дээр дарж төхөөрөмждөө хадгална уу.', bkFail:'Нөөц бэлдэж чадсангүй', bkSaveFail:'Файл хадгалж чадсангүй. Өөр хөтөч эсвэл компьютер дээр оролдоно уу.', bkCount:'гишүүн', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
  cfTitle:'Имэйлээ шалгана уу', cfNote:'хаяг руу баталгаажуулах холбоос илгээлээ. Имэйлээ нээгээд холбоос дээр дарсны дараа энд нууц үгээрээ нэвтэрнэ. Inbox-д байхгүй бол Spam хавтсыг шалгана уу.', cfOld:'Хэрэв та өмнө нь бүртгүүлсэн бол имэйл очихгүй. Шууд нэвтэрч орно уу.', cfResend:'Дахин илгээх', cfResent:'Дахин илгээлээ.', lNotConf:'Имэйлээ баталгаажуулаагүй байна. Имэйл рүү очсон холбоос дээр дарна уу.',
  fgNote:'Бүртгэлтэй имэйлээ бичээд илгээнэ үү. Нууц үг шинэчлэх холбоос имэйлээр очно.', fgBtn:'Холбоос илгээх', fgSent:'Хэрэв энэ имэйл бүртгэлтэй бол холбоос илгээлээ. Имэйлээ шалгана уу (Spam хавтсыг ч мөн). Холбоос 1 цаг хүчинтэй.', fgWait:'Түр хүлээгээд дахин оролдоно уу.', npTitle:'Шинэ нууц үг', npNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү.', npBtn:'Хадгалах', npOk:'Нууц үг шинэчлэгдлээ.', npBad:'Холбоос хүчингүй болсон байна. “Нууц үгээ мартсан уу?” дээр дарж дахин илгээнэ үү.', npCancel:'Болих',
@@ -140,6 +142,8 @@ Object.assign(T.mn,{
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
+ acOpen:'My details and password', acOpenCoach:'Change password', acT:'My details', acSave:'Save', acSaved:'Details saved.', acPwT:'Change password', acPwNote:'Type the new password twice. Use it the next time you log in.', acPwBtn:'Change password', acEmail:'Login email', acEmailNote:'To change the email, contact your coach.',
+ nfT:'Which reminders to get', nf_train:'Sessions, workouts, cardio', nf_meal:'Meal times', nf_water:'Drinking water', nfOn:'on', nfOff:'off',
  bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Prepare backup', bkSave:'Save the file', bkReady:'The backup is ready. Now tap “Save the file” to keep it on your device.', bkFail:'Could not prepare the backup', bkSaveFail:'Could not save the file. Try another browser or a computer.', bkCount:'members', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
  cfTitle:'Check your email', cfNote:'— a confirmation link was sent to this address. Open the email and tap the link, then log in here with your password. If it is not in your inbox, check Spam.', cfOld:'If you signed up before, no email is sent. Just log in.', cfResend:'Send again', cfResent:'Sent again.', lNotConf:'Your email is not confirmed yet. Tap the link in the email we sent.',
  fgNote:'Enter your registered email. A link to set a new password will be sent to it.', fgBtn:'Send the link', fgSent:'If this email is registered, a link was sent. Check your inbox (and Spam). The link works for 1 hour.', fgWait:'Please wait a moment and try again.', npTitle:'New password', npNote:'Type your new password twice.', npBtn:'Save', npOk:'Password updated.', npBad:'This link is no longer valid. Tap “Forgot your password?” to send a new one.', npCancel:'Cancel',
@@ -515,6 +519,21 @@ function loginView(){
   '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card" style="display:flex;flex-direction:column;gap:10px">'+(fgSent?'<div style="font-weight:600" role="status">'+t('fgSent')+'</div>':'<div class="muted">'+t('fgNote')+'</div>'+field('fg-email',t('email'),'<input id="fg-email" type="email" inputmode="email" autocomplete="username">')+'<button class="btn primary" type="button" data-act="fgSend">'+t('fgBtn')+'</button>')+'</div>':'')+
   '<button class="link" type="button" data-act="signup">'+t('newUser')+'</button><div class="muted small num" style="text-align:center">'+t('ver')+' '+VERSION+'</div></form>';
 }
+var acct=false, acctErr='';
+function notifOn(c,k){var n=c&&c.pr.profile&&c.pr.profile.notif;return !(n&&n[k]===false);}
+function accountView(){
+ var pf=me&&role==='member'?(me.pr.profile||{}):null;
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="acClose">'+t('backHome')+'</button><h1 class="grow" style="font-size:20px">'+t(pf?'acT':'acPwT')+'</h1></div>'+
+  (pf?'<form class="card" data-form="profile" novalidate style="display:flex;flex-direction:column;gap:12px">'+
+   field('ac-name',t('fName'),'<input id="ac-name" type="text" maxlength="30" autocomplete="given-name" value="'+esc(pf.name||me.m.name||'')+'">')+
+   field('ac-phone',t('phone'),'<input id="ac-phone" type="tel" inputmode="numeric" autocomplete="tel" value="'+esc(pf.phone||'')+'">')+
+   field('ac-goal',t('fGoal'),'<select id="ac-goal">'+['g1','g2','g3'].map(function(g){return '<option value="'+g+'"'+(pf.goal===g?' selected':'')+'>'+t(g)+'</option>';}).join('')+'</select>')+
+   '<button class="btn primary" type="submit">'+t('acSave')+'</button></form>':'')+
+  '<div class="card"><div class="muted small">'+t('acEmail')+'</div><b class="num">'+esc(user&&user.email||'')+'</b>'+(pf?'<div class="muted small" style="margin-top:6px">'+t('acEmailNote')+'</div>':'')+'</div>'+
+  '<form class="card" data-form="passwd" novalidate style="display:flex;flex-direction:column;gap:12px">'+(pf?'<h2>'+t('acPwT')+'</h2>':'')+'<div class="muted small">'+t('acPwNote')+'</div>'+
+   field('ac-p1',t('fPass'),'<input id="ac-p1" type="password" autocomplete="new-password">')+field('ac-p2',t('fPass2'),'<input id="ac-p2" type="password" autocomplete="new-password">')+
+   errLine(acctErr)+'<button class="btn primary" type="submit">'+t('acPwBtn')+'</button></form></div>';
+}
 function newPassView(){
  return '<form class="scroll" data-form="newpass" novalidate style="gap:14px;padding-top:28px"><div style="display:flex;flex-direction:column;align-items:center;gap:18px">'+logo()+'</div><h1>'+t('npTitle')+'</h1><div class="muted">'+t('npNote')+'</div>'+
   field('np-1',t('fPass'),'<input id="np-1" type="password" autocomplete="new-password">')+field('np-2',t('fPass2'),'<input id="np-2" type="password" autocomplete="new-password">')+
@@ -748,8 +767,9 @@ function drawer(){
  var th=function(v,label){return '<button class="dr-item" data-act="theme" data-v="'+v+'" aria-pressed="'+(theme===v)+'"'+(theme===v?' style="outline:2px solid var(--green)"':'')+'>'+(theme===v?'✓ ':'')+label+'</button>';};
  var body=sec(t('thT'))+th('dark',t('thDark'))+th('light',t('thLight'))+th('auto',t('thAuto'))+'<div class="dr-note">'+t('thNote')+'</div>'+sec(t('mApp'))+'<div class="dr-note">'+t('langNow')+'</div>'+item('lang',t('langTo'))+item('refresh',t('refresh'));
  body+=sec(t('mNotif'))+(pushOn?item('nTest',t('nTest'))+item('nOff',t('nOff')):item('nOn',t('nOn'),true))+'<div class="dr-note">'+t(role==='member'?'nHint':'nHintCoach')+'</div>';
+ if(role==='member'&&me&&pushOn)body+='<div class="dr-note" style="font-weight:700">'+t('nfT')+'</div>'+['train','meal','water'].map(function(k){var on=notifOn(me,k);return '<button class="dr-item" data-act="nfTog" data-k="'+k+'" role="switch" aria-checked="'+on+'">'+(on?'✓ ':'✕ ')+t('nf_'+k)+' · '+t(on?'nfOn':'nfOff')+'</button>';}).join('');
  if(role==='member')body+=sec(t('mLock'))+(pinRec()?item('pinOff',t('pinOff')):item('pinSet',t('pinSet')))+'<div class="dr-note">'+t('pinNote')+'</div>';
- body+=sec(t('mAcct'))+item('logout',t('logout'));
+ body+=sec(t('mAcct'))+item('acOpen',t(role==='member'?'acOpen':'acOpenCoach'))+item('logout',t('logout'));
  return '<button class="dr-bg" data-act="menuClose" aria-label="'+t('menuClose')+'"></button><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+t('menuT')+'"><div class="row"><div class="grow"><b style="font-size:18px">'+t('menuT')+'</b><div class="muted small">'+who+'</div></div><button class="btn" data-act="menuClose" aria-label="'+t('menuClose')+'" style="width:48px;padding:0;font-size:20px">✕</button></div>'+body+'<div style="flex:1"></div><div class="muted small num">Kunaba · '+t('ver')+' '+VERSION+'</div></aside>';
 }
 
@@ -1011,6 +1031,7 @@ function render(keepScroll){
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
+ else if(acct&&phase==='app')h=accountView();
  else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachPage==='plan'&&cur?planView():coachPage==='meal'&&cur?mealView():coachPage==='cal'?calView():coachPage==='more'?moreView():coachList();
  else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():view==='meals'?mealsView():homeView();
  app.innerHTML=h+drawer();
@@ -1037,7 +1058,7 @@ async function click(b){
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
- else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;phase='auth';render(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;acct=false;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='nOn'){await pushEnable();}
  else if(act==='nOff'){await pushDisable();}
@@ -1063,6 +1084,9 @@ async function click(b){
  await q(sb.from('leaves').insert({member_id:me.m.id,session_day:day}));me.leaves.push(day);render(true);toast(t('leaveOk'));}
  else if(act==='unleave'){var dy=b.getAttribute('data-id');await q(sb.from('leaves').delete().eq('member_id',me.m.id).eq('session_day',dy));me.leaves=me.leaves.filter(function(x){return x!==dy;});render(true);toast(t('leaveOff'));}
  /* coach: navigation */
+ else if(act==='acOpen'){acct=true;acctErr='';render(false);}
+ else if(act==='acClose'){acct=false;acctErr='';render(false);}
+ else if(act==='nfTog'){if(!me)return;var nk=b.getAttribute('data-k');if(['train','meal','water'].indexOf(nk)<0)return;var pfn=me.pr.profile=me.pr.profile||{}, nn=pfn.notif=Object.assign({},pfn.notif);if(nn[nk]===false)delete nn[nk];else nn[nk]=false;menuOpen=true;render(true);await saveProgress(me);}
  else if(act==='bkGet'){await backupDownload();}
  else if(act==='bkSave'){await backupSave();}
  else if(act==='lsTab'){listOff=b.getAttribute('data-v')==='off';render(true);}
@@ -1160,6 +1184,13 @@ async function click(b){
 async function submit(f){
  var id=f.getAttribute('data-form'), c=cur, g=function(x){return document.getElementById(x);};
  if(id==='login'){await doLogin();}
+ else if(id==='profile'){if(!me)return;var an=g('ac-name').value.trim(), ap=g('ac-phone').value.replace(/\D/g,''), ag=g('ac-goal').value;
+  if(!an){toast(t('errName'));return;}if(!/^\d{8}$/.test(ap)){toast(t('errPhone'));return;}
+  me.pr.profile=Object.assign({},me.pr.profile,{name:an.slice(0,30),phone:ap,goal:['g1','g2','g3'].indexOf(ag)>=0?ag:'g1'});render(true);await saveProgress(me);toast(t('acSaved'));}
+ else if(id==='passwd'){var q1=g('ac-p1').value, q2=g('ac-p2').value;acctErr='';if(q1.length<6)acctErr=t('errPass');else if(q1!==q2)acctErr=t('errPass2');
+  if(!acctErr){var pr2=null;try{pr2=await sb.auth.updateUser({password:q1});}catch(e){pr2={error:e};}
+   if(pr2&&pr2.error){var pm=String(pr2.error.message||'');acctErr=/fetch|network|Failed/i.test(pm)?t('errNet'):esc(pm.slice(0,120));}}
+  render(true);if(!acctErr)toast(t('npOk'));}
  else if(id==='newpass'){var n1=g('np-1').value, n2=g('np-2').value;if(n1.length<6){authErr=t('errPass');render(true);return;}if(n1!==n2){authErr=t('errPass2');render(true);return;}
   var ur=null;try{ur=await sb.auth.updateUser({password:n1});}catch(e){ur={error:e};}
   if(ur&&ur.error){authErr=/fetch|network|Failed/i.test(String(ur.error.message||''))?t('errNet'):/different|same/i.test(String(ur.error.message||''))?t('errPass'):t('npBad');render(true);return;}

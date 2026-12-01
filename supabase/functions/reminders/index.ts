@@ -103,7 +103,10 @@ async function runSchedule(admin: DB) {
     const name = String(g.profile?.name || m.name).slice(0, 30);
     const items: { key: string; body: string }[] = [];
     const water: { key: string; body: string }[] = [];
-    if (!g.daily?.[now.day]?.water) {
+    // The member can switch off each kind of reminder in the app menu (absent = on).
+    const nf = (g.profile?.notif && typeof g.profile.notif === "object") ? g.profile.notif : {};
+    const wantTrain = nf.train !== false, wantMeal = nf.meal !== false, wantWater = nf.water !== false;
+    if (wantWater && !g.daily?.[now.day]?.water) {
       // A different caring line for each of the three water reminders.
       const waterText: Record<number, string> = {
         10: ", усаа уугаарай. Өдрөө сэргэг эхлүүлээрэй.",
@@ -117,7 +120,9 @@ async function runSchedule(admin: DB) {
     // Meals the coach set a time for: a caring nudge 30 minutes before, unless the member already ticked that meal.
     const plan: DB[] = Array.isArray(p.meal?.plan) ? p.meal.plan.slice(0, 8) : [];
     const eaten: unknown[] = Array.isArray(g.daily?.[now.day]?.eaten) ? g.daily[now.day].eaten : [];
-    if (plan.length) {
+    if (!wantMeal) {
+      // meal reminders switched off
+    } else if (plan.length) {
       plan.forEach((ml, i) => {
         const v = hm(ml?.t);
         if (v === null || !due(v - 30) || eaten[i]) return;
@@ -143,7 +148,7 @@ async function runSchedule(admin: DB) {
     const st = manual ? hm(p.schedule?.dates?.[now.day]) : hm(p.schedule?.time);
     const planned = manual ? st !== null : Array.isArray(p.schedule?.days) && p.schedule.days.includes(now.wd);
     const onLeave = (lv.data ?? []).some((x: DB) => x.member_id === m.id && x.session_day === now.day);
-    if (planned && !onLeave && st !== null && due(st - 60)) {
+    if (wantTrain && planned && !onLeave && st !== null && due(st - 60)) {
       items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
     }
     const ctNames: Record<string, string> = {
@@ -158,7 +163,7 @@ async function runSchedule(admin: DB) {
       const v = hm(a?.tm);
       // "Right after the coach session" entries have no clock time of their own: the session reminder covers them.
       if (a?.after === true) continue;
-      if (v === null || !kinds[a?.k] || !due(v - 30)) continue;
+      if (!wantTrain || v === null || !kinds[a?.k] || !due(v - 30)) continue;
       items.push({ key: "act-" + a.k + "-" + a.tm, body: name + ", 30 минутын дараа " + kinds[a.k] + (a.k === "cardio" ? ctOf(a.ct) + (a.fast === true ? " өлөн үедээ" : "") : "") + " хийх цаг (" + a.tm + "). Амжилт хүсье!" });
     }
     // Tasks the coach put on a day and time: remind 30 minutes before, unless already done.
@@ -166,7 +171,7 @@ async function runSchedule(admin: DB) {
     const sameWeek = g.rev === p.rev;
     for (const k of tk) {
       const v = hm(k?.tm);
-      if (k?.d !== now.day || v === null || !due(v - 30)) continue;
+      if (!wantTrain || k?.d !== now.day || v === null || !due(v - 30)) continue;
       if (sameWeek && g.tasks?.[k.id]?.done) continue;
       const what = k.type === "c" ? "кардио" + ctOf(k.ct) + (k.fast === true ? " өлөн үедээ" : "") + " " + (Number(k.min) || 0) + " минут" : "дасгал";
       items.push({ key: "task-" + String(k.id).slice(0, 40), body: name + ", 30 минутын дараа " + what + " хийх цаг. Амжилт хүсье!" });

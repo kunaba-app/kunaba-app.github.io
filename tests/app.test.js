@@ -232,6 +232,13 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // ending the contest hides the board from members
  await act('cBack').catch(()=>{});await click('[data-act="cTab"][data-v="more"]');await submit('contest');assert.equal(db.t.coach_library[0].contest.on,false);
  await act('logout');await login('saruul@mail.mn','secret1');assert.equal($$('.tabs button').length,5,'five fixed tabs');assert(!$('[data-act="go"][data-v="board"]'),'no contest entry');assert(!text().includes('уралдаан'));
+ // account page: edit own details, change password
+ {const pg=()=>db.t.progress.find(x=>x.member_id===db.t.members[0].id).data.profile;await act('acOpen');assert.equal(doc.getElementById('ac-phone').value,pg().phone);assert(text().includes('saruul@mail.mn'));
+  await setv('ac-phone','123');await submit('profile');assert(toast().includes('8 оронтой'));await setv('ac-name','Саруул Б');await setv('ac-phone','9900 1122');doc.getElementById('ac-goal').value='g2';await submit('profile');
+  assert.equal(pg().name,'Саруул Б');assert.equal(pg().phone,'99001122');assert.equal(pg().goal,'g2');assert(pg().agreedAt,'other profile fields kept');
+  await setv('ac-p1','abc');await setv('ac-p2','abc');await submit('passwd');assert(text().includes('6 тэмдэгт'));await setv('ac-p1','secret7');await setv('ac-p2','secret8');await submit('passwd');assert(text().includes('таарахгүй'));
+  await setv('ac-p1','secret7');await setv('ac-p2','secret7');await submit('passwd');assert.equal(db.users.find(u=>u.email==='saruul@mail.mn').password,'secret7','password changed');
+  await setv('ac-p1','secret1');await setv('ac-p2','secret1');await submit('passwd');await act('acClose');assert($('.tabs'),'back in the app');assert(text().includes('Саруул Б'),'new name shown');}
  await act('logout');await login('coach@x.mn','coachpass');
  // sign-up with email confirmation: check-your-email card, then the membership links itself on first login
  await act('addToggle');await setv('am-name','Болд');await setv('am-email','bold@mail.mn');await submit('addMember');
