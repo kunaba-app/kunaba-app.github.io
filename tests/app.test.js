@@ -253,6 +253,19 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   await setv('li-pass','secret9');await submit('login');assert(nm.user_id,'membership linked from the remembered invite code');assert(!doc.getElementById('cl-code'),'no second code prompt');
   assert.equal(db.t.progress.find(x=>x.member_id===nm.id).data.profile.phone,'88112233','profile saved after confirming');assert.equal(win.localStorage.getItem('kunaba-pending'),null);
   await act('logout');await login('coach@x.mn','coachpass');}
+ // packages: the coach sets sessions, price and leaves; months already registered keep their price
+ {await click('[data-act="cTab"][data-v="more"]');assert.equal(doc.getElementById('pc-n-0').value,'12');assert.equal(doc.getElementById('pc-p-1').value,'2500000');
+  const m0=db.t.member_months.find(x=>x.member_id===db.t.members[0].id);assert.equal(m0.price,m0.pack===20?2500000:1500000,'month remembers its price');const was=m0.price;
+  await act('pcAdd');await setv('pc-n-2','12');await setv('pc-p-2','900000');await submit('packs');assert(toast().includes('Ижил'),'duplicate size refused');
+  await setv('pc-n-2','99');await submit('packs');assert(toast().includes('60'),'size out of range');await setv('pc-n-2','8');await setv('pc-l-2','11');await submit('packs');assert(toast().includes('10'),'leaves out of range');
+  await setv('pc-l-2','1');await setv('pc-p-0','1600000');await submit('packs');
+  assert.deepEqual(db.t.coach_library[0].packs,[{n:8,price:900000,leaves:1},{n:12,price:1600000,leaves:2},{n:20,price:2500000,leaves:3}],'packages saved in order');
+  assert.equal(db.t.member_months.find(x=>x.member_id===db.t.members[0].id).price,was,'old month keeps its price');
+  await click('[data-act="cTab"][data-v="list"]');await act('addToggle');assert(text().includes('8 хичээл · 900,000 ₮'),'new package offered');
+  await setv('am-name','Найм');await setv('am-email','naim@mail.mn');doc.getElementById('am-pack').value='8';await submit('addMember');
+  const nm=db.t.members.find(x=>x.email==='naim@mail.mn'), mr=db.t.member_months.find(x=>x.member_id===nm.id);assert.equal(mr.pack,8);assert.equal(mr.price,900000,'new month takes the current price');assert(text().includes('8 хичээл · 900,000 ₮'));
+  await act('mDel');await act('mDel');assert(!db.t.members.some(x=>x.email==='naim@mail.mn'));
+  await click('[data-act="cTab"][data-v="more"]');await act('pcDel');assert.equal(doc.getElementById('pc-n-0').value,'12','removed from the form');await setv('pc-p-0','1500000');await submit('packs');assert.equal(db.t.coach_library[0].packs.length,2);await click('[data-act="cTab"][data-v="list"]');}
  // backup file: every table, full rows, date remembered
  {let blob=null;win.URL.createObjectURL=b=>{blob=b;return 'blob:x';};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){};
   await click('[data-act="cTab"][data-v="more"]');assert(text().includes('нөөц татаагүй'),'never backed up yet');await act('bkGet');assert(!blob&&text().includes('kunaba-backup-'),'prepared first, saved on a second tap');assert(!win.localStorage.getItem('kunaba-backup-at'));await act('bkSave');assert(blob,'file made');

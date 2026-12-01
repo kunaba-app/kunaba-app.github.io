@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=41;
+var VERSION=42;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -113,6 +113,7 @@ en:{
 Object.assign(T.mn,{
  acOpen:'Миний мэдээлэл, нууц үг', acOpenCoach:'Нууц үг солих', acT:'Миний мэдээлэл', acSave:'Хадгалах', acSaved:'Мэдээлэл хадгалагдлаа.', acPwT:'Нууц үг солих', acPwNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү. Дараагийн удаа нэвтрэхдээ шинэ нууц үгээ ашиглана.', acPwBtn:'Нууц үг солих', acEmail:'Нэвтрэх имэйл', acEmailNote:'Имэйлийг солих бол багштайгаа холбогдоно уу.',
  nfT:'Аль сануулгыг авах вэ', nf_train:'Хичээл, дасгал, кардио', nf_meal:'Хоолны цаг', nf_water:'Ус уух', nfOn:'асаалттай', nfOff:'унтраалттай',
+ pcT:'Багцууд', pcNote:'Багцын хичээлийн тоо, үнэ, гишүүн сард өөрөө авч болох чөлөөний тоог эндээс тохируулна. Үнээ өөрчлөхөд өмнө бүртгэсэн саруудын үнэ хэвээр үлдэнэ.', pcN:'Хичээлийн тоо', pcPrice:'Үнэ (₮)', pcLeaves:'Сард авах чөлөө', pcAdd:'+ Багц нэмэх', pcDel:'Хасах', pcSave:'Багцуудыг хадгалах', pcSaved:'Багцууд хадгалагдлаа.', pcBadN:'Хичээлийн тоог 1-ээс 60 хооронд оруулна уу.', pcBadPrice:'Үнийг зөв оруулна уу (0-ээс 100,000,000).', pcBadLeaves:'Чөлөөний тоог 0-ээс 10 хооронд оруулна уу.', pcDup:'Ижил хичээлийн тоотой хоёр багц байж болохгүй.', pcMax:'6 хүртэл багц бүртгэнэ.', pcMin:'Дор хаяж нэг багц байх ёстой.',
  bkT:'Мэдээллийн нөөц', bkNote:'Бүх гишүүд, хөтөлбөр, хуваарь, түүх, чат, төлбөрийн бүртгэлийг нэг файл болгож таны төхөөрөмжид хадгална. Долоо хоногт нэг удаа татаж авахыг зөвлөж байна.', bkBtn:'Нөөц бэлдэх', bkSave:'Файл хадгалах', bkReady:'Нөөц бэлэн боллоо. Одоо “Файл хадгалах” дээр дарж төхөөрөмждөө хадгална уу.', bkFail:'Нөөц бэлдэж чадсангүй', bkSaveFail:'Файл хадгалж чадсангүй. Өөр хөтөч эсвэл компьютер дээр оролдоно уу.', bkCount:'гишүүн', bkLast:'Сүүлд татсан', bkNever:'Одоогоор нөөц татаагүй байна.', bkOld:'7 хоногоос дээш болсон байна. Шинээр татна уу.', bkOk:'Нөөц файл бэлэн боллоо.', bkPriv:'Файлд гишүүдийн хувийн мэдээлэл байгаа. Бусдад бүү илгээгээрэй, найдвартай газар хадгална уу.', bkWork:'Нөөц бэлдэж байна…',
  cfTitle:'Имэйлээ шалгана уу', cfNote:'хаяг руу баталгаажуулах холбоос илгээлээ. Имэйлээ нээгээд холбоос дээр дарсны дараа энд нууц үгээрээ нэвтэрнэ. Inbox-д байхгүй бол Spam хавтсыг шалгана уу.', cfOld:'Хэрэв та өмнө нь бүртгүүлсэн бол имэйл очихгүй. Шууд нэвтэрч орно уу.', cfResend:'Дахин илгээх', cfResent:'Дахин илгээлээ.', lNotConf:'Имэйлээ баталгаажуулаагүй байна. Имэйл рүү очсон холбоос дээр дарна уу.',
  fgNote:'Бүртгэлтэй имэйлээ бичээд илгээнэ үү. Нууц үг шинэчлэх холбоос имэйлээр очно.', fgBtn:'Холбоос илгээх', fgSent:'Хэрэв энэ имэйл бүртгэлтэй бол холбоос илгээлээ. Имэйлээ шалгана уу (Spam хавтсыг ч мөн). Холбоос 1 цаг хүчинтэй.', fgWait:'Түр хүлээгээд дахин оролдоно уу.', npTitle:'Шинэ нууц үг', npNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү.', npBtn:'Хадгалах', npOk:'Нууц үг шинэчлэгдлээ.', npBad:'Холбоос хүчингүй болсон байна. “Нууц үгээ мартсан уу?” дээр дарж дахин илгээнэ үү.', npCancel:'Болих',
@@ -144,6 +145,7 @@ Object.assign(T.mn,{
 Object.assign(T.en,{
  acOpen:'My details and password', acOpenCoach:'Change password', acT:'My details', acSave:'Save', acSaved:'Details saved.', acPwT:'Change password', acPwNote:'Type the new password twice. Use it the next time you log in.', acPwBtn:'Change password', acEmail:'Login email', acEmailNote:'To change the email, contact your coach.',
  nfT:'Which reminders to get', nf_train:'Sessions, workouts, cardio', nf_meal:'Meal times', nf_water:'Drinking water', nfOn:'on', nfOff:'off',
+ pcT:'Packages', pcNote:'Set the number of sessions, the price and how many leaves a member may take per month. Changing a price keeps the price of months already registered.', pcN:'Sessions', pcPrice:'Price (₮)', pcLeaves:'Leaves per month', pcAdd:'+ Add package', pcDel:'Remove', pcSave:'Save packages', pcSaved:'Packages saved.', pcBadN:'Sessions must be between 1 and 60.', pcBadPrice:'Enter a valid price (0 to 100,000,000).', pcBadLeaves:'Leaves must be between 0 and 10.', pcDup:'Two packages cannot have the same number of sessions.', pcMax:'Up to 6 packages.', pcMin:'At least one package is needed.',
  bkT:'Data backup', bkNote:'Saves all members, programs, schedules, history, chat and payment records to one file on your device. Once a week is a good habit.', bkBtn:'Prepare backup', bkSave:'Save the file', bkReady:'The backup is ready. Now tap “Save the file” to keep it on your device.', bkFail:'Could not prepare the backup', bkSaveFail:'Could not save the file. Try another browser or a computer.', bkCount:'members', bkLast:'Last downloaded', bkNever:'No backup downloaded yet.', bkOld:'More than 7 days ago. Please download a new one.', bkOk:'Backup file is ready.', bkPriv:'The file holds members\' private data. Do not share it; keep it somewhere safe.', bkWork:'Preparing the backup…',
  cfTitle:'Check your email', cfNote:'— a confirmation link was sent to this address. Open the email and tap the link, then log in here with your password. If it is not in your inbox, check Spam.', cfOld:'If you signed up before, no email is sent. Just log in.', cfResend:'Send again', cfResent:'Sent again.', lNotConf:'Your email is not confirmed yet. Tap the link in the email we sent.',
  fgNote:'Enter your registered email. A link to set a new password will be sent to it.', fgBtn:'Send the link', fgSent:'If this email is registered, a link was sent. Check your inbox (and Spam). The link works for 1 hour.', fgWait:'Please wait a moment and try again.', npTitle:'New password', npNote:'Type your new password twice.', npBtn:'Save', npOk:'Password updated.', npBad:'This link is no longer valid. Tap “Forgot your password?” to send a new one.', npCancel:'Cancel',
@@ -209,7 +211,18 @@ function toast(msg){toastEl.textContent=msg;clearTimeout(toastTimer);toastTimer=
 function nowYm(){var d=new Date();return d.getFullYear()*12+d.getMonth();}
 function p2(n){return ('0'+n).slice(-2);}
 function ymd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
-function price(p){return p===20?'2,500,000 ₮':'1,500,000 ₮';}
+// Packages the coach offers: sessions, price, leaves a member may take per month. Defaults match the original two.
+var PACKS_DEF=[{n:12,price:1500000,leaves:2},{n:20,price:2500000,leaves:3}], PACKS=PACKS_DEF.slice(), packDraft=null;
+function normPacks(a){var out=[], seen={};if(Array.isArray(a))a.forEach(function(x){var n=Math.round(Number(x&&x.n)), pr=Math.round(Number(x&&x.price)), lv=Math.round(Number(x&&x.leaves));if(n>=1&&n<=60&&!seen[n]&&pr>=0&&pr<=100000000&&lv>=0&&lv<=10&&out.length<6){seen[n]=1;out.push({n:n,price:pr,leaves:lv});}});
+ return out.length?out.sort(function(x,y){return x.n-y.n;}):PACKS_DEF.map(function(x){return{n:x.n,price:x.price,leaves:x.leaves};});}
+function packOf(n){return PACKS.filter(function(x){return x.n===n;})[0]||null;}
+function packPrice(n){var p=packOf(n);return p?p.price:(n>=20?2500000:1500000);}
+function rowPrice(x){return typeof x.price==='number'&&x.price>=0?x.price:packPrice(x.pack);}
+function packLeaves(n){var p=packOf(n);return p?p.leaves:(n>=20?3:2);}
+function okPack(v){var n=Math.round(Number(v));return n>=1&&n<=60?n:PACKS[0].n;}
+function packOpts(sel){var list=PACKS.slice();if(sel&&!packOf(sel))list.push({n:sel,price:packPrice(sel),leaves:packLeaves(sel)});list.sort(function(x,y){return x.n-y.n;});if(!sel)sel=list[0].n;
+ return list.map(function(x){return '<option value="'+x.n+'"'+(x.n===sel?' selected':'')+'>'+x.n+' '+t('sessions')+' · '+money(x.price)+'</option>';}).join('');}
+function price(row){return money(rowPrice(row));}
 function monthLabel(ym){var y=Math.floor(ym/12),m=ym%12;return lang==='mn'?y+' · '+(m+1)+'-р сар':T.en.months[m]+' '+y;}
 function monthName(m){return lang==='mn'?(m+1)+'-р сар':T.en.months[m];}
 function dayLabel(d){return t('wdf')[d.getDay()]+', '+(d.getMonth()+1)+'/'+d.getDate();}
@@ -262,12 +275,12 @@ async function loadMember(){
   q(sb.from('progress').select('data').eq('member_id',m.id).maybeSingle()),
   q(sb.from('sessions').select('*').eq('member_id',m.id).order('created_at',{ascending:false}).limit(200)),
   q(sb.from('leaves').select('session_day').eq('member_id',m.id)),
-  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',m.coach_id).maybeSingle()),
+  q(sb.from('coach_library').select('*').eq('coach_id',m.coach_id).maybeSingle()),
   fetchMsgs(c)]);
  c.msgs=r[6]||[];
  c.months=r[0]||[];sortMonths(c);c.prog=normProg(r[1]&&r[1].data);c.pr=normPr(r[2]&&r[2].data);c.sessions=r[3]||[];
  c.leaves=(r[4]||[]).map(function(x){return x.session_day;});
- LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};CONTEST=normContest(r[5]&&r[5].contest);if(!CONTEST.on&&view==='board')view='home';
+ LIBX={custom:(r[5]&&r[5].custom)||[],rename:(r[5]&&r[5].rename)||{}};CONTEST=normContest(r[5]&&r[5].contest);PACKS=normPacks(r[5]&&r[5].packs);if(!CONTEST.on&&view==='board')view='home';
  return c;
 }
 async function loadCoach(){
@@ -278,7 +291,7 @@ async function loadCoach(){
   q(sb.from('progress').select('member_id,data')),
   q(sb.from('sessions').select('*').order('created_at',{ascending:false}).limit(1000)),
   q(sb.from('leaves').select('member_id,session_day')),
-  q(sb.from('coach_library').select('custom,rename,contest').eq('coach_id',user.id).maybeSingle()),
+  q(sb.from('coach_library').select('*').eq('coach_id',user.id).maybeSingle()),
   q(sb.from('messages').select('*').order('created_at',{ascending:false}).limit(800))]);
  var by={}, list=(r[0]||[]).filter(function(m){return m.coach_id===user.id;}).map(function(m){var c=mk(m);by[m.id]=c;return c;});
  (r[1]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].months.push(x);});
@@ -288,7 +301,7 @@ async function loadCoach(){
  (r[5]||[]).forEach(function(x){if(by[x.member_id])by[x.member_id].leaves.push(x.session_day);});
  (r[7]||[]).slice().reverse().forEach(function(x){if(by[x.member_id])by[x.member_id].msgs.push(x);});
  list.forEach(sortMonths);
- LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};CONTEST=normContest(r[6]&&r[6].contest);
+ LIBX={custom:(r[6]&&r[6].custom)||[],rename:(r[6]&&r[6].rename)||{}};CONTEST=normContest(r[6]&&r[6].contest);PACKS=normPacks(r[6]&&r[6].packs);
  var keep=cur&&cur.m.id;C={members:list};cur=keep&&by[keep]||null;if(!cur&&coachPage!=='list'&&coachPage!=='cal'&&coachPage!=='more')coachPage=coachHome;
 }
 async function reload(){if(role==='coach')await loadCoach();else if(role==='member'){var c=await loadMember();if(c){me=c;cur=c;await settleWeek(me);}}}
@@ -328,7 +341,7 @@ function inMonth(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.
 function attended(c){var p=curMonth(c);if(!p)return coachSess(c).filter(function(s){return inMonth(s.created_at);}).length;var from=new Date(Math.floor(p.ym/12),p.ym%12,1).getTime();return coachSess(c).filter(function(s){return new Date(s.created_at).getTime()>=from;}).length;}
 function leavesUsed(c){var p=ymd(new Date()).slice(0,7);return c.leaves.filter(function(d){return d.slice(0,7)===p;}).length;}
 // Leave allowance follows the package of the month the session is in: 20 sessions -> 3, otherwise 2.
-function leaveMax(c,ym){var mo=c.months.filter(function(x){return x.ym===ym;})[0];return mo&&mo.pack===20?3:2;}
+function leaveMax(c,ym){var mo=c.months.filter(function(x){return x.ym===ym;})[0];return mo?packLeaves(mo.pack):2;}
 function leavesIn(c,pre){return c.leaves.filter(function(d){return d.slice(0,7)===pre;}).length;}
 // The package a member is using: the one the coach marked, else this calendar month's, else the latest earlier month's.
 // A package can run past its month when sessions were moved by leave, so it is not tied to the calendar.
@@ -640,7 +653,7 @@ function payCard(c){
  var am=curMonth(c), from=Math.min(am?am.ym:nowYm(),nowYm()), shown=c.months.filter(function(x){return x.ym>=from;});if(!shown.length)shown=c.months.slice(-1);
  var un=shown.filter(function(x){return !x.paid;})[0], last=shown[shown.length-1];
  var list='<div class="muted small num" style="margin-top:8px">'+shown.map(function(x){return monthLabel(x.ym)+' · '+x.pack+' '+t('sessions')+' · '+(x.paid?t('cPaid'):t('cUnpaid'));}).join('<br>')+'</div>';
- if(un)return '<div class="card" style="background:var(--gold-bg);outline:1px solid var(--gold)"><b>'+t('payFor')+': '+monthLabel(un.ym)+'</b><div class="muted small num">'+un.pack+' '+t('sessions')+' · '+price(un.pack)+'</div>'+list+'<div class="muted small" style="margin-top:8px">'+t('payNote')+'</div></div>';
+ if(un)return '<div class="card" style="background:var(--gold-bg);outline:1px solid var(--gold)"><b>'+t('payFor')+': '+monthLabel(un.ym)+'</b><div class="muted small num">'+un.pack+' '+t('sessions')+' · '+price(un)+'</div>'+list+'<div class="muted small" style="margin-top:8px">'+t('payNote')+'</div></div>';
  return '<div class="card" style="background:var(--green-bg);outline:1px solid var(--green)"><b>'+(lang==='mn'?monthLabel(last.ym)+' '+t('paidUntil'):t('paidUntil')+' '+monthLabel(last.ym))+'</b>'+list+'<div class="muted small num" style="margin-top:8px">'+t('nextPay')+': '+monthLabel(last.ym+1)+'</div></div>';
 }
 function scheduleView(){
@@ -829,7 +842,17 @@ function backupCard(){var l=bkLast(), old=!l||Date.now()-l.getTime()>7*864e5;
   (bkData?'<div class="num" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--raise);border-left:4px solid var(--green);font-weight:600">'+esc(bkData.name)+' · '+bkData.n+' '+t('bkCount')+' · '+Math.max(1,Math.round(bkData.text.length/1024))+' KB</div><button class="btn primary wide" data-act="bkSave" style="margin-top:10px">'+t('bkSave')+'</button>':
    '<button class="btn primary wide" data-act="bkGet" style="margin-top:10px">'+t('bkBtn')+'</button>')+'<div class="muted small" style="margin-top:8px">'+t('bkPriv')+'</div></div>';
 }
-function moreView(){return '<div class="scroll"><div class="row" style="align-items:flex-start"><h1 class="grow">'+t('moreTitle')+'</h1>'+menuBtn()+'</div>'+incomeCard()+contestCard()+backupCard()+'</div>'+coachTabs();}
+function packsCard(){var list=packDraft||PACKS;
+ var rows=list.map(function(x,i){return '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--raise)"><div class="row" style="align-items:flex-end;flex-wrap:wrap">'+
+  '<label class="field" for="pc-n-'+i+'" style="width:92px">'+t('pcN')+'<input id="pc-n-'+i+'" type="number" inputmode="numeric" min="1" max="60" value="'+esc(x.n)+'" style="min-width:0"></label>'+
+  '<label class="field grow" for="pc-p-'+i+'" style="min-width:130px">'+t('pcPrice')+'<input id="pc-p-'+i+'" type="number" inputmode="numeric" min="0" step="10000" value="'+esc(x.price)+'" style="min-width:0"></label>'+
+  '<label class="field" for="pc-l-'+i+'" style="width:110px">'+t('pcLeaves')+'<input id="pc-l-'+i+'" type="number" inputmode="numeric" min="0" max="10" value="'+esc(x.leaves)+'" style="min-width:0"></label>'+
+  '<button class="btn" type="button" data-act="pcDel" data-i="'+i+'" aria-label="'+t('pcDel')+'">−</button></div></div>';}).join('');
+ return '<form class="card" data-form="packs" novalidate><h2>'+t('pcT')+'</h2><div class="muted small" style="margin-top:8px">'+t('pcNote')+'</div>'+rows+
+  '<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" data-act="pcAdd">'+t('pcAdd')+'</button><button class="btn primary" type="submit">'+t('pcSave')+'</button></div></form>';
+}
+function packsRead(){var list=packDraft||PACKS, out=[];for(var i=0;i<list.length;i++){var a=document.getElementById('pc-n-'+i), b=document.getElementById('pc-p-'+i), c=document.getElementById('pc-l-'+i);out.push({n:a?a.value:list[i].n,price:b?b.value:list[i].price,leaves:c?c.value:list[i].leaves});}return out;}
+function moreView(){return '<div class="scroll"><div class="row" style="align-items:flex-start"><h1 class="grow">'+t('moreTitle')+'</h1>'+menuBtn()+'</div>'+incomeCard()+packsCard()+contestCard()+backupCard()+'</div>'+coachTabs();}
 
 /* ---------- coach: monthly schedule ---------- */
 var planYm=0, planDay=null, confirmClear=false, pCt='', pFast=false, pAfter=false, pMin='', pMulti=false, pSel=[];
@@ -896,7 +919,7 @@ function scheduleCard(){
 function money(n){return n.toLocaleString('en-US')+' ₮';}
 function incomeCard(){
  var ym=nowYm(), paid=0, due=0, next=0, un=[];
- C.members.forEach(function(c){c.months.forEach(function(x){var v=x.pack===20?2500000:1500000;if(x.ym===ym){if(x.paid)paid+=v;else{due+=v;un.push(esc(nameOf(c)));}}else if(x.ym===ym+1)next+=v;});});
+ C.members.forEach(function(c){c.months.forEach(function(x){var v=rowPrice(x);if(x.ym===ym){if(x.paid)paid+=v;else{due+=v;un.push(esc(nameOf(c)));}}else if(x.ym===ym+1)next+=v;});});
  if(!paid&&!due&&!next)return '<div class="card"><h2>'+t('incT')+' · '+monthLabel(ym)+'</h2><div class="muted small" style="margin-top:8px">'+t('incNone')+'</div></div>';
  return '<div class="card"><h2>'+t('incT')+' · '+monthLabel(ym)+'</h2><div class="row" style="margin-top:10px;align-items:flex-start"><div class="grow"><div class="muted small">'+t('incPaid')+'</div><b class="num" style="font-size:18px;color:var(--green)">'+money(paid)+'</b></div><div class="grow"><div class="muted small">'+t('incDue')+'</div><b class="num" style="font-size:18px;color:var(--gold)">'+money(due)+'</b></div></div>'+
   (un.length?'<div class="muted small" style="margin-top:10px">'+t('incUnpaid')+': '+un.join(', ')+'</div>':'')+(next?'<div class="muted small num" style="margin-top:6px">'+t('incNext')+': '+money(next)+'</div>':'')+'<div class="muted small" style="margin-top:6px">'+t('incNote')+'</div></div>';
@@ -918,7 +941,7 @@ function coachList(){
  var form=addOpen?'<form class="card" data-form="addMember" novalidate style="display:flex;flex-direction:column;gap:12px">'+
   field('am-name',t('cName'),'<input id="am-name" type="text" maxlength="30" autocomplete="off">')+
   field('am-email',t('email'),'<input id="am-email" type="email" inputmode="email" autocomplete="off">')+
-  field('am-pack',t('cPack'),'<select id="am-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
+  field('am-pack',t('cPack'),'<select id="am-pack">'+packOpts(0)+'</select>')+
   errLine(addErr)+'<button class="btn primary" type="submit">'+t('cSend')+'</button></form>':'';
  return '<div class="scroll"><div class="row" style="align-items:flex-start"><div class="grow"><h1>'+t('cTitle')+' · '+act.length+'</h1><div class="muted small num">'+(act.length-pending)+' '+t('cActive')+' · '+pending+' '+t('cWaiting')+'</div></div>'+menuBtn()+'</div>'+
   '<button class="btn '+(addOpen?'':'primary ')+'wide" data-act="addToggle">'+(addOpen?t('cClose'):t('cAdd'))+'</button>'+form+
@@ -934,7 +957,7 @@ function leftFixCard(c){
 }
 function memberPage(){
  var c=cur, joined=!!c.m.user_id, cm=curMonth(c), last=c.months[c.months.length-1], nextYm=last?last.ym+1:nowYm();
- var ms=c.months.map(function(x){var act=cm&&cm.ym===x.ym;return '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--raise)"><div class="row"><div class="grow"><b>'+monthLabel(x.ym)+'</b><div class="muted small num">'+x.pack+' '+t('sessions')+' · '+price(x.pack)+'</div></div><span class="pill'+(x.paid?'':' gold')+'">'+(x.paid?t('cPaid'):t('cUnpaid'))+'</span></div>'+
+ var ms=c.months.map(function(x){var act=cm&&cm.ym===x.ym;return '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--raise)"><div class="row"><div class="grow"><b>'+monthLabel(x.ym)+'</b><div class="muted small num">'+x.pack+' '+t('sessions')+' · '+price(x)+'</div></div><span class="pill'+(x.paid?'':' gold')+'">'+(x.paid?t('cPaid'):t('cUnpaid'))+'</span></div>'+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn" data-act="togglePaid" data-ym="'+x.ym+'">'+(x.paid?t('cMarkUnpaid'):t('cMarkPaid'))+'</button>'+(act?'<span class="pill" style="background:var(--green-bg);color:var(--green)">✓ '+t('pkUsing')+'</span>':'<button class="btn" data-act="pkUse" data-ym="'+x.ym+'">'+t('pkUse')+'</button>')+
   '<button class="btn'+(confirmMonth===x.ym?' gold':'')+'" data-act="pkDel" data-ym="'+x.ym+'">'+(confirmMonth===x.ym?t('pkDel2'):t('pkDel'))+'</button></div></div>';}).join('');
  var have={}, opts='';c.months.forEach(function(x){have[x.ym]=1;});for(var oy=nowYm()-6;oy<=nowYm()+11;oy++)if(!have[oy])opts+='<option value="'+oy+'"'+(oy===(have[nowYm()]?nextYm:nowYm())?' selected':'')+'>'+monthLabel(oy)+'</option>';
@@ -954,11 +977,11 @@ function memberPage(){
  for(var py=nowYm()+1;py>=nowYm()-6;py--){var pr0=monthRow(c,py);mopts+='<option value="'+py+'"'+(py===selYm?' selected':'')+'>'+monthLabel(py)+(pr0?' · '+pr0.pack+' '+t('sessions')+' · '+(pr0.paid?t('cPaid'):t('cUnpaid')):'')+'</option>';}
  var setForm='<form data-form="pkSet" novalidate style="display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:var(--raise)"><b>'+t('pkSetT')+'</b>'+
   field('pk-ym',t('pkMonth'),'<select id="pk-ym" style="background:var(--card)">'+mopts+'</select>')+
-  field('pk-pack',t('cPack'),'<select id="pk-pack" style="background:var(--card)"><option value="12"'+(selRow&&selRow.pack===20?'':' selected')+'>'+t('p12')+'</option><option value="20"'+(selRow&&selRow.pack===20?' selected':'')+'>'+t('p20')+'</option></select>')+
+  field('pk-pack',t('cPack'),'<select id="pk-pack" style="background:var(--card)">'+packOpts(selRow?selRow.pack:0)+'</select>')+
   '<label class="check" for="pk-paid"><input id="pk-paid" type="checkbox"'+(!selRow||selRow.paid?' checked':'')+'>'+t('pkPaidQ')+'</label><button class="btn primary" type="submit">'+t('pkSave')+'</button><div class="muted small">'+t('pkSetHint')+'</div></form>';
  var payBody=(cm?'<div class="num" style="margin-bottom:10px">'+t('pkActive')+': <b style="color:var(--green)">'+monthLabel(cm.ym)+' · '+cm.pack+' '+t('sessions')+'</b></div>':'')+setForm+ms+
   (c.months.length>=12?'<div class="muted small" style="margin-top:12px">'+t('pkFull')+'</div>':'<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--raise)">'+
-  field('mo-ym',t('pkPick'),'<select id="mo-ym">'+opts+'</select>')+field('mo-pack',t('cPack'),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
+  field('mo-ym',t('pkPick'),'<select id="mo-ym">'+opts+'</select>')+field('mo-pack',t('cPack'),'<select id="mo-pack">'+packOpts(0)+'</select>')+
   '<label class="check" for="mo-paid"><input id="mo-paid" type="checkbox" checked>'+t('cPaidNow')+'</label><button class="btn primary" type="submit">'+t('cAddMonth')+'</button></form>')+'<div class="muted small" style="margin-top:10px">'+t('pkNote')+'</div>';
  var unpaid=c.months.filter(function(x){return !x.paid;}).length, lf=leftFixCard(c), bc=bodyCard(c);
  return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow" style="min-width:0"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
@@ -1058,7 +1081,7 @@ async function click(b){
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
- else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;acct=false;phase='auth';render(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;packDraft=null;PACKS=normPacks(null);user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;acct=false;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='nOn'){await pushEnable();}
  else if(act==='nOff'){await pushDisable();}
@@ -1087,6 +1110,8 @@ async function click(b){
  else if(act==='acOpen'){acct=true;acctErr='';render(false);}
  else if(act==='acClose'){acct=false;acctErr='';render(false);}
  else if(act==='nfTog'){if(!me)return;var nk=b.getAttribute('data-k');if(['train','meal','water'].indexOf(nk)<0)return;var pfn=me.pr.profile=me.pr.profile||{}, nn=pfn.notif=Object.assign({},pfn.notif);if(nn[nk]===false)delete nn[nk];else nn[nk]=false;menuOpen=true;render(true);await saveProgress(me);}
+ else if(act==='pcAdd'){var pd=packsRead();if(pd.length>=6){toast(t('pcMax'));return;}pd.push({n:'',price:'',leaves:2});packDraft=pd;render(true);}
+ else if(act==='pcDel'){var pe=packsRead();if(pe.length<=1){toast(t('pcMin'));return;}pe.splice(+b.getAttribute('data-i'),1);packDraft=pe;render(true);}
  else if(act==='bkGet'){await backupDownload();}
  else if(act==='bkSave'){await backupSave();}
  else if(act==='lsTab'){listOff=b.getAttribute('data-v')==='off';render(true);}
@@ -1184,6 +1209,13 @@ async function click(b){
 async function submit(f){
  var id=f.getAttribute('data-form'), c=cur, g=function(x){return document.getElementById(x);};
  if(id==='login'){await doLogin();}
+ else if(id==='packs'){var raw=packsRead(), clean=[], seen={};packDraft=raw;
+  for(var pi=0;pi<raw.length;pi++){var pn=Number(raw[pi].n), pp=Number(raw[pi].price), pl=Number(raw[pi].leaves);
+   if(String(raw[pi].n).trim()===''||!(pn>=1&&pn<=60)||pn!==Math.round(pn)){toast(t('pcBadN'));return;}
+   if(String(raw[pi].price).trim()===''||!(pp>=0&&pp<=100000000)){toast(t('pcBadPrice'));return;}
+   if(String(raw[pi].leaves).trim()===''||!(pl>=0&&pl<=10)||pl!==Math.round(pl)){toast(t('pcBadLeaves'));return;}
+   if(seen[pn]){toast(t('pcDup'));return;}seen[pn]=1;clean.push({n:pn,price:Math.round(pp),leaves:pl});}
+  PACKS=normPacks(clean);packDraft=null;render(true);await q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST,packs:PACKS}));toast(t('pcSaved'));}
  else if(id==='profile'){if(!me)return;var an=g('ac-name').value.trim(), ap=g('ac-phone').value.replace(/\D/g,''), ag=g('ac-goal').value;
   if(!an){toast(t('errName'));return;}if(!/^\d{8}$/.test(ap)){toast(t('errPhone'));return;}
   me.pr.profile=Object.assign({},me.pr.profile,{name:an.slice(0,30),phone:ap,goal:['g1','g2','g3'].indexOf(ag)>=0?ag:'g1'});render(true);await saveProgress(me);toast(t('acSaved'));}
@@ -1207,7 +1239,7 @@ async function submit(f){
   var row;try{row=await q(sb.from('members').insert({coach_id:user.id,name:n,email:e,invite_code:'K'+Math.floor(10000+Math.random()*90000)}).select().single());}
   catch(x){if(x&&x.code==='23505'){addErr=t('errDup');render(true);return;}throw x;}
   var nc=mk(row);nc.prog.rev=Date.now();C.members.push(nc);
-  await q(sb.from('member_months').insert({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false}));nc.months.push({member_id:row.id,ym:nowYm(),pack:pk===20?20:12,paid:false});
+  var fm={member_id:row.id,ym:nowYm(),pack:okPack(pk),paid:false};fm.price=packPrice(fm.pack);await q(sb.from('member_months').insert(fm));nc.months.push(fm);
   await saveProg(nc);addOpen=false;cur=nc;coachPage='member';confirmDel=false;render(false);toast(t('cMade'));}
  else if(id==='addMeasure'){var dv=g('ms-d').value, ent={d:dv}, any=false;if(!/^\d{4}-\d\d-\d\d$/.test(dv)||dv>today()){toast(t('msEmpty'));return;}
   MF.forEach(function(f){var raw=g('ms-'+f).value.trim(), n=Number(raw.replace(',','.'));if(raw&&n>0&&n<500){ent[f]=Math.round(n*10)/10;any=true;}});
@@ -1219,16 +1251,17 @@ async function submit(f){
   await q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));toast(was?t('lbEnded'):t('lbStarted'));}
  else if(id==='leftFix'){var want=Math.round(Number(g('lf-n').value)), base=leftBase(c);if(base==null)return;if(!(want>=0&&want<=60)||g('lf-n').value.trim()===''){toast(t('lfBad'));return;}
   var delta=want-base;if(delta)c.prog.adjust[adjKey(c)]=delta;else delete c.prog.adjust[adjKey(c)];render(true);await saveProg(c);toast(t('lfSaved'));}
- else if(id==='pkSet'){var sy=Math.round(Number(g('pk-ym').value));if(!(sy>=nowYm()-6&&sy<=nowYm()+1))return;var spk=+g('pk-pack').value===20?20:12, spd=g('pk-paid').checked;
+ else if(id==='pkSet'){var sy=Math.round(Number(g('pk-ym').value));if(!(sy>=nowYm()-6&&sy<=nowYm()+1))return;var spk=okPack(g('pk-pack').value), spd=g('pk-paid').checked;
   var oldKey=adjKey(c), hadAdj=!!c.prog.adjust[oldKey], before=leftOf(c), row0=monthRow(c,sy);
   if(!row0&&c.months.length>=12){toast(t('pkFull'));return;}
-  await q(sb.from('member_months').upsert({member_id:c.m.id,ym:sy,pack:spk,paid:spd}));
-  if(row0){row0.pack=spk;row0.paid=spd;}else{c.months.push({member_id:c.m.id,ym:sy,pack:spk,paid:spd});sortMonths(c);}
+  var spr=row0&&row0.pack===spk?rowPrice(row0):packPrice(spk); // same package keeps the price it was registered at
+  await q(sb.from('member_months').upsert({member_id:c.m.id,ym:sy,pack:spk,paid:spd,price:spr}));
+  if(row0){row0.pack=spk;row0.paid=spd;row0.price=spr;}else{c.months.push({member_id:c.m.id,ym:sy,pack:spk,paid:spd,price:spr});sortMonths(c);}
   c.prog.activeYm=sy;pkSel=sy;
   // keep the number of sessions left the coach had corrected by hand
   if(hadAdj&&before!=null){var nb=leftBase(c);if(nb!=null){var dl=before-nb;if(dl&&Math.abs(dl)<=60)c.prog.adjust[sy]=dl;else delete c.prog.adjust[sy];}if(oldKey!==sy)delete c.prog.adjust[oldKey];}
   render(true);await saveProg(c);toast(t('pkSet'));}
- else if(id==='addMonth'){if(c.months.length>=12)return;var wy=Math.round(Number(g('mo-ym').value));if(!(wy>=nowYm()-6&&wy<=nowYm()+11)||monthRow(c,wy))return;var mrow={member_id:c.m.id,ym:wy,pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
+ else if(id==='addMonth'){if(c.months.length>=12)return;var wy=Math.round(Number(g('mo-ym').value));if(!(wy>=nowYm()-6&&wy<=nowYm()+11)||monthRow(c,wy))return;var mrow={member_id:c.m.id,ym:wy,pack:okPack(g('mo-pack').value),paid:g('mo-paid').checked};mrow.price=packPrice(mrow.pack);
   await q(sb.from('member_months').insert(mrow));c.months.push(mrow);sortMonths(c);render(true);toast(t('cMonthAdded'));}
  else if(id==='rename'){var rk=f.getAttribute('data-k'), rm=g('r-mn').value.trim(), re=g('r-en').value.trim();
   if(!rm){toast(t('errName'));return;}var cu=custom(rk);if(cu){cu.mn=rm;cu.en=re;}else LIBX.rename[rk]={mn:rm,en:re};editKey=null;render(true);await saveLib();toast(t('rSaved'));}
