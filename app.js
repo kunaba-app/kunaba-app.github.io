@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=11;
+var VERSION=12;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -130,7 +130,7 @@ Object.assign(T.mn,{
  slogan:'Өдөр бүр нэг алхам урагш',
  chat:'Чат', chatPh:'Зурвас бичих…', chatSend:'Илгээх', chatEmpty:'Одоогоор зурвас алга. Эхний зурвасаа бичээрэй.', chatNoteM:'Зурвасыг зөвхөн та болон багш тань харна.', chatNoteC:'Зурвасыг зөвхөн та болон энэ гишүүн харна.', chatCoach:'Багш',
  nOn:'Сануулга асаах', nOff:'Сануулга унтраах', nOk:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээлээ.', nOkNoTest:'Сануулга асаалаа. Туршилтын мэдэгдэл илгээгдсэнгүй, дараа дахин оролдоно уу.', nOffOk:'Сануулга унтарлаа.', nDenied:'Мэдэгдэл хаалттай байна. Утасны тохиргооноос Kunaba-д мэдэгдэл зөвшөөрнө үү.', nNoSupport:'Энэ хөтөч мэдэгдэл дэмжихгүй байна. iPhone дээр эхлээд Kunaba-г нүүр дэлгэцэд нэмээд, тэндээс нээнэ үү.', nNotReady:'Сануулгын сервер бэлэн болоогүй байна. Багшдаа мэдэгдэнэ үү.', nHint:'Ус, хоол, хичээлийн сануулга энэ утсанд ирнэ. Шөнө 22:00-оос өглөө 08:00 хүртэл ирэхгүй.', mealTimes:'Хоолны цагууд (сануулга 30 минутын өмнө очно)', mealTime:'Хоолны цаг',
- ver:'Хувилбар', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
+ ver:'Хувилбар', lfT:'Үлдсэн хичээлийг гараар засах', lfLabel:'Энэ сард үлдсэн хичээл', lfSave:'Хадгалах', lfSaved:'Үлдэгдэл шинэчлэгдлээ.', lfNote:'Гараар зассан', lfReset:'Засварыг арилгах', lfResetOk:'Гар засвар арилгагдлаа.', lfBad:'0-ээс 60 хүртэлх тоо оруулна уу.', lfHint:'Тооцооллоор гарсан үлдэгдэл буруу бол энд зөв тоог бичнэ. Дараа нь хичээл тэмдэглэх бүрд энэ тооноос хасагдана.', plOpen:'Сарын хуваарь', plTitle:'Хичээлийн сарын хуваарь', plHint:'Өдөр дээр дарж сонгоод, доор нь хичээл нэмэх, цагийг нь өөрчлөх, хасах боломжтой.', plPlanned:'Төлөвлөсөн', plOf:'багцаас', plNoPack:'энэ сард багц бүртгэгдээгүй', plAdd:'Энэ өдөр хичээл нэмэх', plDel:'Хичээлийг хасах', plTime:'Цаг', plNone:'Энэ өдөр хичээлгүй.', plHas:'Хичээлтэй', plPick:'Календараас өдөр сонгоно уу.', plFillT:'Давтагдах өдрүүдээр бөглөх', plFillHint:'Долоо хоногийн өдрүүд, цагаа сонгоод товчийг дарахад энэ сарын үлдсэн хоосон өдрүүдэд хичээл нэмэгдэнэ. Гараар тавьсан хичээл хөндөгдөхгүй.', plFill:'Энэ сарыг бөглөх', plFilled:'хичээл нэмэгдлээ.', plFillNone:'Нэмэх өдөр олдсонгүй. Долоо хоногийн өдрүүдээ сонгоно уу.', plClear:'Энэ сарын хуваарийг арилгах', plClear2:'Баталгаажуулах: арилгах', plCleared:'Энэ сарын үлдсэн хичээлүүд арилгагдлаа.', plPrev:'Өмнөх сар', plNext:'Дараа сар', plLeave:'Гишүүн энэ өдөр чөлөө авсан.', plSummary:'Энэ сард төлөвлөсөн хичээл', nTest:'Туршилтын мэдэгдэл илгээх', nTestOk:'Туршилтын мэдэгдэл илгээлээ. Хэдэн секундэд ирнэ.', nTestNo:'Илгээгдсэнгүй. Сануулгыг унтраагаад дахин асаана уу.',
  cTitle:'Миний гишүүд', finishErr:'Дасгал хадгалагдсангүй. Дахин оролдоно уу.'
 });
 Object.assign(T.en,{
@@ -155,7 +155,7 @@ Object.assign(T.en,{
  slogan:'One step forward, every day',
  chat:'Chat', chatPh:'Write a message…', chatSend:'Send', chatEmpty:'No messages yet. Write the first one.', chatNoteM:'Only you and your coach can see these messages.', chatNoteC:'Only you and this member can see these messages.', chatCoach:'Coach',
  nOn:'Turn on reminders', nOff:'Turn off reminders', nOk:'Reminders are on. A test notification was sent.', nOkNoTest:'Reminders are on. The test notification was not sent; try again later.', nOffOk:'Reminders are off.', nDenied:'Notifications are blocked. Allow notifications for Kunaba in your phone settings.', nNoSupport:'This browser does not support notifications. On iPhone, first add Kunaba to the Home Screen and open it from there.', nNotReady:'The reminder server is not ready yet. Tell your coach.', nHint:'Water, meal and session reminders arrive on this phone. None between 22:00 and 08:00.', mealTimes:'Meal times (the reminder arrives 30 minutes before)', mealTime:'Meal time',
- ver:'Version', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
+ ver:'Version', lfT:'Correct remaining sessions by hand', lfLabel:'Sessions left this month', lfSave:'Save', lfSaved:'Remaining sessions updated.', lfNote:'Corrected by hand', lfReset:'Remove the correction', lfResetOk:'Hand correction removed.', lfBad:'Enter a number from 0 to 60.', lfHint:'If the calculated number is wrong, write the right one here. Each session you log afterwards is subtracted from it.', plOpen:'Monthly schedule', plTitle:'Monthly session schedule', plHint:'Tap a day to select it, then add a session, change its time or remove it below.', plPlanned:'Planned', plOf:'of package', plNoPack:'no package registered for this month', plAdd:'Add a session on this day', plDel:'Remove the session', plTime:'Time', plNone:'No session on this day.', plHas:'Session', plPick:'Pick a day on the calendar.', plFillT:'Fill with repeating days', plFillHint:'Pick weekdays and a time, then press the button: sessions are added to the remaining empty days of this month. Sessions you set by hand are not touched.', plFill:'Fill this month', plFilled:'sessions added.', plFillNone:'No days to add. Pick the weekdays first.', plClear:"Clear this month's schedule", plClear2:'Confirm: clear', plCleared:"This month's remaining sessions were cleared.", plPrev:'Previous month', plNext:'Next month', plLeave:'The member is on leave this day.', plSummary:'Sessions planned this month', nTest:'Send a test notification', nTestOk:'Test notification sent. It arrives in a few seconds.', nTestNo:'Not sent. Turn reminders off and on again.',
  cTitle:'My members', finishErr:'Workout was not saved. Please try again.'
 });
 
@@ -201,7 +201,9 @@ var chain=Promise.resolve(), pending=0;
 function run(fn){pending++;chain=chain.then(fn).catch(async function(e){if(window.console)console.error(e);toast(errMsg(e));try{await reload();}catch(e2){}render(true);}).then(function(){pending--;});return chain;}
 
 /* ---------- data ---------- */
-function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00'},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||'',times:(d.meal&&Array.isArray(d.meal.times)?d.meal.times:[]).filter(function(x){return /^\d\d:\d\d$/.test(x);}).slice(0,3)}};}
+function normDates(o){var out={};if(o&&typeof o==='object')Object.keys(o).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k)&&/^\d\d:\d\d$/.test(o[k]))out[k]=o[k];});return out;}
+function normAdjust(o){var out={};if(o&&typeof o==='object')Object.keys(o).forEach(function(k){var v=Math.round(Number(o[k]));if(/^\d+$/.test(k)&&v&&Math.abs(v)<=60)out[k]=v;});return out;}
+function normProg(d){d=d||{};var s=d.schedule||{};return{rev:d.rev||0,schedule:{days:Array.isArray(s.days)?s.days:[],time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'19:00',manual:s.manual===true,dates:normDates(s.dates)},tasks:Array.isArray(d.tasks)?d.tasks:[],lastFull:d.lastFull||0,adjust:normAdjust(d.adjust),measures:Array.isArray(d.measures)?d.measures:[],meal:{text:(d.meal&&d.meal.text)||'',times:(d.meal&&Array.isArray(d.meal.times)?d.meal.times:[]).filter(function(x){return /^\d\d:\d\d$/.test(x);}).slice(0,3)}};}
 function normPr(d){d=d||{};return{rev:d.rev||0,tasks:d.tasks||{},points:d.points||0,bonusRev:d.bonusRev||0,streak:d.streak>0?Math.floor(d.streak):0,profile:d.profile||{},daily:d.daily||{}};}
 function mk(m){return{m:m,months:[],prog:normProg(),pr:normPr(),sessions:[],leaves:[],msgs:[]};}
 var chatDraft='';
@@ -278,11 +280,21 @@ function inMonth(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.
 function attended(c){return coachSess(c).filter(function(s){return inMonth(s.created_at);}).length;}
 function leavesUsed(c){var p=ymd(new Date()).slice(0,7);return c.leaves.filter(function(d){return d.slice(0,7)===p;}).length;}
 function curMonth(c){return c.months.filter(function(x){return x.ym===nowYm();})[0];}
-function leftOf(c){var p=curMonth(c);return p?p.pack-attended(c)-leavesUsed(c):null;}
+function leftBase(c){var p=curMonth(c);return p?p.pack-attended(c)-leavesUsed(c):null;}
+function leftOf(c){var b=leftBase(c);return b==null?null:b+(c.prog.adjust[nowYm()]||0);}
 function pctOf(c){var ts=tasks(c);if(!ts.length)return 0;return Math.round(ts.filter(function(k){return isDone(c,k);}).length/ts.length*100);}
 function nameOf(c){return (c.pr.profile&&c.pr.profile.name)||c.m.name;}
-function upcoming(c){var out=[],now=new Date(),tm=c.prog.schedule.time.split(':'),days=c.prog.schedule.days;
- for(var i=0;i<28&&out.length<6;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+tm[0],+tm[1],0);if(days.indexOf(d.getDay())>=0&&d>now)out.push(d);}return out;}
+// A member's sessions: once the coach has used the monthly calendar (manual), only the dates set there count;
+// before that, the old repeating-weekday pattern still applies.
+function sessTime(c,d){var sc=c.prog.schedule;if(sc.manual)return sc.dates[ymd(d)]||null;return sc.days.indexOf(d.getDay())>=0?sc.time:null;}
+function sessDate(d,tm){var a=tm.split(':');return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+a[0],+a[1],0);}
+function upcoming(c){var out=[],now=new Date();
+ for(var i=0;i<45&&out.length<8;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),tm=sessTime(c,d);if(tm){var at=sessDate(d,tm);if(at>now)out.push(at);}}return out;}
+function hmOf(d){return p2(d.getHours())+':'+p2(d.getMinutes());}
+function monthCount(c,ym){var y=Math.floor(ym/12),m=ym%12,dim=new Date(y,m+1,0).getDate(),n=0;for(var d=1;d<=dim;d++)if(sessTime(c,new Date(y,m,d)))n++;return n;}
+function ensureManual(c){var sc=c.prog.schedule;if(sc.manual)return;var now=new Date();
+ for(var i=0;i<62;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(sc.days.indexOf(d.getDay())>=0)sc.dates[ymd(d)]=sc.time;}sc.manual=true;}
+function pruneDates(c){var sc=c.prog.schedule,lim=new Date();lim.setDate(lim.getDate()-62);var cut=ymd(lim);Object.keys(sc.dates).forEach(function(k){if(k<cut)delete sc.dates[k];});}
 function taskById(c,id){return tasks(c).filter(function(k){return k.id===id;})[0];}
 function logOf(c,k,write){var s=write?wstate(c,k.id):tstate(c,k.id), src=s.log||{}, out={};
  k.ex.forEach(function(e){var old=src[e.k]||[],a=[];for(var j=0;j<e.sets;j++)a.push(old[j]&&(old[j].done||old.length===e.sets)?old[j]:{kg:e.kg,reps:e.reps,done:false});out[e.k]=a;});
@@ -463,7 +475,7 @@ function homeView(){
  var settings=pinStage?'<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px">'+keypad(pinStage==='new'?t('pinNew'):t('pinAgain'),t('pinNote'))+'<button class="btn" data-act="pinCancel">'+t('rCancel')+'</button></div>':
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button>'+(pinRec()?'<button class="btn" data-act="pinOff">'+t('pinOff')+'</button>':'<button class="btn" data-act="pinSet">'+t('pinSet')+'</button>')+'<button class="btn'+(pushOn?'':' gold')+'" data-act="'+(pushOn?'nOff':'nOn')+'">'+(pushOn?t('nOff'):t('nOn'))+'</button>'+(pushOn?'<button class="btn" data-act="nTest">'+t('nTest')+'</button>':'')+'<button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small">'+t('nHint')+'</div><div class="muted small num">'+t('ver')+' '+VERSION+'</div>';
  return '<div class="scroll"><div><h1>'+greet()+', '+esc(nameOf(c))+'</h1></div>'+bodyCard(c)+(CONTEST.on?'<button class="card row" data-act="go" data-v="board" style="text-align:left;width:100%;background:var(--gold-bg);outline:1px solid var(--gold)"><span class="grow"><span class="muted small" style="display:block">'+t('lbLive')+'</span><b>'+(CONTEST.title?esc(CONTEST.title):t('lb'))+'</b></span><b style="color:var(--gold)">'+t('lbSee')+'</b></button>':'')+
-  '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+c.prog.schedule.time+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
+  '<button class="card row" data-act="go" data-v="schedule" style="text-align:left;width:100%"><span class="grow"><span class="muted small" style="display:block">'+t('next')+'</span><b>'+(nx?dayLabel(nx)+' · '+hmOf(nx)+' · '+t('withCoach'):t('noNext'))+'</b></span>'+(left==null?'':'<span style="text-align:right"><b class="num" style="color:var(--gold);font-size:18px">'+left+'</b><span class="muted small" style="display:block">'+t('left')+'</span></span>')+'</button>'+
   '<div class="card row"><div class="num" style="width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">'+(Math.floor(pts/300)+1)+'</div><div class="grow"><b>'+t('level')+' '+(Math.floor(pts/300)+1)+'</b><div class="muted"><span class="num">'+pts.toLocaleString('en-US')+'</span> '+t('pts')+(c.pr.streak>0?' · <span class="num">'+c.pr.streak+'</span> '+t('streak1'):'')+'</div></div></div>'+
   '<div><div class="row" style="justify-content:space-between"><h2>'+t('tasks')+'</h2><b class="num" style="color:var(--green)">'+doneN+' / '+ts.length+' · '+pct+'%</b></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'+
   (ts.length?ts.map(function(k){return taskRow(c,k);}).join(''):'<div class="card muted">'+t('noTasks')+'</div>')+dailyCard(c)+mealCard(c)+settings+'</div>'+tabs();
@@ -494,16 +506,16 @@ function payCard(c){
 function scheduleView(){
  var c=me, now=new Date(), y=now.getFullYear(), m=now.getMonth(), used=leavesUsed(c), cm=curMonth(c), att=attended(c);
  var ups=upcoming(c), marks={};
- ups.forEach(function(d){if(d.getMonth()===m)marks[d.getDate()]=c.leaves.indexOf(ymd(d))>=0?'l':'s';});
+ for(var md=1,mdim=new Date(y,m+1,0).getDate();md<=mdim;md++){var mdt=new Date(y,m,md);if(sessTime(c,mdt))marks[md]=c.leaves.indexOf(ymd(mdt))>=0?'l':'s';}
  var cells='';[1,2,3,4,5,6,0].forEach(function(w){cells+='<span class="hd">'+t('wd')[w]+'</span>';});
  var off=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate();
  for(var i=0;i<off;i++)cells+='<span></span>';
  for(var d=1;d<=dim;d++){var cl=marks[d]||'';if(d===now.getDate()&&!marks[d])cl+=' t';cells+='<span class="'+cl+'">'+d+'</span>';}
  var rows=ups.map(function(d){var id=ymd(d), on=c.leaves.indexOf(id)>=0;
-  return '<div class="task"><b class="num" style="width:52px;font-size:17px;color:'+(on?'var(--blue)':'var(--green)')+'">'+c.prog.schedule.time+'</b><div class="grow"><div style="font-weight:600">'+dayLabel(d)+'</div><div class="muted small">'+(on?t('onLeave'):t('withCoach'))+'</div></div>'+
+  return '<div class="task"><b class="num" style="width:52px;font-size:17px;color:'+(on?'var(--blue)':'var(--green)')+'">'+hmOf(d)+'</b><div class="grow"><div style="font-weight:600">'+dayLabel(d)+'</div><div class="muted small">'+(on?t('onLeave'):t('withCoach'))+'</div></div>'+
    (on?'<button class="btn" data-act="unleave" data-id="'+id+'">'+t('cancel')+'</button>':'<button class="btn" data-act="leave" data-id="'+id+'" data-ts="'+d.getTime()+'">'+t('askLeave')+'</button>')+'</div>';}).join('');
  var pack=cm?'<div class="card"><h2>'+monthName(m)+(lang==='mn'?'ын багц':' '+t('pack'))+' · '+cm.pack+' '+t('sessions')+'</h2>'+
-   '<div class="num" style="font-size:22px;font-weight:800;color:var(--gold);margin-top:6px">'+(cm.pack-att-used)+' '+t('left')+'</div>'+
+   '<div class="num" style="font-size:22px;font-weight:800;color:var(--gold);margin-top:6px">'+leftOf(c)+' '+t('left')+'</div>'+
    '<div class="bar" style="margin-top:10px"><i style="width:'+Math.min(100,Math.round(att/cm.pack*100))+'%"></i></div>'+
    '<div class="muted small num" style="margin-top:8px">'+att+' '+t('attended')+' · '+t('leave')+' '+used+' / 3 · '+used+' '+t('carried')+'</div></div>':'';
  return '<div class="scroll"><h1>'+t('sched')+'</h1>'+pack+payCard(c)+
@@ -561,6 +573,32 @@ async function pollChat(){if(!chatOpen()||pending)return;var c=role==='member'?m
  var ms=await fetchMsgs(c);if(!chatOpen()||(role==='member'?me:cur)!==c)return;
  if(ms.length!==n||(ms.length&&ms[ms.length-1].id!==last)){c.msgs=ms;render(true);try{await markRead(c);}catch(e){}}}
 
+/* ---------- coach: monthly schedule ---------- */
+var planYm=0, planDay=null, confirmClear=false;
+function planView(){
+ var c=cur, sc=c.prog.schedule, y=Math.floor(planYm/12), m=planYm%12, dim=new Date(y,m+1,0).getDate(), off=(new Date(y,m,1).getDay()+6)%7, today=ymd(new Date());
+ var cells='';[1,2,3,4,5,6,0].forEach(function(w){cells+='<span class="hd">'+t('wd')[w]+'</span>';});
+ for(var i=0;i<off;i++)cells+='<span></span>';
+ for(var d=1;d<=dim;d++){var dt=new Date(y,m,d), key=ymd(dt), tm=sessTime(c,dt), lv=c.leaves.indexOf(key)>=0, sel=planDay===key;
+  var bg=tm?(lv?'var(--blue)':'var(--green)'):'var(--raise)', fg=tm?'var(--bg)':(key<today?'var(--muted)':'var(--text)');
+  cells+='<button data-act="pDay" data-d="'+key+'" aria-pressed="'+sel+'" aria-label="'+(m+1)+'/'+d+(tm?', '+t('plHas')+' '+tm:'')+'" style="min-height:48px;border-radius:10px;background:'+bg+';color:'+fg+';font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;outline:'+(sel?'2px solid var(--gold)':key===today?'1px solid var(--text)':'none')+'">'+d+(tm?'<span class="num" style="font-size:10px;font-weight:600">'+tm+'</span>':'')+'</button>';}
+ var mo=c.months.filter(function(x){return x.ym===planYm;})[0], cnt=monthCount(c,planYm);
+ var panel;
+ if(!planDay||planDay.slice(0,7)!==ymd(new Date(y,m,1)).slice(0,7))panel='<div class="card muted">'+t('plPick')+'</div>';
+ else{var pd=planDay.split('-'), pdt=new Date(+pd[0],+pd[1]-1,+pd[2]), ptm=sessTime(c,pdt);
+  panel='<div class="card"><b>'+dayLabel(pdt)+'</b>'+(c.leaves.indexOf(planDay)>=0?'<div class="muted small" style="margin-top:6px;color:var(--blue)">'+t('plLeave')+'</div>':'')+
+   '<div class="row" style="margin-top:10px;align-items:flex-end">'+'<label class="field grow" for="p-time">'+t('plTime')+'<input id="p-time" type="time" value="'+(ptm||sc.time)+'"></label>'+
+   (ptm?'<button class="btn" data-act="pDel">'+t('plDel')+'</button>':'<button class="btn primary" data-act="pAdd">'+t('plAdd')+'</button>')+'</div>'+(ptm?'':'<div class="muted small" style="margin-top:8px">'+t('plNone')+'</div>')+'</div>';}
+ var days=[1,2,3,4,5,6,0].map(function(w){var on=sc.days.indexOf(w)>=0;return '<button class="btn'+(on?' primary':'')+'" data-act="day" data-w="'+w+'" aria-pressed="'+on+'" style="padding:0 12px">'+t('wd')[w]+'</button>';}).join('');
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+esc(nameOf(c))+'</div><h1 style="font-size:20px">'+t('plTitle')+'</h1></div></div>'+
+  '<div class="card"><div class="row"><button class="btn" data-act="pPrev" aria-label="'+t('plPrev')+'">‹</button><h2 class="grow" style="text-align:center">'+monthLabel(planYm)+'</h2><button class="btn" data-act="pNext" aria-label="'+t('plNext')+'">›</button></div>'+
+  '<div class="num" style="margin-top:8px;text-align:center;font-weight:700;color:'+(mo&&cnt>mo.pack?'var(--gold)':'var(--green)')+'">'+t('plPlanned')+': '+cnt+(mo?' / '+mo.pack+' ('+t('plOf')+')':' · '+t('plNoPack'))+'</div>'+
+  '<div class="cal num" style="margin-top:10px;gap:5px">'+cells+'</div><div class="muted small" style="margin-top:10px">'+t('plHint')+'</div></div>'+panel+
+  '<div class="card"><h2>'+t('plFillT')+'</h2><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">'+days+'</div><div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+sc.time+'">')+'</div>'+
+  '<div class="muted small" style="margin-top:8px">'+t('plFillHint')+'</div><button class="btn primary" data-act="pFill" style="margin-top:10px">'+t('plFill')+'</button></div>'+
+  '<button class="btn'+(confirmClear?' gold':'')+'" data-act="pClear">'+(confirmClear?t('plClear2'):t('plClear'))+'</button></div>';
+}
+
 /* ---------- contest ---------- */
 function boardRows(){
  if(!board)return '<div class="card muted">'+t('loading')+'</div>';
@@ -616,13 +654,18 @@ function coachList(){
   (off.length?'<h2>'+t('mFormer')+'</h2>'+off.map(memberCard).join(''):'')+scheduleCard()+incomeCard()+contestCard()+
   '<div class="row" style="flex-wrap:wrap;margin-top:8px">'+langBtn()+'<button class="btn" data-act="refresh">'+t('refresh')+'</button><button class="btn" data-act="logout">'+t('logout')+'</button></div><div class="muted small num">'+t('ver')+' '+VERSION+'</div></div>';
 }
+function leftFixCard(c){
+ if(!c.m.user_id||!curMonth(c))return '';var adj=c.prog.adjust[nowYm()]||0;
+ return '<form class="card" data-form="leftFix" novalidate style="display:flex;flex-direction:column;gap:10px"><h2>'+t('lfT')+'</h2><div class="row" style="align-items:flex-end"><label class="field grow" for="lf-n">'+t('lfLabel')+'<input id="lf-n" type="number" inputmode="numeric" min="0" max="60" value="'+leftOf(c)+'"></label><button class="btn primary" type="submit">'+t('lfSave')+'</button></div>'+
+  (adj?'<div class="row"><span class="grow muted small num">'+t('lfNote')+': '+(adj>0?'+':'−')+Math.abs(adj)+'</span><button class="btn" type="button" data-act="lfReset">'+t('lfReset')+'</button></div>':'')+'<div class="muted small">'+t('lfHint')+'</div></form>';
+}
 function memberPage(){
  var c=cur, joined=!!c.m.user_id, cm=curMonth(c), last=c.months[c.months.length-1], nextYm=last?last.ym+1:nowYm();
  var ms=c.months.map(function(x){return '<div class="row" style="margin-top:10px"><div class="grow"><b>'+monthLabel(x.ym)+'</b><div class="muted small num">'+x.pack+' '+t('sessions')+' · '+price(x.pack)+'</div></div><span class="pill'+(x.paid?'':' gold')+'">'+(x.paid?t('cPaid'):t('cUnpaid'))+'</span><button class="btn" data-act="togglePaid" data-ym="'+x.ym+'">'+(x.paid?t('cMarkUnpaid'):t('cMarkPaid'))+'</button></div>';}).join('');
  var head=joined?'<div class="card"><div class="row"><div class="grow"><b>'+(cm?cm.pack+' '+t('sessions')+' · '+leftOf(c)+' '+t('cLeft'):t('mNoMonth'))+'</b><div class="muted small num">'+attended(c)+' '+t('attended')+' · '+t('leave')+' '+leavesUsed(c)+' / 3 · '+points(c).toLocaleString('en-US')+' '+t('pts')+'</div></div><b class="num" style="color:var(--green)">'+pctOf(c)+'%</b></div></div>':
   '<div class="card" style="background:var(--gold-bg)"><span class="muted small">'+t('code')+'</span><div class="num" style="font-size:24px;font-weight:800;letter-spacing:.08em">'+esc(c.m.invite_code)+'</div><div class="muted small" style="margin-top:8px">'+t('mCodeNote')+'</div></div>';
- return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+
-  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button>'+(joined?'<button class="btn'+(unread(c)?' gold':'')+'" data-act="cChat">'+t('chat')+(unread(c)?' · '+unread(c):'')+'</button>':'')+'</div>'+bodyCard(c)+
+ return '<div class="scroll"><div class="row"><button class="btn" data-act="cBack">'+t('mBack')+'</button><div class="grow"><h1 style="font-size:20px">'+esc(nameOf(c))+'</h1><div class="muted small">'+esc(c.m.email)+(c.pr.profile.phone?' · '+esc(c.pr.profile.phone):'')+'</div></div></div>'+head+leftFixCard(c)+
+  '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="session">'+t('sOpen')+'</button><button class="btn" data-act="builder">'+t('bOpen')+'</button><button class="btn" data-act="plan">'+t('plOpen')+'</button><button class="btn" data-act="measure">'+t('mOpenMs')+'</button>'+(joined?'<button class="btn'+(unread(c)?' gold':'')+'" data-act="cChat">'+t('chat')+(unread(c)?' · '+unread(c):'')+'</button>':'')+'</div>'+bodyCard(c)+
   '<div class="card"><h2>'+t('cMonths')+'</h2>'+ms+(c.months.length>1?'<button class="btn" data-act="delMonth" style="margin-top:10px">'+t('cRemove')+'</button>':'')+
   '<form data-form="addMonth" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'+
   field('mo-pack',t('cAddMonth')+': '+monthLabel(nextYm),'<select id="mo-pack"><option value="12">'+t('p12')+'</option><option value="20">'+t('p20')+'</option></select>')+
@@ -633,14 +676,12 @@ function memberPage(){
 }
 function builderView(){
  var c=cur, ts=tasks(c);
- var days=[1,2,3,4,5,6,0].map(function(w){var on=c.prog.schedule.days.indexOf(w)>=0;return '<button class="btn'+(on?' primary':'')+'" data-act="day" data-w="'+w+'" aria-pressed="'+on+'" style="padding:0 12px">'+t('wd')[w]+'</button>';}).join('');
  var rows=ts.map(function(k,i){var title=k.type==='c'?t('cardio')+' · '+k.min+' '+t('min'):t('workout')+' '+wNum(c,k)+' · '+(isLed(k)?t('withCoach'):t(k.focus)+' · '+k.ex.length+' '+t('exercises'));
   return '<div class="task"><span class="dot'+(isDone(c,k)?' on':'')+'"></span><div class="grow" style="font-weight:600">'+title+'</div>'+
    (k.type==='c'?'<input type="number" inputmode="numeric" min="1" max="300" aria-label="'+t('bCardioMin')+'" data-f="min" data-i="'+i+'" value="'+k.min+'">':'<button class="btn" data-act="tEdit" data-id="'+k.id+'">'+t('bEdit')+'</button>')+
    '<button class="btn" data-act="tDel" data-id="'+k.id+'" aria-label="'+t('bRemove')+'">−</button></div>';}).join('');
  return '<div class="scroll"><div class="row"><button class="btn" data-act="mBackTo">'+t('backHome')+'</button><div class="grow"><div class="muted">'+esc(nameOf(c))+'</div><h1 style="font-size:20px">'+t('bTitle')+'</h1></div></div>'+
-  '<div class="card"><h2>'+t('bSched')+'</h2><div class="muted small" style="margin:8px 0">'+t('bDays')+'</div><div class="row" style="flex-wrap:wrap;gap:6px">'+days+'</div>'+
-  '<div style="margin-top:12px">'+field('b-time',t('bTime'),'<input id="b-time" type="time" value="'+c.prog.schedule.time+'">')+'</div></div>'+
+  '<div class="card row"><div class="grow"><b>'+t('plOpen')+'</b><div class="muted small num">'+t('plSummary')+': '+monthCount(c,nowYm())+'</div></div><button class="btn primary" data-act="plan">'+t('plOpen')+'</button></div>'+
   '<h2>'+t('bTasks')+' · '+ts.length+'</h2>'+(rows||'<div class="card muted">'+t('bNoTasks')+'</div>')+
   '<div class="row"><button class="btn primary" data-act="tAddW">'+t('bAddW')+'</button><button class="btn" data-act="tAddC">'+t('bAddC')+'</button></div>'+
   '<div class="card">'+field('b-meal',t('mealT'),'<textarea id="b-meal" maxlength="1000" style="min-height:120px">'+esc(c.prog.meal.text)+'</textarea>')+'<div class="muted small" style="margin-top:8px">'+t('mealHint')+'</div><div class="muted small" style="margin-top:12px">'+t('mealTimes')+'</div><div class="row" style="margin-top:8px">'+[0,1,2].map(function(i){return '<input type="time" aria-label="'+t('mealTime')+' '+(i+1)+'" data-mt="'+i+'" value="'+(c.prog.meal.times[i]||'')+'" style="flex:1;min-width:0;height:44px;border-radius:10px;border:0;background:var(--raise);padding:0 8px;font-size:15px;color:inherit">';}).join('')+'</div></div>'+
@@ -692,7 +733,7 @@ function render(keepScroll){
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
- else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachList();
+ else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachPage==='plan'&&cur?planView():coachList();
  else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():homeView();
  app.innerHTML=h;
  sc=app.querySelector('.scroll');if(sc)sc.scrollTop=sc.getAttribute('data-chat')?sc.scrollHeight:top;
@@ -752,6 +793,18 @@ async function click(b){
  else if(act==='mDel'){if(c.m.user_id)return;if(!confirmDel){confirmDel=true;render(true);return;}
   await q(sb.from('members').delete().eq('id',c.m.id));C.members=C.members.filter(function(x){return x!==c;});cur=null;coachPage='list';confirmDel=false;render(false);toast(t('mDeleted'));}
  /* coach: program */
+ else if(act==='lfReset'){delete c.prog.adjust[nowYm()];render(true);await saveProg(c);toast(t('lfResetOk'));}
+ else if(act==='plan'){planYm=nowYm();planDay=null;confirmClear=false;coachPage='plan';render(false);}
+ else if(act==='pPrev'||act==='pNext'){var nym=planYm+(act==='pNext'?1:-1);if(nym>=nowYm()-2&&nym<=nowYm()+12){planYm=nym;planDay=null;confirmClear=false;}render(false);}
+ else if(act==='pDay'){planDay=b.getAttribute('data-d');confirmClear=false;render(true);}
+ else if(act==='pAdd'){if(!planDay)return;var pt=document.getElementById('p-time'), pv=pt&&/^\d\d:\d\d$/.test(pt.value)?pt.value:c.prog.schedule.time;ensureManual(c);c.prog.schedule.dates[planDay]=pv;pruneDates(c);render(true);await saveProg(c);}
+ else if(act==='pDel'){if(!planDay)return;ensureManual(c);delete c.prog.schedule.dates[planDay];render(true);await saveProg(c);}
+ else if(act==='pFill'){var fs=c.prog.schedule, fy=Math.floor(planYm/12), fm=planYm%12, fdim=new Date(fy,fm+1,0).getDate(), ftoday=ymd(new Date()), added=0;
+  if(!fs.days.length){toast(t('plFillNone'));return;}ensureManual(c);
+  for(var fd=1;fd<=fdim;fd++){var fdt=new Date(fy,fm,fd), fk=ymd(fdt);if(fk>=ftoday&&fs.days.indexOf(fdt.getDay())>=0&&!fs.dates[fk]){fs.dates[fk]=fs.time;added++;}}
+  pruneDates(c);render(true);await saveProg(c);toast(added?added+' '+t('plFilled'):t('plFillNone'));}
+ else if(act==='pClear'){if(!confirmClear){confirmClear=true;render(true);return;}confirmClear=false;ensureManual(c);var cp=ymd(new Date(Math.floor(planYm/12),planYm%12,1)).slice(0,7), ct=ymd(new Date());
+  Object.keys(c.prog.schedule.dates).forEach(function(k){if(k.slice(0,7)===cp&&k>=ct)delete c.prog.schedule.dates[k];});render(true);await saveProg(c);toast(t('plCleared'));}
  else if(act==='day'){var w=+b.getAttribute('data-w'), ds=c.prog.schedule.days, at=ds.indexOf(w);if(at>=0)ds.splice(at,1);else ds.push(w);render(true);await saveProg(c);}
  else if(act==='tAddW'){k={id:newId('w'),type:'w',focus:'full',hide:false,note:'',ex:[]};c.prog.tasks.push(k);taskId=k.id;coachPage='task';render(false);await saveProg(c);}
  else if(act==='tAddC'){c.prog.tasks.push({id:newId('c'),type:'c',min:30});render(true);await saveProg(c);}
@@ -802,6 +855,8 @@ async function submit(f){
   var mrow=await q(sb.from('messages').insert({member_id:cc.m.id,from_coach:role==='coach',body:body}).select().single());cc.msgs.push(mrow);render(true);}
  else if(id==='contest'){var was=CONTEST.on, ti=g('lb-title');CONTEST=was?{on:false,title:''}:{on:true,title:ti?ti.value.trim().slice(0,40):''};board=null;render(true);
   await q(sb.from('coach_library').upsert({coach_id:user.id,custom:LIBX.custom,rename:LIBX.rename,contest:CONTEST}));toast(was?t('lbEnded'):t('lbStarted'));}
+ else if(id==='leftFix'){var want=Math.round(Number(g('lf-n').value)), base=leftBase(c);if(base==null)return;if(!(want>=0&&want<=60)||g('lf-n').value.trim()===''){toast(t('lfBad'));return;}
+  var delta=want-base;if(delta)c.prog.adjust[nowYm()]=delta;else delete c.prog.adjust[nowYm()];render(true);await saveProg(c);toast(t('lfSaved'));}
  else if(id==='addMonth'){if(c.months.length>=12)return;var last=c.months[c.months.length-1], mrow={member_id:c.m.id,ym:last?last.ym+1:nowYm(),pack:+g('mo-pack').value===20?20:12,paid:g('mo-paid').checked};
   await q(sb.from('member_months').insert(mrow));c.months.push(mrow);render(true);toast(t('cMonthAdded'));}
  else if(id==='rename'){var rk=f.getAttribute('data-k'), rm=g('r-mn').value.trim(), re=g('r-en').value.trim();
@@ -818,6 +873,7 @@ async function change(el){
  else if(el.getAttribute('data-mt')!=null){var cur3=[0,1,2].map(function(i){var x=app.querySelector('[data-mt="'+i+'"]');return x?x.value:'';}).filter(function(x){return /^\d\d:\d\d$/.test(x);}).sort();c.prog.meal.times=cur3;await saveProg(c);}
  else if(el.id==='b-meal'){c.prog.meal.text=el.value.trim();await saveProg(c);}
  else if(el.id==='b-time'){if(/^\d\d:\d\d$/.test(el.value)){c.prog.schedule.time=el.value;await saveProg(c);}}
+ else if(el.id==='p-time'){if(planDay&&/^\d\d:\d\d$/.test(el.value)&&c.prog.schedule.manual&&c.prog.schedule.dates[planDay]){c.prog.schedule.dates[planDay]=el.value;render(true);await saveProg(c);}}
  else if(el.id==='s-note'){draftNote=el.value.trim();saveDraft();}
  else if(d==='3'){k=taskById(me,taskId);if(!k||isDone(me,k))return;var l=logOf(me,k,true)[k.ex[+el.getAttribute('data-i')].k][+el.getAttribute('data-j')];v=Math.max(0,Number(el.value)||0);if(f==='reps')v=Math.max(1,Math.round(v));l[f]=v;el.value=v;await saveProgress(me);}
  else if(d==='2'){var st=draft[+el.getAttribute('data-i')].sets[+el.getAttribute('data-j')];v=Math.max(0,Number(el.value)||0);if(f==='reps')v=Math.max(1,Math.round(v));st[f]=v;el.value=v;saveDraft();}

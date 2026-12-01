@@ -36,8 +36,17 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  // duplicate email
  await act('cBack');await act('addToggle');await setv('am-name','Б');await setv('am-email','saruul@mail.mn');await submit('addMember');assert(text().includes('аль хэдийн'),'dup blocked');assert.equal(db.t.members.length,1);await act('addToggle');
  // program
- await act('mOpen');await act('builder');
+ await act('mOpen');
+ // monthly schedule: fill from weekdays, then add and remove one day by hand
+ await act('plan');assert(text().includes('Хичээлийн сарын хуваарь'));await act('pFill');assert(toast().includes('сонгоно уу'),'fill needs weekdays');
  for(const w of [1,3,5])await click('[data-act="day"][data-w="'+w+'"]');
+ await act('pFill');await act('pNext');await act('pFill');
+ {const S=db.t.programs[0].data.schedule;assert.equal(S.manual,true);const n=Object.keys(S.dates).length;assert(n>=12,'two months filled: '+n);
+  const free=$$('[data-act="pDay"]').find(b=>!S.dates[b.getAttribute('data-d')]);await click(free);await setv('p-time','07:15');await act('pAdd');
+  const k=free.getAttribute('data-d');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:15','manual day with its own time');
+  await chg(doc.getElementById('p-time'),'07:45');assert.equal(db.t.programs[0].data.schedule.dates[k],'07:45','time changed');
+  await act('pDel');assert(!db.t.programs[0].data.schedule.dates[k],'manual day removed');assert.equal(Object.keys(db.t.programs[0].data.schedule.dates).length,n);}
+ await act('pPrev');await act('mBackTo');await act('builder');
  assert.deepEqual(db.t.programs[0].data.schedule.days,[1,3,5]);
  await act('tAddW');assert(text().includes('Хөдөлгөөний сан'));
  await click('[data-act="exAdd"][data-k="squat"]');await click('[data-act="exAdd"][data-k="press"]');
@@ -99,7 +108,9 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  if(!$('[data-act="dFinish"]')){if($('[data-act="mOpen"]'))await act('mOpen');await act('session');}
  assert(text().includes('Хийсэн хөдөлгөөн · 2'),'draft survived the failure');
  await act('dFinish');assert.equal(db.t.sessions.length,2);assert.equal(db.t.sessions[1].kind,'coach');assert.equal(db.t.sessions[1].items[0].sets[0].kg,70);
- assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));{const now=new Date(),pre=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);const lm=db.t.leaves.filter(l=>l.session_day.slice(0,7)===pre).length;assert(text().includes((11-lm)+' үлдсэн'),'left count');}
+ assert(text().includes('100%'),'coach-led task done after session');assert(text().includes('1 орсон'));
+ {await setv('lf-n','7');await submit('leftFix');assert(text().includes('7 үлдсэн'),'left corrected by hand');assert(text().includes('Гараар зассан'));const adj=Object.values(db.t.programs[0].data.adjust)[0];assert(adj<0,'stored as a difference: '+adj);
+  await setv('lf-n','99');await submit('leftFix');assert(toast().includes('60'),'out of range refused');await act('lfReset');assert.equal(Object.keys(db.t.programs[0].data.adjust).length,0);}{const now=new Date(),pre=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);const lm=db.t.leaves.filter(l=>l.session_day.slice(0,7)===pre).length;assert(text().includes((11-lm)+' үлдсэн'),'left count');}
  // body measurements + meal advice
  await act('measure');await submit('addMeasure');assert(toast().includes('нэг хэмжээ'),'empty measurement refused');
  await setv('ms-d','2026-09-01');await setv('ms-weight','82.4');await setv('ms-waist','96');await setv('ms-arm','34');await submit('addMeasure');

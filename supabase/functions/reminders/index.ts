@@ -110,9 +110,12 @@ async function runSchedule(admin: DB) {
         items.push({ key: "meal-" + i, body: name + ", 30 минутын дараа хоолны цаг. Багшийн зөвлөгөөгөө санаарай." });
       }
     });
-    const st = hm(p.schedule?.time);
+    // Once the coach uses the monthly calendar (manual), only the dates set there count.
+    const manual = p.schedule?.manual === true;
+    const st = manual ? hm(p.schedule?.dates?.[now.day]) : hm(p.schedule?.time);
+    const planned = manual ? st !== null : Array.isArray(p.schedule?.days) && p.schedule.days.includes(now.wd);
     const onLeave = (lv.data ?? []).some((x: DB) => x.member_id === m.id && x.session_day === now.day);
-    if (Array.isArray(p.schedule?.days) && p.schedule.days.includes(now.wd) && !onLeave && st !== null && due(st - 60)) {
+    if (planned && !onLeave && st !== null && due(st - 60)) {
       items.push({ key: "session", body: name + ", 1 цагийн дараа багштай хичээлтэй. Таныг хүлээж байна." });
     }
     if (!items.length) continue;
