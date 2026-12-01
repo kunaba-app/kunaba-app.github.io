@@ -108,6 +108,13 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
  await setv('cl-code',M.invite_code.toLowerCase());await submit('claim');
  assert(text().includes('Саруул'),'home shows name');assert(db.t.members[0].user_id,'claimed');
  assert.equal(db.t.progress[0].data.profile.phone,'99112233');assert(db.t.progress[0].data.profile.agreedAt);
+ // first-run guide: four steps, shown once per device, reopenable from the menu
+ {assert(text().includes('тавтай морил')&&text().includes('Алхам 1 / 4'),'guide opens on first entry: '+text().slice(0,120));assert(!$('.tabs'),'guide covers the app');
+  await act('inNext');assert(text().includes('нүүр дэлгэцэндээ нэмээрэй')&&text().includes('iPhone дээр')&&text().includes('Android дээр'),'install steps for both phones when the device is unknown');
+  await act('inNext');assert(text().includes('Сануулгаа асаагаарай')&&text().includes('дэмжихгүй'),'reminder step explains when unsupported');await act('inBack');assert(text().includes('Алхам 2 / 4'));
+  await act('inNext');await act('inNext');assert(text().includes('Алхам 4 / 4')&&!$('.link[data-act="inSkip"]'),'last step has no skip link');await act('inSkip');
+  assert($('.tabs'),'app after the guide');assert(Object.keys(ls).some(k=>k.indexOf('kunaba-intro-')===0),'remembered on this device');
+  await act('inOpen');assert(text().includes('Алхам 1 / 4'),'reopened from the menu');await act('inSkip');}
  assert(text().includes('Дасгал 1 · Хөл'));assert(text().includes('Кардио · Шат · өлөн үед · 30 мин'),'member sees the cardio kind and that it is fasted');assert(text().includes('· 18:30'),'member sees the task day and time');assert(text().includes('Дасгал 2 · Багштай'));assert(text().includes('0 / 3'));
  // cardio 45 on 30 -> 36 pts
  await act('cardio');await setv('min-'+P.tasks[1].id,'45');await submit('cardio');
@@ -257,7 +264,7 @@ const btn=txt=>$$('button').find(b=>b.textContent.trim()===txt);
   await act('cfResend');assert.deepEqual(db.resends,['signup:bold@mail.mn']);
   await setv('li-pass','secret9');await submit('login');assert(text().includes('баталгаажуулаагүй'),'login blocked until confirmed');
   db.users.find(u=>u.email==='bold@mail.mn').unconfirmed=false;db.confirm=false;
-  await setv('li-pass','secret9');await submit('login');assert(nm.user_id,'membership linked from the remembered invite code');assert(!doc.getElementById('cl-code'),'no second code prompt');
+  await setv('li-pass','secret9');await submit('login');assert(nm.user_id,'membership linked from the remembered invite code');assert(!doc.getElementById('cl-code'),'no second code prompt');assert(text().includes('Алхам 1 / 4'),'new member sees the guide');await act('inSkip');
   assert.equal(db.t.progress.find(x=>x.member_id===nm.id).data.profile.phone,'88112233','profile saved after confirming');assert.equal(win.localStorage.getItem('kunaba-pending'),null);
   await act('logout');await login('coach@x.mn','coachpass');}
  // packages: the coach sets sessions, price and leaves; months already registered keep their price

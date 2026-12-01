@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION=44;
+var VERSION=45;
 var CFG={url:'https://asspafenydsxstzjzamd.supabase.co',key:'sb_publishable_K5Cl28QkC_4IBvUPp8lQrg_dfmdL5kh'};
 var T={
 mn:{
@@ -113,6 +113,11 @@ en:{
 Object.assign(T.mn,{
  acOpen:'Миний мэдээлэл, нууц үг', acOpenCoach:'Нууц үг солих', acT:'Миний мэдээлэл', acSave:'Хадгалах', acSaved:'Мэдээлэл хадгалагдлаа.', acPwT:'Нууц үг солих', acPwNote:'Шинэ нууц үгээ хоёр удаа бичнэ үү. Дараагийн удаа нэвтрэхдээ шинэ нууц үгээ ашиглана.', acPwBtn:'Нууц үг солих', acEmail:'Нэвтрэх имэйл', acEmailNote:'Имэйлийг солих бол багштайгаа холбогдоно уу.',
  nfT:'Аль сануулгыг авах вэ', nf_train:'Хичээл, дасгал, кардио', nf_meal:'Хоолны цаг', nf_water:'Ус уух', nfOn:'асаалттай', nfOff:'унтраалттай',
+ inOpen:'Заавар харах', inSkip:'Алгасах', inNext:'Дараах', inBack:'Буцах', inDone:'Эхлэх', inStep:'Алхам',
+ in1T:'Kunaba-д тавтай морил', in1B:'Энэ апп таны багштай хамт бэлтгэл хийх туслах юм. Эндээс та:', in1a:'Долоо хоногийн хөтөлбөр, даалгавраа харна', in1b:'Хичээлийн хуваарь, чөлөөгөө зохицуулна', in1c:'Хоолны зөвлөгөө, сануулга авна', in1d:'Багштайгаа чатаар холбогдоно',
+ in2T:'Аппыг нүүр дэлгэцэндээ нэмээрэй', in2B:'Ингэвэл жирийн апп шиг нэг дараад нээгдэнэ, сануулга ч ирдэг болно.', in2Done:'Апп нүүр дэлгэцээс нээгдсэн байна. Энэ алхам бэлэн.', in2Ios:'iPhone дээр (Safari):', in2Ios1:'Доод талын “Хуваалцах” товчийг дарна (дөрвөлжин дотор дээш сумтай).', in2Ios2:'“Add to Home Screen” буюу “Нүүр дэлгэцэнд нэмэх”-ийг сонгоно.', in2Ios3:'“Add” дарна. Дараа нь нүүр дэлгэц дээрх Kunaba-г нээж нэвтэрнэ.', in2And:'Android дээр (Chrome):', in2And1:'Баруун дээд буланд гурван цэг дээр дарна.', in2And2:'“Install app” буюу “Нүүр дэлгэцэнд нэмэх”-ийг сонгоно.', in2Btn:'Одоо суулгах', in2Pc:'Компьютер дээр хөтчийн хаягийн мөрний баруун талд суулгах дүрс гарна. Гэхдээ утсан дээрээ нэмэх нь илүү хэрэгтэй.',
+ in3T:'Сануулгаа асаагаарай', in3B:'Хичээлийн цаг, хоолны цаг, ус уухыг утас тань өөрөө сануулна. Шөнө 22:00-оос өглөө 08:00 хүртэл сануулга ирэхгүй.', in3On:'Сануулга асаалттай байна.', in3Ios:'iPhone дээр сануулга зөвхөн нүүр дэлгэцээс нээсэн апп дээр ажиллана. Өмнөх алхмыг хийгээд, тэндээс нээсний дараа цэс (☰) → “Сануулга асаах” дарна уу.', in3No:'Энэ хөтөч сануулга дэмжихгүй байна. Утсан дээрээ аппыг нүүр дэлгэцэнд нэмээд оролдоно уу.', in3Later:'Дараа нь цэс (☰) дотроос асааж, төрлөөр нь унтрааж болно.',
+ in4T:'Яаж ашиглах вэ', in4a:'“Нүүр” дээр өнөөдрийн даалгавар, оноо, дараагийн хичээл харагдана.', in4b:'Даалгавраа биелүүлэх бүрт оноо авна. Долоо хоногийн бүх даалгавраа хийвэл нэмэлт оноотой.', in4c:'“Хуваарь” дээр хичээлээ харж, 24 цагийн өмнө чөлөө хүснэ.', in4d:'“Түүх” дээр хийсэн дасгал, ахицын графикаа харна.', in4e:'Асуух зүйл гарвал “Чат”-аар багшдаа бичээрэй.',
  pgT:'Ахиц', pgBody:'Биеийн хэмжээ', pgLift:'Дасгалын жин', pgLiftNote:'Хичээл бүрийн хамгийн их өргөсөн жин', pgEx:'Дасгал сонгох', pgNone:'График гарахын тулд дор хаяж хоёр хэмжилт эсвэл нэг дасгалыг хоёр удаа бүртгэсэн байх хэрэгтэй.', pgNeed2:'Энэ үзүүлэлтээр хоёр ба түүнээс дээш хэмжилт хэрэгтэй.', pgFirst:'Эхэнд', pgNow:'Одоо', pgTap:'Цэг дээр дарж тоог харна.', secChart:'Ахицын график',
  ovT:'Өнөөдрийн тойм', ovSess:'Өнөөдрийн хичээл', ovNoSess:'Өнөөдөр багштай хичээл алга.', ovNext:'Дараагийнх', ovDoneN:'орсон', ovLeaveN:'чөлөөтэй', ovPay:'Төлбөр хүлээгдэж буй', ovEnd:'Багц дуусаж байна', ovLeft:'үлдсэн', ovQuiet:'Идэвхгүй байгаа', ovDays:'хоног', ovNever:'нэг ч удаа ороогүй', ovAllGood:'Анхаарах зүйл алга. Бүх зүйл хэвийн.', ovSee:'Хуваарь харах',
  pcT:'Багцууд', pcNote:'Багцын хичээлийн тоо, үнэ, гишүүн сард өөрөө авч болох чөлөөний тоог эндээс тохируулна. Үнээ өөрчлөхөд өмнө бүртгэсэн саруудын үнэ хэвээр үлдэнэ.', pcN:'Хичээлийн тоо', pcPrice:'Үнэ (₮)', pcLeaves:'Сард авах чөлөө', pcAdd:'+ Багц нэмэх', pcDel:'Хасах', pcSave:'Багцуудыг хадгалах', pcSaved:'Багцууд хадгалагдлаа.', pcBadN:'Хичээлийн тоог 1-ээс 60 хооронд оруулна уу.', pcBadPrice:'Үнийг зөв оруулна уу (0-ээс 100,000,000).', pcBadLeaves:'Чөлөөний тоог 0-ээс 10 хооронд оруулна уу.', pcDup:'Ижил хичээлийн тоотой хоёр багц байж болохгүй.', pcMax:'6 хүртэл багц бүртгэнэ.', pcMin:'Дор хаяж нэг багц байх ёстой.',
@@ -147,6 +152,11 @@ Object.assign(T.mn,{
 Object.assign(T.en,{
  acOpen:'My details and password', acOpenCoach:'Change password', acT:'My details', acSave:'Save', acSaved:'Details saved.', acPwT:'Change password', acPwNote:'Type the new password twice. Use it the next time you log in.', acPwBtn:'Change password', acEmail:'Login email', acEmailNote:'To change the email, contact your coach.',
  nfT:'Which reminders to get', nf_train:'Sessions, workouts, cardio', nf_meal:'Meal times', nf_water:'Drinking water', nfOn:'on', nfOff:'off',
+ inOpen:'Show the guide', inSkip:'Skip', inNext:'Next', inBack:'Back', inDone:'Start', inStep:'Step',
+ in1T:'Welcome to Kunaba', in1B:'This app helps you train together with your coach. Here you can:', in1a:'See your weekly program and tasks', in1b:'Manage your session schedule and leave', in1c:'Get meal advice and reminders', in1d:'Chat with your coach',
+ in2T:'Add the app to your home screen', in2B:'It then opens with one tap like any app, and reminders can reach you.', in2Done:'The app was opened from the home screen. This step is done.', in2Ios:'On iPhone (Safari):', in2Ios1:'Tap the Share button at the bottom (a square with an arrow up).', in2Ios2:'Choose “Add to Home Screen”.', in2Ios3:'Tap “Add”. Then open Kunaba from the home screen and log in.', in2And:'On Android (Chrome):', in2And1:'Tap the three dots in the top right corner.', in2And2:'Choose “Install app” or “Add to Home screen”.', in2Btn:'Install now', in2Pc:'On a computer an install icon appears at the right of the address bar. Adding it on your phone is more useful, though.',
+ in3T:'Turn on reminders', in3B:'Your phone reminds you of session times, meal times and drinking water. No reminders between 22:00 and 08:00.', in3On:'Reminders are on.', in3Ios:'On iPhone reminders only work in the app opened from the home screen. Do the previous step, open it from there, then tap menu (☰) → “Turn on reminders”.', in3No:'This browser does not support reminders. Add the app to your phone\'s home screen and try there.', in3Later:'You can turn them on later from the menu (☰), and switch off each kind.',
+ in4T:'How to use it', in4a:'“Home” shows today\'s tasks, your points and the next session.', in4b:'You earn points for every task. Finish the whole week for a bonus.', in4c:'On “Schedule” you see your sessions and ask for leave 24 hours ahead.', in4d:'“History” shows your workouts and progress charts.', in4e:'Any question? Write to your coach in “Chat”.',
  pgT:'Progress', pgBody:'Body measurements', pgLift:'Lifting weight', pgLiftNote:'Heaviest weight lifted in each session', pgEx:'Choose an exercise', pgNone:'A chart appears once there are at least two measurements, or one exercise logged twice.', pgNeed2:'This measure needs two or more entries.', pgFirst:'Start', pgNow:'Now', pgTap:'Tap a point to see the number.', secChart:'Progress charts',
  ovT:'Today at a glance', ovSess:'Sessions today', ovNoSess:'No coach sessions today.', ovNext:'Next', ovDoneN:'done', ovLeaveN:'on leave', ovPay:'Payment pending', ovEnd:'Package running out', ovLeft:'left', ovQuiet:'Gone quiet', ovDays:'days', ovNever:'never opened', ovAllGood:'Nothing needs attention. All good.', ovSee:'See schedule',
  pcT:'Packages', pcNote:'Set the number of sessions, the price and how many leaves a member may take per month. Changing a price keeps the price of months already registered.', pcN:'Sessions', pcPrice:'Price (₮)', pcLeaves:'Leaves per month', pcAdd:'+ Add package', pcDel:'Remove', pcSave:'Save packages', pcSaved:'Packages saved.', pcBadN:'Sessions must be between 1 and 60.', pcBadPrice:'Enter a valid price (0 to 100,000,000).', pcBadLeaves:'Leaves must be between 0 and 10.', pcDup:'Two packages cannot have the same number of sessions.', pcMax:'Up to 6 packages.', pcMin:'At least one package is needed.',
@@ -317,7 +327,7 @@ async function enter(fromBoot){
   else{me=await loadMember();
    // signed up with email confirmation: the invite code was kept on this device, link the membership now
    if(!me){var pp=pendingRec();if(pp&&pp.code){var pm=null;try{pm=await claim(pp.code);}catch(e2){}if(pm)me=await loadMember();}}
-   if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);await pushState();}else{role=null;phase='claim';}}
+   if(me){role='member';cur=me;view='home';phase='app';await savePending();await settleWeek(me);await pushState();intro=introSeen()?null:0;}else{role=null;phase='claim';}}
  }catch(e){if(window.console)console.error(e);phase='error';}
  if(phase==='app'&&fromBoot&&pinRec())phase='lock';
  render(false);
@@ -535,6 +545,39 @@ function loginView(){
   errLine(authErr)+'<button class="btn primary wide" type="submit">'+t('lBtn')+'</button>'+
   '<button class="link" type="button" data-act="forgot" aria-expanded="'+forgot+'">'+t('lForgot')+'</button>'+(forgot?'<div class="card" style="display:flex;flex-direction:column;gap:10px">'+(fgSent?'<div style="font-weight:600" role="status">'+t('fgSent')+'</div>':'<div class="muted">'+t('fgNote')+'</div>'+field('fg-email',t('email'),'<input id="fg-email" type="email" inputmode="email" autocomplete="username">')+'<button class="btn primary" type="button" data-act="fgSend">'+t('fgBtn')+'</button>')+'</div>':'')+
   '<button class="link" type="button" data-act="signup">'+t('newUser')+'</button><div class="muted small num" style="text-align:center">'+t('ver')+' '+VERSION+'</div></form>';
+}
+/* ---------- first-run guide for members ---------- */
+var intro=null, installEvt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;});
+function isStandalone(){try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}catch(e){return false;}}
+function isIos(){return /iPhone|iPad|iPod/i.test(navigator.userAgent||'');}
+function isAndroid(){return /Android/i.test(navigator.userAgent||'');}
+function introKey(){return 'kunaba-intro-'+(user&&user.id||'');}
+function introSeen(){try{return !!localStorage.getItem(introKey());}catch(e){return true;}}
+function introDone(){try{localStorage.setItem(introKey(),new Date().toISOString());}catch(e){}intro=null;}
+function introView(){
+ var n=4, i=intro, li=function(a){return '<div class="row" style="align-items:flex-start;gap:10px;margin-top:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--green)"></span><span class="grow">'+a+'</span></div>';};
+ var num=function(k,a){return '<div class="row" style="align-items:flex-start;gap:10px;margin-top:10px"><b class="num" style="flex:none;width:24px;height:24px;border-radius:50%;background:var(--raise);display:flex;align-items:center;justify-content:center;font-size:13px">'+k+'</b><span class="grow">'+a+'</span></div>';};
+ var ok=function(a){return '<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:700">✓ '+a+'</div>';};
+ var body='';
+ if(i===0)body='<h1>'+t('in1T')+(me?', '+esc(nameOf(me)):'')+'</h1><div class="muted" style="margin-top:8px">'+t('in1B')+'</div>'+li(t('in1a'))+li(t('in1b'))+li(t('in1c'))+li(t('in1d'));
+ else if(i===1){body='<h1>'+t('in2T')+'</h1><div class="muted" style="margin-top:8px">'+t('in2B')+'</div>';
+  if(isStandalone())body+=ok(t('in2Done'));
+  else{if(installEvt)body+='<button class="btn primary wide" data-act="inInstall" style="margin-top:14px">'+t('in2Btn')+'</button>';
+   if(isIos()||!isAndroid())body+='<div class="dr-h" style="margin:16px 0 0">'+t('in2Ios')+'</div>'+num(1,t('in2Ios1'))+num(2,t('in2Ios2'))+num(3,t('in2Ios3'));
+   if(isAndroid()||!isIos())body+='<div class="dr-h" style="margin:16px 0 0">'+t('in2And')+'</div>'+num(1,t('in2And1'))+num(2,t('in2And2'));
+   if(!isIos()&&!isAndroid())body+='<div class="muted small" style="margin-top:14px">'+t('in2Pc')+'</div>';}}
+ else if(i===2){body='<h1>'+t('in3T')+'</h1><div class="muted" style="margin-top:8px">'+t('in3B')+'</div>';
+  if(pushOn)body+=ok(t('in3On'));
+  else if(isIos()&&!isStandalone())body+='<div class="card" style="margin-top:12px">'+t('in3Ios')+'</div>';
+  else if(!pushSupported())body+='<div class="card" style="margin-top:12px">'+t('in3No')+'</div>';
+  else body+='<button class="btn primary wide" data-act="inPush" style="margin-top:14px">'+t('nOn')+'</button>';
+  body+='<div class="muted small" style="margin-top:12px">'+t('in3Later')+'</div>';}
+ else body='<h1>'+t('in4T')+'</h1>'+li(t('in4a'))+li(t('in4b'))+li(t('in4c'))+li(t('in4d'))+li(t('in4e'));
+ var dots='';for(var k=0;k<n;k++)dots+='<span aria-hidden="true" style="width:'+(k===i?22:8)+'px;height:8px;border-radius:4px;background:'+(k===i?'var(--green)':'var(--raise)')+'"></span>';
+ return '<div class="scroll" style="padding-top:20px"><div class="row"><div class="grow muted small num">'+t('inStep')+' '+(i+1)+' / '+n+'</div>'+(i<n-1?'<button class="link" data-act="inSkip">'+t('inSkip')+'</button>':'')+'</div>'+
+  '<div class="card" style="margin-top:6px">'+body+'</div><div style="flex:1 1 0"></div><div class="row" style="justify-content:center;gap:6px">'+dots+'</div>'+
+  '<div class="row" style="margin-top:6px">'+(i>0?'<button class="btn" data-act="inBack">'+t('inBack')+'</button>':'')+'<button class="btn primary grow" data-act="'+(i<n-1?'inNext':'inSkip')+'">'+(i<n-1?t('inNext'):t('inDone'))+'</button></div></div>';
 }
 var acct=false, acctErr='';
 function notifOn(c,k){var n=c&&c.pr.profile&&c.pr.profile.notif;return !(n&&n[k]===false);}
@@ -820,7 +863,7 @@ function drawer(){
  var sec=function(h){return '<div class="dr-h">'+h+'</div>';};
  var who=role==='member'&&me?esc(nameOf(me)):(user&&user.email?esc(user.email):'');
  var th=function(v,label){return '<button class="dr-item" data-act="theme" data-v="'+v+'" aria-pressed="'+(theme===v)+'"'+(theme===v?' style="outline:2px solid var(--green)"':'')+'>'+(theme===v?'✓ ':'')+label+'</button>';};
- var body=sec(t('thT'))+th('dark',t('thDark'))+th('light',t('thLight'))+th('auto',t('thAuto'))+'<div class="dr-note">'+t('thNote')+'</div>'+sec(t('mApp'))+'<div class="dr-note">'+t('langNow')+'</div>'+item('lang',t('langTo'))+item('refresh',t('refresh'));
+ var body=sec(t('thT'))+th('dark',t('thDark'))+th('light',t('thLight'))+th('auto',t('thAuto'))+'<div class="dr-note">'+t('thNote')+'</div>'+sec(t('mApp'))+'<div class="dr-note">'+t('langNow')+'</div>'+item('lang',t('langTo'))+item('refresh',t('refresh'))+(role==='member'?item('inOpen',t('inOpen')):'');
  body+=sec(t('mNotif'))+(pushOn?item('nTest',t('nTest'))+item('nOff',t('nOff')):item('nOn',t('nOn'),true))+'<div class="dr-note">'+t(role==='member'?'nHint':'nHintCoach')+'</div>';
  if(role==='member'&&me&&pushOn)body+='<div class="dr-note" style="font-weight:700">'+t('nfT')+'</div>'+['train','meal','water'].map(function(k){var on=notifOn(me,k);return '<button class="dr-item" data-act="nfTog" data-k="'+k+'" role="switch" aria-checked="'+on+'">'+(on?'✓ ':'✕ ')+t('nf_'+k)+' · '+t(on?'nfOn':'nfOff')+'</button>';}).join('');
  if(role==='member')body+=sec(t('mLock'))+(pinRec()?item('pinOff',t('pinOff')):item('pinSet',t('pinSet')))+'<div class="dr-note">'+t('pinNote')+'</div>';
@@ -1116,6 +1159,7 @@ function render(keepScroll){
  else if(phase==='auth')h=su?signupView():loginView();
  else if(phase==='claim')h=claimView();
  else if(phase==='lock')h='<div class="scroll" style="align-items:center;gap:18px;padding-top:28px">'+keypad(t('pinEnter'),t('pinNote'))+'<button class="link" data-act="logout">'+t('pinForgot')+'</button></div>';
+ else if(intro!=null&&phase==='app'&&role==='member')h=introView();
  else if(acct&&phase==='app')h=accountView();
  else if(role==='coach')h=coachPage==='member'&&cur?memberPage():coachPage==='builder'&&cur?builderView():coachPage==='task'&&cur?taskView():coachPage==='session'&&cur?sessionView():coachPage==='measure'&&cur?measureView():coachPage==='chat'&&cur?coachChatView():coachPage==='plan'&&cur?planView():coachPage==='meal'&&cur?mealView():coachPage==='cal'?calView():coachPage==='more'?moreView():coachList();
  else h=view==='workout'?workoutView():view==='schedule'?scheduleView():view==='history'?historyView():view==='board'&&CONTEST.on?boardView():view==='chat'?chatView():view==='meals'?mealsView():homeView();
@@ -1143,7 +1187,7 @@ async function click(b){
  else if(act==='signup'){su={step:1,email:'',phone:'',code:'',name:'',gender:'m',goal:'g1',a1:false,a2:false,err:''};authErr='';render(false);}
  else if(act==='suBack'){if(su.step>1){su.step--;su.err='';}else su=null;render(false);}
  else if(act==='retry'){await enter(false);}
- else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;packDraft=null;PACKS=normPacks(null);user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;acct=false;phase='auth';render(false);}
+ else if(act==='logout'){try{await sb.auth.signOut();}catch(e){}coachHome='list';calDay=null;menuOpen=false;packDraft=null;PACKS=normPacks(null);user=null;role=null;me=null;C=null;cur=null;su=null;CONTEST={on:false,title:''};board=null;entry='';pinErr=false;pinStage=null;authErr='';claimErr='';view='home';coachPage='list';addOpen=false;acct=false;intro=null;phase='auth';render(false);}
  else if(act==='refresh'){await reload();render(true);}
  else if(act==='nOn'){await pushEnable();}
  else if(act==='nOff'){await pushDisable();}
@@ -1169,6 +1213,12 @@ async function click(b){
  await q(sb.from('leaves').insert({member_id:me.m.id,session_day:day}));me.leaves.push(day);render(true);toast(t('leaveOk'));}
  else if(act==='unleave'){var dy=b.getAttribute('data-id');await q(sb.from('leaves').delete().eq('member_id',me.m.id).eq('session_day',dy));me.leaves=me.leaves.filter(function(x){return x!==dy;});render(true);toast(t('leaveOff'));}
  /* coach: navigation */
+ else if(act==='inNext'){if(intro!=null)intro=Math.min(3,intro+1);render(false);}
+ else if(act==='inBack'){if(intro!=null)intro=Math.max(0,intro-1);render(false);}
+ else if(act==='inSkip'){introDone();render(false);}
+ else if(act==='inOpen'){intro=0;render(false);}
+ else if(act==='inPush'){await pushEnable();render(true);}
+ else if(act==='inInstall'){if(installEvt){try{installEvt.prompt();await installEvt.userChoice;}catch(e){}installEvt=null;}render(true);}
  else if(act==='acOpen'){acct=true;acctErr='';render(false);}
  else if(act==='acClose'){acct=false;acctErr='';render(false);}
  else if(act==='nfTog'){if(!me)return;var nk=b.getAttribute('data-k');if(['train','meal','water'].indexOf(nk)<0)return;var pfn=me.pr.profile=me.pr.profile||{}, nn=pfn.notif=Object.assign({},pfn.notif);if(nn[nk]===false)delete nn[nk];else nn[nk]=false;menuOpen=true;render(true);await saveProgress(me);}
